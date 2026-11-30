@@ -1,7 +1,7 @@
 // Clock, scenario, commuter's data and running state (spec 00, R7 to R11).
 // Components read from it and change it only through its methods.
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-const toMinutes = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+export const toMinutes = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
 const toTime = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 // A cancellation touches the trip a..b (stop indexes) when it is whole, or its part overlaps it (spec 04, R4).

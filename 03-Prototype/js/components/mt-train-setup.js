@@ -1,4 +1,4 @@
-import { store } from '../store.js';
+import { store, toMinutes } from '../store.js';
 
 // Spec 01, R1 to R4: find a train by number, pick the two stops, the limit and the days.
 // Sends "train-saved" (detail: the saved train) or "setup-cancelled".
@@ -79,11 +79,15 @@ class MtTrainSetup extends HTMLElement {
       <span class="title">${store.text('found', { number })}</span>
       <span>${store.text('foundRoute', { from: first.stop, depart: first.depart, to: last.stop, arrive: last.arrive })}</span>
 `;
-    // Moodboard 16-17: the first five stops and the last stay; two or more left before the last fold under "N stops", opened with a chevron.
+    // Trenitalia trip details (reference-trenitalia 11-12): the stops in between fold right after the first,
+    // under "N stops · duration" with a chevron; the last stop always shows.
     const lines = found.stops.map(s => `<li>${this.stopLine(s)}</li>`);
-    const hidden = lines.slice(5, -1);
-    this.querySelector('.route').innerHTML = hidden.length > 1
-      ? `${lines.slice(0, 5).join('')}<li class="more"><details><summary>${store.text('stopsBetween', { count: hidden.length })}</summary><ol>${hidden.join('')}</ol></details></li>${lines.at(-1)}`
+    const hidden = lines.slice(1, -1);
+    const minutes = toMinutes(found.stops.at(-1).arrive) - toMinutes(found.stops[0].depart);
+    const duration = store.text(minutes >= 60 ? 'durationHours' : 'durationMinutes', { h: Math.floor(minutes / 60), m: minutes % 60 });
+    const summary = store.text(hidden.length === 1 ? 'stopBetween' : 'stopsBetween', { count: hidden.length, duration });
+    this.querySelector('.route').innerHTML = hidden.length
+      ? `${lines[0]}<li class="more"><details><summary>${summary}</summary><ol>${hidden.join('')}</ol></details></li>${lines.at(-1)}`
       : lines.join('');
     const options = `<option value="">${store.text('chooseStop')}</option>` +
       found.stops.map((s, i) => `<option value="${i}">${s.stop}</option>`).join('');

@@ -38,6 +38,15 @@ body, h1, h2, h3, p, ul, ol { margin: 0; }
   --color-on-push: #fff;
   --color-on-push-muted: rgb(255 255 255 / 0.7);
   --push-radius: 22px;
+  /* Fake phone home screen (facilitator: phone in another app); not part of the Trenitalia style. */
+  --home-wallpaper: linear-gradient(180deg, #7da7e0 0%, #a9c6ee 45%, #6f8f6a 75%, #4a5e44 100%);
+  --color-on-home: #fff;
+  --color-home-widget: #2c3144;
+  --color-home-glass: rgb(255 255 255 / 0.25);  /* search pill */
+  --color-home-dock: rgb(255 255 255 / 0.3);
+  --home-text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --home-tile-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  --day-size: 38px;  /* seven day circles fit one row on a 393px phone; above the 24px WCAG 2.2 target */
   --push-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
   --space-1: 4px;
   --space-2: 8px;

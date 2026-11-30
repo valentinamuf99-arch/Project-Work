@@ -9,13 +9,141 @@
   "icon": "assets/icons/app-icon.svg",
   "pushSeconds": 6,
   "defaultLimit": 5,
-  "headerTabs": ["N. Treno", "Tabellone", "Da/a", "Treni seguiti"],
+  "headerTabs": [
+    "N. Treno",
+    "Tabellone",
+    "Da/a",
+    "Treni seguiti"
+  ],
   "currentHeaderTab": "Treni seguiti",
   "tabBar": [
-    { "label": "Home", "icon": "assets/icons/tab-home.svg" },
-    { "label": "I miei viaggi", "icon": "assets/icons/tab-trips.svg" },
-    { "label": "Acquista", "icon": "assets/icons/tab-buy.svg" },
-    { "label": "Infomobilità", "icon": "assets/icons/tab-infomobility.svg", "current": true },
-    { "label": "Carte fedeltà", "icon": "assets/icons/tab-cards.svg" }
-  ]
+    {
+      "label": "Home",
+      "icon": "assets/icons/tab-home.svg"
+    },
+    {
+      "label": "I miei viaggi",
+      "icon": "assets/icons/tab-trips.svg"
+    },
+    {
+      "label": "Acquista",
+      "icon": "assets/icons/tab-buy.svg"
+    },
+    {
+      "label": "Infomobilità",
+      "icon": "assets/icons/tab-infomobility.svg",
+      "current": true
+    },
+    {
+      "label": "Carte fedeltà",
+      "icon": "assets/icons/tab-cards.svg"
+    }
+  ],
+  "homeApps": [
+    {
+      "label": "Foto",
+      "glyph": "🌼",
+      "color": "#ffffff"
+    },
+    {
+      "label": "Mappe",
+      "glyph": "🧭",
+      "color": "#7fd37a"
+    },
+    {
+      "label": "Meteo",
+      "widget": true
+    },
+    {
+      "label": "Fotocamera",
+      "glyph": "📷",
+      "color": "#c9ccd1"
+    },
+    {
+      "label": "Salute",
+      "glyph": "❤️",
+      "color": "#ffffff"
+    },
+    {
+      "label": "Impostazioni",
+      "glyph": "⚙️",
+      "color": "#8e8e93"
+    },
+    {
+      "label": "Calcolatrice",
+      "glyph": "🧮",
+      "color": "#1c1c1e"
+    },
+    {
+      "label": "Trenitalia",
+      "trenitalia": true
+    },
+    {
+      "label": "Libri",
+      "glyph": "📖",
+      "color": "#ff9500"
+    },
+    {
+      "label": "Note",
+      "glyph": "📝",
+      "color": "#ffd60a"
+    },
+    {
+      "label": "Orologio",
+      "glyph": "⏰",
+      "color": "#1c1c1e"
+    },
+    {
+      "label": "Musica",
+      "glyph": "🎵",
+      "color": "#ff375f"
+    },
+    {
+      "label": "File",
+      "glyph": "📁",
+      "color": "#ffffff"
+    },
+    {
+      "label": "Calendario",
+      "glyph": "📅",
+      "color": "#ffffff"
+    },
+    {
+      "label": "Mail",
+      "glyph": "✉️",
+      "color": "#1e90ff"
+    },
+    {
+      "label": "Podcast",
+      "glyph": "🎙️",
+      "color": "#a259ff"
+    }
+  ],
+  "homeDock": [
+    {
+      "label": "Telefono",
+      "glyph": "📞",
+      "color": "#34c759"
+    },
+    {
+      "label": "Browser",
+      "glyph": "🧭",
+      "color": "#ffffff"
+    },
+    {
+      "label": "Messaggi",
+      "glyph": "💬",
+      "color": "#34c759"
+    },
+    {
+      "label": "Musica",
+      "glyph": "🎵",
+      "color": "#ff375f"
+    }
+  ],
+  "homeWeather": {
+    "place": "Bassano",
+    "temp": "4°",
+    "note": "Nuvoloso"
+  }
 }

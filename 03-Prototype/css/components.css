@@ -224,6 +224,31 @@ mt-push .close { min-width: var(--target-min); min-height: var(--target-min); bo
   mt-push { position: absolute; top: var(--phone-status-height); }
 }
 
+/* ---------- Another app (facilitator: phone in another app) ---------- */
+/* A fake iOS home screen over the app and tab bar; the push (z-index 2) stays above it. */
+mt-app .other-app {
+  position: fixed; z-index: 1; inset: 0;
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: calc(var(--phone-status-height) + var(--space-3)) var(--space-3) var(--space-5);
+  background: linear-gradient(180deg, #7da7e0 0%, #a9c6ee 45%, #6f8f6a 75%, #4a5e44 100%);
+  color: #fff; font-size: 0.75rem; text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+mt-app .other-app[hidden] { display: none; }
+mt-app .other-app ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4) var(--space-2); }
+mt-app .other-app li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+mt-app .other-app .tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 14px; font-size: 2rem; text-shadow: none; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); }
+mt-app .other-app .widget { grid-column: span 2; grid-row: span 2; }
+mt-app .other-app .widget .tile { width: 100%; height: auto; flex: 1; place-items: start; align-content: start; padding: var(--space-3); border-radius: 22px; background: #2c3144; color: #fff; font-size: 0.875rem; }
+mt-app .other-app .temp { font-size: 2.5rem; font-weight: 300; line-height: 1.1; }
+mt-app .other-app .search { align-self: center; margin-block-start: auto; padding: 4px var(--space-3); border-radius: 999px; background: rgb(255 255 255 / 0.25); backdrop-filter: blur(10px); }
+mt-app .other-app .dock { padding: var(--space-3) var(--space-2); border-radius: 30px; background: rgb(255 255 255 / 0.3); backdrop-filter: blur(20px); font-size: 0; } /* dock icons have no labels */
+/* The status bar sits on the wallpaper, as on a real home screen. */
+mt-app .phone.elsewhere .status-bar { position: relative; z-index: 2; background: transparent; color: #fff; }
+@media (min-width: 500px) {
+  mt-app .other-app { position: absolute; }
+  mt-app .phone.elsewhere .status-bar { position: absolute; inset: 0 0 auto; }
+}
+
 /* ---------- Ticket screen (spec 03, R4) ---------- */
 /* White header flow: large title, label above value, button at the bottom. */
 mt-ticket { position: fixed; z-index: 1; inset: 0; overflow-y: auto; padding: var(--space-4) var(--space-3); background: var(--color-bg); }

@@ -14,6 +14,7 @@ class MtFacilitator extends HTMLElement {
         <div class="steps">${store.data.app.advanceSteps.map(m =>
           `<button type="button" data-minutes="${m}">${t('advance', { minutes: m })}</button>`).join('')}</div>
         <button type="button" class="reset">${t('reset')}</button>
+        <label class="elsewhere"><input type="checkbox"> ${t('elsewhereLabel')}</label>
       </section>
       <section aria-labelledby="mt-facilitator-trains">
         <h2 id="mt-facilitator-trains">${t('facilitatorTrainsTitle')}</h2>
@@ -31,6 +32,7 @@ class MtFacilitator extends HTMLElement {
       if (minutes) store.advance(Number(minutes));
     });
     this.querySelector('.reset').addEventListener('click', () => store.reset());
+    this.querySelector('.elsewhere input').addEventListener('change', e => store.setElsewhere(e.target.checked));
     store.addEventListener('change', this.update);
     this.update();
   }
@@ -41,6 +43,7 @@ class MtFacilitator extends HTMLElement {
   update = () => {
     const { day, time } = store.now;
     this.querySelector('select').value = store.scenario.id;
+    this.querySelector('.elsewhere input').checked = store.elsewhere;
     this.querySelector('output').textContent = store.text('clockValue', { day: store.text(`day.${day}`), time });
   };
 }

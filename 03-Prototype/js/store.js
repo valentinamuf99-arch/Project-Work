@@ -21,6 +21,7 @@ class Store extends EventTarget {
   scenario = null;
   minutes = 0;        // simulated minutes since midnight of the scenario's day (R9)
   saved = [];         // commuter's saved trains (R8)
+  elsewhere = false;  // the phone shows another app: only the push reaches the commuter
 
   init(data) {
     this.data = data;
@@ -42,6 +43,12 @@ class Store extends EventTarget {
   }
 
   reset() { this.startScenario(this.scenario.id); }
+
+  setElsewhere(on) {
+    this.elsewhere = on;
+    write('mt-elsewhere', on);
+    this.#emit('elsewhere');
+  }
 
   advance(minutes) {
     if (!Number.isInteger(minutes) || minutes < 1) return; // forward only, whole minutes (R9)
@@ -199,6 +206,7 @@ class Store extends EventTarget {
   #restore() {
     const s = this.data.scenarios.find(x => x.id === read('mt-scenario')) ?? this.data.scenarios[0];
     this.#load(s, read(`mt-${s.id}`) ?? fresh(s));
+    this.elsewhere = read('mt-elsewhere') === true;
   }
 
   #load(s, { minutes, saved }) { this.scenario = s; this.minutes = minutes; this.saved = saved; }

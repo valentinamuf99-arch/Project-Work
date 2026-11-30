@@ -1,5 +1,13 @@
 import { store } from '../store.js';
 
+// One app on the fake home screen shown when the phone is in another app (decorative mock, data/app.json).
+const homeIcon = a => {
+  const { app } = store.data, w = app.homeWeather;
+  if (a.widget) return `<li class="widget"><span class="tile"><b>${w.place}</b><span class="temp">${w.temp}</span>${w.note}</span>${a.label}</li>`;
+  const tile = a.trenitalia ? `<img class="tile" src="${app.icon}" alt="">` : `<span class="tile" style="background:${a.color}">${a.glyph}</span>`;
+  return `<li>${tile}${a.label}</li>`;
+};
+
 // The whole page: facilitator controls (only with #facilitator) beside a phone that holds the app.
 // On a wide screen the phone is drawn as an iPhone 16; its status bar shows the simulated clock.
 class MtApp extends HTMLElement {
@@ -22,6 +30,11 @@ class MtApp extends HTMLElement {
         </div>
         <mt-tab-bar></mt-tab-bar>
         <mt-ticket hidden></mt-ticket>
+        <div class="other-app" role="img" aria-label="${store.text('otherApp')}" hidden>
+          <ul class="home">${app.homeApps.map(homeIcon).join('')}</ul>
+          <span class="search">${store.text('homeSearch')}</span>
+          <ul class="dock">${app.homeDock.map(homeIcon).join('')}</ul>
+        </div>
       </div>`;
     this.toggleFacilitator();
     addEventListener('hashchange', this.toggleFacilitator);
@@ -29,11 +42,19 @@ class MtApp extends HTMLElement {
     this.addEventListener('push-opened', this.openWarning);
     this.addEventListener('buy-ticket', this.openTicket);
     this.addEventListener('ticket-closed', this.closeTicket);
-    store.addEventListener('change', this.showTime);
-    this.showTime();
+    store.addEventListener('change', this.sync);
+    this.sync();
   }
 
-  showTime = () => { this.querySelector('.status-bar .time').textContent = store.now.time; };
+  sync = () => {
+    this.querySelector('.status-bar .time').textContent = store.now.time;
+    // Another app covers the whole phone; only the push stays above it.
+    const on = store.elsewhere;
+    this.querySelector('.phone').classList.toggle('elsewhere', on);
+    this.querySelector('.other-app').hidden = !on;
+    for (const part of this.querySelectorAll('mt-tab-bar, mt-ticket')) part.inert = on;
+    this.querySelector('.screen').inert = on || this.querySelector('mt-ticket').hasAttribute('open');
+  };
 
   // From a warning to the same train (spec 02, R3).
   openTrain = e => {
@@ -57,17 +78,19 @@ class MtApp extends HTMLElement {
     this.opener?.focus();
   };
 
-  // From the push banner to the newest warning in the page.
+  // From the push banner (in the app or from another app) to the newest warning in the page.
   openWarning = () => {
+    if (store.elsewhere) store.setElsewhere(false);
     const warning = this.querySelector('mt-warnings ol > li');
     if (!warning) return;
     warning.tabIndex = -1;
-    warning.focus();
+    warning.focus({ preventScroll: true });
+    this.querySelector('mt-header').scrollIntoView(); // top of the app, so the Infomobilità header shows too
   };
 
   disconnectedCallback() {
     removeEventListener('hashchange', this.toggleFacilitator);
-    store.removeEventListener('change', this.showTime);
+    store.removeEventListener('change', this.sync);
   }
 
   toggleFacilitator = () => {

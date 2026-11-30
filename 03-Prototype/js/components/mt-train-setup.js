@@ -16,7 +16,7 @@ class MtTrainSetup extends HTMLElement {
           <input id="mt-setup-number" name="number" inputmode="numeric" autocomplete="off">
           <button type="button" class="find-button">${t('find')}</button>
         </div>
-        <p class="number-message" role="status"></p>
+        <div class="number-message" role="status"></div>
         <div class="details" hidden>
           <h3>${t('routeTitle')}</h3>
           <ol class="route"></ol>
@@ -67,11 +67,18 @@ class MtTrainSetup extends HTMLElement {
     const found = store.data.trains.find(t => t.number === number);
     this.train = null;
     this.querySelector('.details').hidden = true;
+    message.classList.remove('found');
     if (!found) return void (message.textContent = store.text('notFound'));
     if (store.saved.some(t => t.number === number)) return void (message.textContent = store.text('alreadySaved', { number }));
 
     this.train = found;
-    message.textContent = store.text('found', { number });
+    // A card, not a line: which train and its whole run.
+    const first = found.stops[0], last = found.stops.at(-1);
+    message.classList.add('found');
+    message.innerHTML = `
+      <span class="title">${store.text('found', { number })}</span>
+      <span>${store.text('foundRoute', { from: first.stop, depart: first.depart, to: last.stop, arrive: last.arrive })}</span>
+`;
     this.querySelector('.route').innerHTML = found.stops.map(s => `<li>${this.stopLine(s)}</li>`).join('');
     const options = `<option value="">${store.text('chooseStop')}</option>` +
       found.stops.map((s, i) => `<option value="${i}">${s.stop}</option>`).join('');

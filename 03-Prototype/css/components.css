@@ -139,6 +139,10 @@ mt-train-setup .details[hidden] { display: none; }
 mt-train-setup .find { display: flex; gap: var(--space-2); }
 mt-train-setup #mt-setup-number { flex: 1; min-width: 0; }
 mt-train-setup .number-message:not(:empty), mt-train-setup .stops-message:not(:empty) { font-size: 0.875rem; }
+/* Train found: a green-edged card with the train's run. */
+mt-train-setup .number-message.found { display: grid; padding: var(--space-3); border-inline-start: 4px solid var(--color-accent); border-radius: var(--radius-md); background: var(--color-surface); font-size: 1rem; }
+mt-train-setup .number-message.found .title { font-size: 1.125rem; font-weight: 700; color: var(--color-accent); }
+mt-train-setup .number-message.found .title::before { content: "✓ "; }
 mt-train-setup fieldset { border: 0; margin: var(--space-2) 0 0; padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); }
 mt-train-setup legend { float: left; width: 100%; margin-block-end: var(--space-2); text-transform: uppercase; letter-spacing: 0.02em; }
 mt-train-setup .days { display: flex; flex-wrap: wrap; gap: var(--space-2); clear: both; }

@@ -2,7 +2,7 @@
 title: "Specification 01 · My train and my limit: the commuter names their usual train, their stops and the delay that would change their plans"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 41 and 3), user stories F1 and F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-11-25: R3 default limit of 5 minutes and R4 days picked by the commuter, both author decisions taken while testing the prototype. Edited again on 2026-11-25: R5 removing a saved train, author's decision."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 41 and 3), user stories F1 and F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-11-25: R3 default limit of 5 minutes and R4 days picked by the commuter, both author decisions taken while testing the prototype. Edited again on 2026-11-25: R5 removing a saved train, author's decision. Edited on 2026-11-30: R3 limit chosen on a slider from 5 to 30 minutes in steps of 5, author's decision taken while testing the prototype, to be tested with participants."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -30,7 +30,7 @@ On a calm day, the commuter tells the app which train they take every day, where
 |---|---|---|---|---|---|
 | R1 | The commuter | Names their usual train by its number. | The app finds the train in the operator's running information and shows its route: origin, stops, destination and scheduled times. | Only a train the operator's running information knows. If the number is not found, the app says so and saves nothing; it never guesses a near match. The commuter can save more than one usual train: each one is set up on its own, with its own stops, limit and days (R2 to R4). A number already saved is not saved twice: the app says so. | A train is chosen, not yet saved. |
 | R2 | The commuter | Picks, on that route, the stop where they get on and the stop where they get off. | The app shows the scheduled departure from the first and arrival at the second, and saves the train with the two stops. | The get-off stop must come after the get-on stop on the route. If the commuter changes trains (for example at Mestre), the get-off stop is where they leave this train; the second train is unspecified. | The usual train is saved, with the commuter's two stops. |
-| R3 | The commuter | Sets the delay, in whole minutes, that would change their plans. | The app saves it as the commuter's limit and says, in one sentence, what it means: "You will be told when this train is N minutes late or more, or cancelled." | A limit is required to save the set-up. The field starts at 5 minutes, which the commuter can change (author's decision, 2026-11-25). [open] Whether a limit of zero (told of any delay) is allowed. | The limit is saved; the warning is active for this train. |
+| R3 | The commuter | Sets the delay, in minutes, that would change their plans. | The app saves it as the commuter's limit and says, in one sentence, what it means: "You will be told when this train is N minutes late or more, or cancelled." | A limit is required to save the set-up. The field starts at 5 minutes, which the commuter can change (author's decision, 2026-11-25). The commuter picks the limit on a slider from 5 to 30 minutes, in steps of 5 (author's decision, 2026-11-30; to be tested with participants). [open] Whether a limit of zero (told of any delay) is allowed. | The limit is saved; the warning is active for this train. |
 | R4 | The commuter | Chooses on which days they take the train. | The app saves the days. | The app offers only the days the train runs, none ticked; the commuter ticks the days they take it (author's decision, 2026-11-25). At least one day is required to save the set-up. | The days are saved. |
 | R5 | The commuter | Removes a saved train. | The app asks for confirmation, then removes the train with its stops, limit and days, and says: "Train N removed. You will no longer be warned about it." | A usual train can matter only for a period (a job, a term), so it must be possible to stop following it. Nothing is removed without the confirmation. When the last train is removed, the app goes back to step 1. | The train is no longer saved; no warning is sent for it. |
 
@@ -45,7 +45,7 @@ On a calm day, the commuter tells the app which train they take every day, where
 1. **No train saved.** The app asks for the number of the train the commuter takes every day.
 2. **Number entered.** The app shows the route with its stops and times (R1), or says "No train with this number was found" and keeps the field open.
 3. **Stops chosen.** The app shows "You get on at A at 06:xx and get off at B at 07:xx" with the scheduled times (R2).
-4. **Limit set.** The field shows 5 minutes; the commuter keeps it or types another number. The app confirms with the sentence in R3.
+4. **Limit set.** The slider shows 5 minutes; the commuter keeps it or moves it, in steps of 5, up to 30. The app confirms with the sentence in R3.
 5. **Days chosen.** The commuter ticks the days they take the train, among the days it runs (R4).
 6. **Set-up done.** The app shows a summary: train, two stops, limit, days. From now on it stays silent until the limit is passed or the train is cancelled (see "Warned about my own train").
 7. **Another train.** The commuter can add another usual train from the summary; steps 1 to 6 run again for it. The saved trains are listed one after the other.
@@ -70,6 +70,7 @@ Appearance constraint: each train's summary fits in four lines, one per item, th
 - Given a train with two stops chosen, when the commuter saves, then the app shows the scheduled departure and arrival times at those stops. (R2)
 - Given no limit entered, when the commuter tries to finish the set-up, then the app does not activate the warning and asks for a limit. (R3, edge)
 - Given a new set-up, when the limit field appears, then it shows 5 minutes and the commuter can change it. (R3)
+- Given the limit slider, when the commuter moves it, then it stops only at 5, 10, 15, 20, 25 and 30 minutes. (R3)
 - Given a train found, when the days appear, then only the days the train runs are offered and none is ticked. (R4)
 - Given no day ticked, when the commuter tries to save, then the app does not save and asks for at least one day. (R4, edge)
 - Given a saved train, when the commuter removes it and confirms, then the train is no longer listed, no warning is sent for it, and the app says it is removed. (R5)
@@ -138,4 +139,5 @@ Why they share this behaviour: both need the app to know which train is "my own 
 - **Removing a saved train** (R5, author's decision, 2026-11-25) rests on no story. Test: ask participants whether their usual train changes with jobs, terms or timetables, and how often.
 - **Editing the set-up** has no rule: no story asks for it. Today the commuter removes the train and sets it up again. Test: whether the prototype needs editing at all.
 - **The 5-minute default** (author's decision, 2026-11-25) departs from the earlier "no default value". It rests on no participant: P2's limit is 30 minutes. Test: in the prototype test, see whether participants change the 5 or keep it without reading it.
+- **The limit goes from 5 to 30 minutes, in steps of 5** (author's decision, 2026-11-30), so that a large limit takes one gesture instead of many taps. It rests on no participant: P2's 30 minutes is the only limit stated, and it sits at the top of the range. Test: in the prototype test, see whether 30 is enough, whether anyone wants a value between two steps (for example 8 or 12), and whether the slider is easy to use on the phone.
 - **[open] choices:** R3 limit of zero.

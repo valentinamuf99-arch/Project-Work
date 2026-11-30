@@ -6,7 +6,9 @@
       "tue",
       "wed",
       "thu",
-      "fri"
+      "fri",
+      "sat",
+      "sun"
     ],
     "stops": [
       {
@@ -57,7 +59,9 @@
       "tue",
       "wed",
       "thu",
-      "fri"
+      "fri",
+      "sat",
+      "sun"
     ],
     "stops": [
       {
@@ -108,7 +112,9 @@
       "tue",
       "wed",
       "thu",
-      "fri"
+      "fri",
+      "sat",
+      "sun"
     ],
     "stops": [
       {
@@ -160,7 +166,8 @@
       "wed",
       "thu",
       "fri",
-      "sat"
+      "sat",
+      "sun"
     ],
     "stops": [
       {
@@ -191,7 +198,9 @@
       "tue",
       "wed",
       "thu",
-      "fri"
+      "fri",
+      "sat",
+      "sun"
     ],
     "stops": [
       {
@@ -232,7 +241,9 @@
       "tue",
       "wed",
       "thu",
-      "fri"
+      "fri",
+      "sat",
+      "sun"
     ],
     "stops": [
       {

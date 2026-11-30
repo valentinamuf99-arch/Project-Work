@@ -283,3 +283,19 @@ mt-ticket .close { width: 100%; }
 @media (min-width: 500px) {
   mt-ticket { position: absolute; inset: var(--phone-status-height) 0 0; } /* keeps the status bar visible */
 }
+
+/* ---------- Design tokens page (pages/tokens.html, not part of the app) ---------- */
+mt-tokens { display: grid; gap: var(--space-4); max-width: 900px; margin-inline: auto; padding: var(--space-4) var(--space-3); background: var(--color-bg); }
+mt-tokens h1 { font-size: 1.75rem; }
+mt-tokens h2 { font-size: 1.25rem; margin-block-end: var(--space-2); }
+mt-tokens ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+mt-tokens li { display: grid; grid-template-columns: 64px minmax(0, 14rem) 1fr; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-block-end: 1px solid var(--color-border); }
+mt-tokens code { font-weight: 600; }
+mt-tokens .value { color: var(--color-muted); font-size: 0.875rem; }
+mt-tokens .sample { width: 48px; height: 48px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); }
+mt-tokens .color .sample { background: var(--sample); }
+mt-tokens .space .sample { width: var(--sample); height: 16px; border: 0; border-radius: 0; background: var(--color-accent); }
+mt-tokens .radius .sample { border: 2px solid var(--color-accent); border-radius: var(--sample); }
+mt-tokens .shadow .sample { border: 0; box-shadow: var(--sample); }
+mt-tokens .other .sample { visibility: hidden; }
+@media (max-width: 499px) { mt-tokens li { grid-template-columns: 56px 1fr; } mt-tokens .value { grid-column: 2; } }

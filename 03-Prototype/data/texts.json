@@ -138,5 +138,12 @@
   "dayInitial.thu": "T",
   "dayInitial.fri": "F",
   "dayInitial.sat": "S",
-  "dayInitial.sun": "S"
+  "dayInitial.sun": "S",
+  "tokensTitle": "Design tokens",
+  "tokensIntro": "Every variable in css/base.css, read from the stylesheet when this page opens.",
+  "tokensGroup.color": "Colours",
+  "tokensGroup.space": "Spacing",
+  "tokensGroup.radius": "Radii",
+  "tokensGroup.shadow": "Shadows",
+  "tokensGroup.other": "Other values"
 }

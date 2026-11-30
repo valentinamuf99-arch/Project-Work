@@ -9,6 +9,7 @@
   "icon": "assets/icons/app-icon.svg",
   "pushSeconds": 6,
   "defaultLimit": 5,
+  "limitOptions": [5, 10, 15, 20, 25, 30],
   "headerTabs": [
     "N. Treno",
     "Tabellone",

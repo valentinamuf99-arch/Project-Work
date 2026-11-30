@@ -7,6 +7,7 @@ class MtTrainSetup extends HTMLElement {
 
   connectedCallback() {
     const t = key => store.text(key);
+    const opts = store.data.app.limitOptions; // slider from first to last option, steps of the gap between them
     this.innerHTML = `
       <form novalidate>
         <h2>${t(store.saved.length ? 'setupTitleAnother' : 'setupTitle')}</h2>
@@ -24,8 +25,12 @@ class MtTrainSetup extends HTMLElement {
           <label for="mt-setup-to">${t('getOffLabel')}</label>
           <select id="mt-setup-to" name="to"></select>
           <p class="stops-message" role="status"></p>
-          <label for="mt-setup-limit">${t('limitLabel')}</label>
-          <input id="mt-setup-limit" name="limit" type="number" min="1" step="1" inputmode="numeric">
+          <div class="limit">
+            <label for="mt-setup-limit">${t('limitLabel')}</label>
+            <output for="mt-setup-limit" aria-hidden="true"></output>
+            <input id="mt-setup-limit" name="limit" type="range" min="${opts[0]}" max="${opts.at(-1)}" step="${opts[1] - opts[0]}">
+            <div class="ticks" aria-hidden="true">${opts.map(m => `<span>${m}</span>`).join('')}</div>
+          </div>
           <fieldset><legend>${t('daysLabel')}</legend><div class="days"></div></fieldset>
           <p class="save-message" role="alert"></p>
           <button type="submit" name="save">${t('save')}</button>
@@ -35,10 +40,18 @@ class MtTrainSetup extends HTMLElement {
     this.form = this.querySelector('form');
     this.form.addEventListener('submit', this.onSubmit);
     this.querySelector('.find-button').addEventListener('click', () => this.find());
+    this.form.limit.addEventListener('input', this.showLimit);
     this.form.addEventListener('change', e => { if (e.target.tagName === 'SELECT') this.checkStops(); });
     this.querySelector('.cancel')?.addEventListener('click', () =>
       this.dispatchEvent(new CustomEvent('setup-cancelled', { bubbles: true })));
   }
+
+  // The chosen limit, shown large above the slider and read out by screen readers.
+  showLimit = () => {
+    const minutes = this.form.limit.value;
+    this.querySelector('.limit output').textContent = store.text('limitShort', { minutes });
+    this.form.limit.setAttribute('aria-valuetext', store.text('limitValue', { minutes }));
+  };
 
   onSubmit = e => {
     e.preventDefault();
@@ -68,6 +81,7 @@ class MtTrainSetup extends HTMLElement {
     this.querySelector('.days').innerHTML = found.days.map(d =>
       `<label><input type="checkbox" name="days" value="${d}"><span class="initial" aria-hidden="true">${store.text(`dayInitial.${d}`)}</span><span class="sr-only">${store.text(`day.${d}`)}</span></label>`).join('');
     this.form.limit.value = store.data.app.defaultLimit; // user choice 2026-11-25, departs from R3 "no default"
+    this.showLimit();
     this.querySelector('.stops-message').textContent = '';
     this.querySelector('.save-message').textContent = '';
     this.querySelector('.details').hidden = false;
@@ -102,7 +116,7 @@ class MtTrainSetup extends HTMLElement {
     };
     const stopsError = this.checkStops();
     if (stopsError) return fail(stopsError, f.from.value === '' ? f.from : f.to);
-    // R3: limit required, whole minutes; [open] zero not allowed.
+    // R3: limit required, whole minutes; the slider offers app.json limitOptions (author's decision 2026-11-30: 5 to 30, by 5).
     if (f.limit.value === '' || !Number.isInteger(limit) || limit < 1) return fail('limitMissing', f.limit);
     if (!days.length) return fail('daysMissing', f.querySelector('[name=days]'));
 

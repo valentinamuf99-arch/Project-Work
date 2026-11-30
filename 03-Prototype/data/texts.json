@@ -38,6 +38,8 @@
   "stopsOrder": "The stop where you get off must come after the stop where you get on.",
   "stopsChosen": "You get on at {from} at {depart} and get off at {to} at {arrive}.",
   "limitLabel": "Delay that would change your plans, in minutes",
+  "limitShort": "{minutes} min",
+  "limitValue": "{minutes} minutes",
   "limitMissing": "Enter the delay that would change your plans, in whole minutes (1 or more).",
   "daysLabel": "Days you take this train",
   "daysMissing": "Choose at least one day.",

@@ -171,6 +171,9 @@ mt-train-setup button[type="submit"], mt-train-setup .cancel { width: 100%; marg
   content: ""; position: absolute; left: 3px; top: 4px; width: 11px; height: 11px; border-radius: 50%; border: 3px solid var(--color-line); background: var(--color-bg);
 }
 mt-train-setup .route li { color: var(--color-muted); padding-block-end: var(--space-2); }
+/* Start and end of the run stand out; the dot moves down with the larger text. */
+mt-train-setup .route li:is(:first-child, :last-child) { font-size: 1.125rem; font-weight: 700; color: var(--color-accent); }
+mt-train-setup .route li:is(:first-child, :last-child)::after { top: 6px; }
 
 /* ---------- Train status (spec 04) ---------- */
 mt-train-status { display: grid; gap: var(--space-1); margin-block-start: var(--space-2); padding-block-start: var(--space-3); border-block-start: 1px solid var(--color-border); }

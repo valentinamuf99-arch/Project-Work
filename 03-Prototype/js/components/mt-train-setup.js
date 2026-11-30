@@ -79,7 +79,12 @@ class MtTrainSetup extends HTMLElement {
       <span class="title">${store.text('found', { number })}</span>
       <span>${store.text('foundRoute', { from: first.stop, depart: first.depart, to: last.stop, arrive: last.arrive })}</span>
 `;
-    this.querySelector('.route').innerHTML = found.stops.map(s => `<li>${this.stopLine(s)}</li>`).join('');
+    // Moodboard 16-17: the first five stops and the last stay; two or more left before the last fold under "N stops", opened with a chevron.
+    const lines = found.stops.map(s => `<li>${this.stopLine(s)}</li>`);
+    const hidden = lines.slice(5, -1);
+    this.querySelector('.route').innerHTML = hidden.length > 1
+      ? `${lines.slice(0, 5).join('')}<li class="more"><details><summary>${store.text('stopsBetween', { count: hidden.length })}</summary><ol>${hidden.join('')}</ol></details></li>${lines.at(-1)}`
+      : lines.join('');
     const options = `<option value="">${store.text('chooseStop')}</option>` +
       found.stops.map((s, i) => `<option value="${i}">${s.stop}</option>`).join('');
     this.form.from.innerHTML = options;

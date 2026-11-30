@@ -29,6 +29,7 @@
   "found": "Train {number} found",
   "foundRoute": "{from} {depart} → {to} {arrive}",
   "routeTitle": "Route and scheduled times",
+  "stopsBetween": "{count} stops",
   "stopDepart": "{stop}, leaves {depart}",
   "stopArrive": "{stop}, arrives {arrive}",
   "stopBoth": "{stop}, arrives {arrive}, leaves {depart}",

@@ -172,8 +172,16 @@ mt-train-setup button[type="submit"], mt-train-setup .cancel { width: 100%; marg
 }
 mt-train-setup .route li { color: var(--color-muted); padding-block-end: var(--space-2); }
 /* Start and end of the run stand out; the dot moves down with the larger text. */
-mt-train-setup .route li:is(:first-child, :last-child) { font-size: 1.125rem; font-weight: 700; color: var(--color-accent); }
-mt-train-setup .route li:is(:first-child, :last-child)::after { top: 6px; }
+mt-train-setup .route > li:is(:first-child, :last-child) { font-size: 1.125rem; font-weight: 700; color: var(--color-accent); }
+mt-train-setup .route > li:is(:first-child, :last-child)::after { top: 6px; }
+/* Folded stops: no dot of their own, the line runs through; the stops inside line up with the others. */
+mt-train-setup .route .more::after { display: none; }
+mt-train-setup .route .more summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); margin-block: calc(-1 * var(--space-2)) 0; font-weight: 600; color: var(--color-text); cursor: pointer; list-style: none; }
+mt-train-setup .route .more summary::-webkit-details-marker { display: none; }
+mt-train-setup .route .more summary::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+mt-train-setup .route .more details[open] summary::before { transform: translateY(2px) rotate(-135deg); }
+mt-train-setup .route .more ol { list-style: none; margin: var(--space-2) 0 0 -30px; padding: 0; }
+@media (prefers-reduced-motion: reduce) { mt-train-setup .route .more summary::before { transition: none; } }
 
 /* ---------- Train status (spec 04) ---------- */
 mt-train-status { display: grid; gap: var(--space-1); margin-block-start: var(--space-2); padding-block-start: var(--space-3); border-block-start: 1px solid var(--color-border); }

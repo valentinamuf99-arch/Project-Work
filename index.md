@@ -90,3 +90,7 @@ Every research file in this repository, grouped by folder, oldest first. Format:
 ## 04-Moodboard/
 
 - 2026-11-23-design-moodboard.md — desk-research · draft · tertiary · medium
+
+## 05-Usability testing/
+
+- 2026-11-30-usability-test-list.md — plan · draft · tertiary · medium

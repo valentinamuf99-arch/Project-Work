@@ -2,7 +2,7 @@
 title: "Design · Moodboard: the Trenitalia app style as the base, and interaction ideas from the commented references, for the prototype"
 date: 2026-11-23
 activity: desk-research
-source: "Author's moodboard: 13 screenshots in 04-Moodboard/references/ with the author's comment in a .md file next to each, and 8 screenshots of the Trenitalia app in 04-Moodboard/reference-trenitalia/ (two of them, 01-recover-ticket.png and 02-infomobility-train-number.png, identical to 01-trenitalia-recover-ticket-tabs and 02-trenitalia-infomobility-tab-bar in references/; files in both folders renamed on 2026-11-25 after what they show). The 5 screenshots in 04-Moodboard/ with an empty comment file were left out. Added on 2026-11-23: 8 screenshots of the Trenitalia Smart Caring flow in 04-Moodboard/reference-trenitalia/smart-caring/, taken by the author on 2026-11-23 on train 16403 (Bassano–Venezia), with the author's comment that Smart Caring is close to the prototype's warning and that the prototype's advantage is giving the alternatives when something goes wrong. Added on 2026-11-25: 3 more screenshots of a Smart Caring notification on train 16403 (24 November 2026, 20:40), with the author's description of the order in which they appear. Added on 2026-11-30: 4 screenshots of the Trenitalia app in 04-Moodboard/reference-trenitalia/ (09 to 12: home with quick search, outbound results, trip details with the stops folded and unfolded). Added on 2026-12-02: 6 screenshots of the Trenitalia ticket purchase flow in 04-Moodboard/reference-trenitalia/ (13 to 18), taken by the author on 2 December 2026 on the route Bassano Del Grappa–Padova, with the author's description of the steps and the author's plan to add this flow to the prototype so that notifications can be set up already at this step. Images read by the AI; colour values estimated from the screenshots."
+source: "Author's moodboard: 13 screenshots in 04-Moodboard/references/ with the author's comment in a .md file next to each, and 8 screenshots of the Trenitalia app in 04-Moodboard/reference-trenitalia/ (two of them, 01-recover-ticket.png and 02-infomobility-train-number.png, identical to 01-trenitalia-recover-ticket-tabs and 02-trenitalia-infomobility-tab-bar in references/; files in both folders renamed on 2026-11-25 after what they show). The 5 screenshots in 04-Moodboard/ with an empty comment file were left out. Added on 2026-11-23: 8 screenshots of the Trenitalia Smart Caring flow in 04-Moodboard/reference-trenitalia/smart-caring/, taken by the author on 2026-11-23 on train 16403 (Bassano–Venezia), with the author's comment that Smart Caring is close to the prototype's warning and that the prototype's advantage is giving the alternatives when something goes wrong. Added on 2026-11-25: 3 more screenshots of a Smart Caring notification on train 16403 (24 November 2026, 20:40), with the author's description of the order in which they appear. Added on 2026-11-30: 4 screenshots of the Trenitalia app in 04-Moodboard/reference-trenitalia/ (09 to 12: home with quick search, outbound results, trip details with the stops folded and unfolded). Added on 2026-12-02: 6 screenshots of the Trenitalia ticket purchase flow in 04-Moodboard/reference-trenitalia/ (13 to 18), taken by the author on 2 December 2026 on the route Bassano Del Grappa–Padova, with the author's description of the steps and the author's plan to add this flow to the prototype so that notifications can be set up already at this step. Edited on 2026-12-02: sizes and colours measured on screenshots 13 to 18 (pixels divided by 3, the iPhone scale) and how the prototype adapts the flow, after the author asked for the purchase screens to match the screenshots one to one, all texts in English, accessibility left aside for now. Images read by the AI; colour values estimated from the screenshots."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: visual analysis of the commented references, drafted by AI from the author's comments
@@ -29,7 +29,7 @@ The prototype's features live **inside the Trenitalia app**, so the Trenitalia s
 
 ## Trenitalia colours
 
-Source: screenshots in [reference-trenitalia/](reference-trenitalia/). Values are estimated.
+Source: screenshots in [reference-trenitalia/](reference-trenitalia/). Values are estimated. The measured values of the purchase screens, which replace these where they differ, are in "Trenitalia · measured values of the purchase screens" below.
 
 | Role | Estimated colour | Where it appears |
 |---|---|---|
@@ -48,7 +48,7 @@ Source: screenshots in [reference-trenitalia/](reference-trenitalia/). Values ar
 
 ## Trenitalia typography
 
-The Trenitalia app uses a geometric, rounded sans serif (similar to Figtree). In the prototype: Figtree or, as a fallback, the system font.
+The Trenitalia app uses a geometric, rounded sans serif (similar to Figtree). In the prototype: Figtree, served from the prototype's own fonts folder (weights 400 to 700) since 2026-12-02.
 
 - **Page title**: large, bold, left aligned ("Ricerca il tuo viaggio", "Recupera biglietto", "Infomobilità").
 - **Times** in results: large and bold (`20:25 - 21:39`), they are the main information.
@@ -90,6 +90,30 @@ The flow the author follows to buy a ticket, step by step, on the route Bassano 
 6. **Offer selection** ([18](reference-trenitalia/18-buy-offer-selection.png)): tapping the first train opens the petrol header "Andata" (a red dot on the cart). A summary of the train: Regionale logo, 16549, "i", route in bold, "03 Dic, 13:40 · 1 Adulto" with calendar and person icons, a chevron to fold it. "Seleziona il servizio/classe" with horizontal cards ("2ª Classe da 5,85 €", selected with a petrol border; "2ª Classe Smart" cut off), "Seleziona l'offerta" with the card "ORDINARIA 5,85 €" and an "i", a row "Vedi altre offerte" with a ticket icon and a chevron. A fixed bottom bar with the price "5,85 €", the red link "Vedi carrello" and the red button "Continua".
 
 Components seen here and not listed above: the **full-height date sheet** with month calendar and hour pills, the **swap button** on the From/To block, the **"Più veloce" band** on the first result, the **floating "Filtri" button**, the **selectable cards** for class and offer (petrol border when chosen), and the **fixed price bar** with "Continua".
+
+## Trenitalia · measured values of the purchase screens
+
+Measured on screenshots 13 to 18 on 2 December 2026: positions and sizes are the screenshot pixels divided by 3 (iPhone at 3x, a 390 point wide screen); font sizes come from comparing the width of each text with the same text set in Figtree; colours are read from single pixels, so a value can be off by a shade on anti-aliased edges.
+
+- **Text sizes.** Screen titles ("Ricerca il tuo viaggio", "Quando vuoi partire?") 20, semibold. Body text, field values, card titles, station names 15. Labels and secondary lines ("Da", "Andata", "2ª Classe ORDINARIA", "1h 4min · Diretto") 14. Buttons ("Ricerca viaggio", "Continua") 16. Times in the results ("13:40 - 14:44") 18, semibold; the price in the results 18, bold, after a 14 "da". Small labels inside the green boxes ("Andata", "Passeggeri") 12. Bottom bar labels 12. The "Acquista un biglietto" title on the home is only 15, semibold.
+- **Text colours.** Black `#000000` for titles and values; grey `#4B5563` for labels, placeholders and secondary lines; lighter grey `#9CA3AF` for weekdays, past days and the unselected days on the green header.
+- **Petrol green.** `#005150` for headers, chosen day and hour, links ("Aggiungi buono sconto"), the border of the chosen cards. The search boxes on the green header are `#296D6C`. The bottom bar uses a darker `#204F4F` for the current item and its 2 point line.
+- **Red.** Button gradient from `#821826` to `#E11837`, left to right. Swap button `#FADADF` with a `#E21937` icon. Chip "Acquisto rapido" `#F5DBDF` with `#CF343E` text. Underlined link "Modifiche della Circolazione Programmata" `#821C19`.
+- **Greys and surfaces.** Card and divider borders `#E5E7EB`. Field borders (From/To block, Andata and Passeggeri boxes, Annulla button) `#B6BCC8`. The "Ricerche veloci" section `#F9FAFA` under an 8 point band of `#F3F4F6`; the same `#F3F4F6` separates the result cards (4 points). Chosen class and offer cards `#F7F9F9`. Behind the date sheet `#474747`.
+- **Other colours.** "Più veloce" band `#D8E5FF` with `#1F393C` text. Regionale wordmark `#3DAE2B`. Ring around the chosen day `#80A8A7`.
+- **Sizes.** From/To block: two rows of 48, 1 point border, corners about 8. Round search button on the home 48 across; swap button on the form 40. Andata, Passeggeri and the other boxes 56 high, 8 apart. Filter pills 30 high. Main button 56 high, corners about 12. Calendar: day circles 40 across, rows 48 apart, a 4 point ring around the chosen day. Hour pills 68 by 42. Results: card text 16 from the left, cards 4 apart; the fastest card sits 4 points inside the blue band. "Filtri" button 93 by 38, floating near the bottom. Offer: class cards 244 wide and 68 high, offer card 181 by 108, price bar with a 56 high "Continua" 180 wide. The home sheet starts 385 from the top of the screen with corners of about 24.
+
+## Trenitalia · how the prototype adapts the purchase flow
+
+Decided by the author on 2 December 2026 while building the flow.
+
+- **The prototype opens on the Trenitalia home**, not on Infomobilità. Home and Acquista in the bottom bar lead to the purchase flow, Infomobilità to the followed trains. The bottom bar hides inside the flow, as in the app.
+- **The home photo** is cut from screenshot 13, with the Trenitalia header (menu, logo, bell, avatar) inside the image; the Italian promotion text is blurred out and written again in English over it.
+- **All texts are in English**, the Trenitalia ones too (tab bar, header chips, promotion); only the logo and the station names stay as they are.
+- **The prototype's addition** is a card "Get warnings about this train" on the offer screen, under "Vedi altre offerte": it opens the set-up of the usual train already filled with the train and the two stops of the ticket (specification 01, R6).
+- **Elements that only show**: menu, bell, avatar, "Aggiungi ritorno", trip type, the two filter pills, discount code, CO₂ icon, "Filtri", the "Smart" class card and "Vedi altre offerte" look as in the app but do nothing. "Continua" opens the existing ticket screen; price and payment stay out of the prototype.
+- **Routes with no train in the mock data** get made-up trains, so that every search shows results.
+- **Accessibility is left aside for now**: the field borders keep the Trenitalia grey `#B6BCC8`, below the 3:1 contrast on white.
 
 ## Trenitalia Smart Caring · the existing notification feature
 

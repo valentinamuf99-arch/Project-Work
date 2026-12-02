@@ -11,67 +11,69 @@
   "defaultLimit": 5,
   "limitOptions": [5, 10, 15, 20, 25, 30],
   "headerTabs": [
-    "N. Treno",
-    "Tabellone",
-    "Da/a",
-    "Treni seguiti"
+    "Train no.",
+    "Departures",
+    "From/to",
+    "Followed trains"
   ],
-  "currentHeaderTab": "Treni seguiti",
+  "currentHeaderTab": "Followed trains",
   "tabBar": [
     {
       "label": "Home",
-      "icon": "assets/icons/tab-home.svg"
+      "icon": "assets/icons/tab-home.svg",
+      "view": "home"
     },
     {
-      "label": "I miei viaggi",
+      "label": "My trips",
       "icon": "assets/icons/tab-trips.svg"
     },
     {
-      "label": "Acquista",
-      "icon": "assets/icons/tab-buy.svg"
+      "label": "Buy",
+      "icon": "assets/icons/tab-buy.svg",
+      "view": "buy"
     },
     {
-      "label": "Infomobilità",
+      "label": "Infomobility",
       "icon": "assets/icons/tab-infomobility.svg",
-      "current": true
+      "view": "info"
     },
     {
-      "label": "Carte fedeltà",
+      "label": "Cards",
       "icon": "assets/icons/tab-cards.svg"
     }
   ],
   "homeApps": [
     {
-      "label": "Foto",
+      "label": "Photos",
       "glyph": "🌼",
       "color": "#ffffff"
     },
     {
-      "label": "Mappe",
+      "label": "Maps",
       "glyph": "🧭",
       "color": "#7fd37a"
     },
     {
-      "label": "Meteo",
+      "label": "Weather",
       "widget": true
     },
     {
-      "label": "Fotocamera",
+      "label": "Camera",
       "glyph": "📷",
       "color": "#c9ccd1"
     },
     {
-      "label": "Salute",
+      "label": "Health",
       "glyph": "❤️",
       "color": "#ffffff"
     },
     {
-      "label": "Impostazioni",
+      "label": "Settings",
       "glyph": "⚙️",
       "color": "#8e8e93"
     },
     {
-      "label": "Calcolatrice",
+      "label": "Calculator",
       "glyph": "🧮",
       "color": "#1c1c1e"
     },
@@ -80,32 +82,32 @@
       "trenitalia": true
     },
     {
-      "label": "Libri",
+      "label": "Books",
       "glyph": "📖",
       "color": "#ff9500"
     },
     {
-      "label": "Note",
+      "label": "Notes",
       "glyph": "📝",
       "color": "#ffd60a"
     },
     {
-      "label": "Orologio",
+      "label": "Clock",
       "glyph": "⏰",
       "color": "#1c1c1e"
     },
     {
-      "label": "Musica",
+      "label": "Music",
       "glyph": "🎵",
       "color": "#ff375f"
     },
     {
-      "label": "File",
+      "label": "Files",
       "glyph": "📁",
       "color": "#ffffff"
     },
     {
-      "label": "Calendario",
+      "label": "Calendar",
       "glyph": "📅",
       "color": "#ffffff"
     },
@@ -115,14 +117,14 @@
       "color": "#1e90ff"
     },
     {
-      "label": "Podcast",
+      "label": "Podcasts",
       "glyph": "🎙️",
       "color": "#a259ff"
     }
   ],
   "homeDock": [
     {
-      "label": "Telefono",
+      "label": "Phone",
       "glyph": "📞",
       "color": "#34c759"
     },
@@ -132,12 +134,12 @@
       "color": "#ffffff"
     },
     {
-      "label": "Messaggi",
+      "label": "Messages",
       "glyph": "💬",
       "color": "#34c759"
     },
     {
-      "label": "Musica",
+      "label": "Music",
       "glyph": "🎵",
       "color": "#ff375f"
     }
@@ -145,6 +147,48 @@
   "homeWeather": {
     "place": "Bassano",
     "temp": "4°",
-    "note": "Nuvoloso"
+    "note": "Cloudy"
+  },
+  "buy": {
+    "calendarStart": "2026-11-30",
+    "hero": "assets/images/home-hero.jpg",
+    "icons": {
+      "search": "assets/icons/tab-buy.svg",
+      "handle": "assets/icons/chevron-up-grey.svg",
+      "swapVertical": "assets/icons/swap-vertical.svg",
+      "swapHorizontal": "assets/icons/swap-horizontal.svg",
+      "close": "assets/icons/close.svg",
+      "closeCircle": "assets/icons/close-circle.svg",
+      "plusCircle": "assets/icons/plus-circle.svg",
+      "plus": "assets/icons/plus.svg",
+      "info": "assets/icons/info.svg",
+      "infoBlack": "assets/icons/info-black.svg",
+      "back": "assets/icons/arrow-left-white.svg",
+      "home": "assets/icons/home-white.svg",
+      "cart": "assets/icons/cart-white.svg",
+      "next": "assets/icons/chevron-right.svg",
+      "fold": "assets/icons/chevron-up.svg",
+      "calendar": "assets/icons/calendar.svg",
+      "person": "assets/icons/person.svg",
+      "ticket": "assets/icons/tab-trips.svg",
+      "filter": "assets/icons/filter-white.svg",
+      "bell": "assets/icons/bell.svg",
+      "co2": "assets/icons/co2.svg"
+    },
+    "quickSearch": {
+      "from": "Bassano",
+      "to": "Mestre"
+    },
+    "fare": {
+      "class": "2nd Class",
+      "smartClass": "2nd Class Smart",
+      "offer": "STANDARD",
+      "price": "€5.85"
+    },
+    "madeUp": {
+      "count": 6,
+      "every": 30,
+      "minutes": [35, 110]
+    }
   }
 }

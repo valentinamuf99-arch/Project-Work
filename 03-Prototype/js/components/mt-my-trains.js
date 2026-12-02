@@ -43,6 +43,13 @@ class MtMyTrains extends HTMLElement {
     this.querySelector('mt-train-setup input').focus();
   };
 
+  // From the purchase flow: the set-up opens with the train and the two stops already chosen.
+  follow(train) {
+    this.adding = true;
+    this.render();
+    this.querySelector('mt-train-setup').preset = train;
+  }
+
   render() {
     const saved = store.saved;
     const list = saved.length ? `

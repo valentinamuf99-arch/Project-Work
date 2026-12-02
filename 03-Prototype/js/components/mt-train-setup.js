@@ -46,6 +46,23 @@ class MtTrainSetup extends HTMLElement {
       this.dispatchEvent(new CustomEvent('setup-cancelled', { bubbles: true })));
   }
 
+  // From the purchase flow (number, from, to): the train found and both stops chosen; the commuter
+  // still sets the limit and the days. Focus goes to the limit, or to the message when already saved.
+  set preset({ number, from, to }) {
+    this.form.number.value = number;
+    this.find();
+    if (!this.train) { // already saved
+      const message = this.querySelector('.number-message');
+      message.tabIndex = -1;
+      return message.focus();
+    }
+    const index = name => String(this.train.stops.findIndex(s => s.stop === name));
+    this.form.from.value = index(from);
+    this.form.to.value = index(to);
+    this.checkStops();
+    this.form.limit.focus();
+  }
+
   // The chosen limit, shown large above the slider and read out by screen readers.
   showLimit = () => {
     const minutes = this.form.limit.value;

@@ -25,6 +25,8 @@ class Store extends EventTarget {
 
   init(data) {
     this.data = data;
+    // Trains made up by the purchase flow for routes with none in trains.json come back after a reload.
+    for (const t of read('mt-made-up') ?? []) if (!data.trains.some(x => x.number === t.number)) data.trains.push(t);
     this.#restore();
     // A second window (commuter or facilitator) follows the changes made in this one.
     addEventListener('storage', e => { if (e.key?.startsWith('mt-')) { this.#restore(); this.#emit('scenario'); } });
@@ -57,6 +59,13 @@ class Store extends EventTarget {
     this.#save();
     this.#emit('clock');
     if (this.#events().some(e => toMinutes(e.at) > from && toMinutes(e.at) <= this.minutes)) this.#emit('running');
+  }
+
+  // A train made up by the purchase flow joins the mock trains in memory, so it can be followed.
+  addTrain(train) {
+    if (this.data.trains.some(t => t.number === train.number)) return;
+    this.data.trains.push(train);
+    write('mt-made-up', [...(read('mt-made-up') ?? []), train]);
   }
 
   saveTrain(train) {

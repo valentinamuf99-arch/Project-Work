@@ -1,6 +1,6 @@
 import { store } from '../store.js';
 
-// The Trenitalia Infomobilità header: page title and its section chips, the followed trains current.
+// The Trenitalia Infomobility header: page title and its section chips, the followed trains current.
 // The chips are not links: the prototype only has the followed trains.
 class MtHeader extends HTMLElement {
   connectedCallback() {

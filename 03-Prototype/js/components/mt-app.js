@@ -25,8 +25,9 @@ class MtApp extends HTMLElement {
         <div class="status-bar" aria-hidden="true"><span class="time"></span></div>
         <mt-push></mt-push>
         <div class="screen">
-          <mt-header></mt-header>
-          <main><mt-warnings></mt-warnings><mt-my-trains></mt-my-trains></main>
+          <mt-buy></mt-buy>
+          <mt-header hidden></mt-header>
+          <main hidden><mt-warnings></mt-warnings><mt-my-trains></mt-my-trains></main>
         </div>
         <mt-tab-bar></mt-tab-bar>
         <mt-ticket hidden></mt-ticket>
@@ -42,8 +43,13 @@ class MtApp extends HTMLElement {
     this.addEventListener('push-opened', this.openWarning);
     this.addEventListener('buy-ticket', this.openTicket);
     this.addEventListener('ticket-closed', this.closeTicket);
+    this.addEventListener('tab-selected', e => this.show(e.detail));
+    this.addEventListener('buy-step-changed', this.syncView);
+    this.addEventListener('follow-train', this.followTrain);
     store.addEventListener('change', this.sync);
     this.sync();
+    this.view = 'home'; // the app opens on the Trenitalia home (author's decision, 2026-12-02)
+    this.syncView();
   }
 
   sync = () => {
@@ -54,6 +60,32 @@ class MtApp extends HTMLElement {
     this.querySelector('.other-app').hidden = !on;
     for (const part of this.querySelectorAll('mt-tab-bar, mt-ticket')) part.inert = on;
     this.querySelector('.screen').inert = on || this.querySelector('mt-ticket').hasAttribute('open');
+  };
+
+  // Bottom bar: Home and Buy open the purchase flow, Infomobility the followed trains.
+  show(view) {
+    this.view = view;
+    if (view !== 'info') this.querySelector('mt-buy').setAttribute('step', view === 'home' ? 'home' : 'search');
+    this.syncView();
+  }
+
+  // Which part of the screen shows, the bottom bar (hidden inside the purchase flow) and the status bar colour.
+  syncView = () => {
+    const info = this.view === 'info', step = this.querySelector('mt-buy').getAttribute('step');
+    this.querySelector('mt-buy').hidden = info;
+    for (const part of this.querySelectorAll('mt-header, .screen > main')) part.hidden = !info;
+    const bar = this.querySelector('mt-tab-bar');
+    bar.hidden = !info && step !== 'home';
+    bar.setAttribute('current', info ? 'info' : 'home');
+    this.querySelector('.phone').dataset.view = info ? 'info' : step;
+    if (info) { const chips = this.querySelector('mt-header ul'); chips.scrollLeft = chips.scrollWidth; } // hidden at start: scroll the current chip into view now
+    this.querySelector('.screen').scrollTop = 0;
+  };
+
+  // From the offer screen to the set-up, already filled with the train and the two stops.
+  followTrain = e => {
+    this.show('info');
+    this.querySelector('mt-my-trains').follow(e.detail);
   };
 
   // From a warning to the same train (spec 02, R3).
@@ -81,11 +113,12 @@ class MtApp extends HTMLElement {
   // From the push banner (in the app or from another app) to the newest warning in the page.
   openWarning = () => {
     if (store.elsewhere) store.setElsewhere(false);
+    if (this.view !== 'info') this.show('info');
     const warning = this.querySelector('mt-warnings ol > li');
     if (!warning) return;
     warning.tabIndex = -1;
     warning.focus({ preventScroll: true });
-    this.querySelector('mt-header').scrollIntoView(); // top of the app, so the Infomobilità header shows too
+    this.querySelector('mt-header').scrollIntoView(); // top of the app, so the Infomobility header shows too
   };
 
   disconnectedCallback() {

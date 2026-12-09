@@ -2,7 +2,7 @@
 title: "Specification 03 · Another way to make the trip: the warning comes with the next workable way for the same trip, trains first"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concept 11, verdict dropped), user story F1 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md; other modes, the meaning of 'next', the re-warning and the ticket button added on 2026-11-16 by the author's decision. Interview notes and transcripts not read."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concept 11, verdict dropped), user story F1 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md; other modes, the meaning of 'next', the re-warning and the ticket button added on 2026-11-16 by the author's decision. Interview notes and transcripts not read. Edited on 2026-12-09: R4 "Buy ticket" shown as a quiet link, and no vehicle pictures, author's decisions taken while testing the prototype."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -30,7 +30,7 @@ An office-day commuter on an early train from the Bassano line who, if the train
 | R1 | The app | Sends a warning about the saved train (at or beyond the limit, or cancelled). | The app looks for the next way that leaves the commuter's get-on stop and reaches the get-off stop, and shows it with its departure and arrival times and its own delay, if any. Trains come first, from the operator's running information; other means of transport (bus, replacement bus, taxi and the like) come after the trains. | "Next" has two readings, and the app shows both when they differ: the way with the earliest arrival at the get-off stop, and the way with the earliest departure that goes to the same get-off stop. When one way is both, it is shown once. If the saved train, even late, still arrives first, it is shown as the next way. Trains always come before other means of transport, whatever their times. A taxi has no timetable: it is shown as a way, without departure and arrival times. The times of other means of transport are made up for the prototype (author's decision, 2026-11-16), not read from an operator. | An option is shown with the warning. |
 | R2 | The app | Finds no train and no other means of transport that reaches the get-off stop on the same day. | The app says that no other way was found for this trip today. It never invents an option. | If no train is found but another means of transport is, the app says that no other train was found and shows the other way. | "No other way found" is shown. |
 | R3 | The operator's running information | Changes the way shown after the warning: it is late by the commuter's limit or more, or cancelled. | The app sends another warning, unasked, with the new delay or the cancellation, and the next way found again under R1. | The limit is the one the commuter set for the saved train (see "My train and my limit", R3); the same limit applies to the way shown. A delay under the limit sends no new warning. Same day window as the own-train warning (see "Warned about my own train"). | A new warning has been sent; the option shown is updated. |
-| R4 | The commuter | Taps "Buy ticket" next to an option. | The app opens the ticket purchase screen for that option, with the get-on stop, the get-off stop and the departure already filled in. | Only on options that sell a ticket (train, bus). A taxi has no button. | The ticket purchase screen is open. |
+| R4 | The commuter | Taps "Buy ticket" next to an option. | The app opens the ticket purchase screen for that option, with the get-on stop, the get-off stop and the departure already filled in. | Only on options that sell a ticket (train, bus). A taxi has no link. "Buy ticket" is a quiet text link, not a coloured button: the warning is there to inform and to show the ways, not to sell (author's decision, 2026-12-09). | The ticket purchase screen is open. |
 
 ## States and data
 
@@ -39,20 +39,20 @@ An office-day commuter on an early train from the Bassano line who, if the train
 
 ## What the commuter gets and does
 
-1. **Warning with an option.** Under the warning: "Next way: the 06:xx from [get-on stop], arrives [get-off stop] at 07:xx." If that train is late too, its delay follows on the same line. A "Buy ticket" button sits at the end of the line.
-2. **Warning, first to leave and first to arrive differ.** Two lines: "Leaves first: ..." and "Arrives first: ...", each with its times and its "Buy ticket" button.
+1. **Warning with an option.** Under the warning: "Next way: the 06:xx from [get-on stop], arrives [get-off stop] at 07:xx." If that train is late too, its delay follows on the same line. A "Buy ticket" link sits under the line.
+2. **Warning, first to leave and first to arrive differ.** Two lines: "Leaves first: ..." and "Arrives first: ...", each with its times and its "Buy ticket" link.
 3. **Warning, the late train still arrives first.** "Next way: your train, arrives [get-off stop] at 07:xx." The commuter sees that waiting is still the quickest.
-4. **Warning, other means of transport.** After the trains: "Bus: leaves [stop] at 06:xx, arrives [get-off stop] at 07:xx" with "Buy ticket"; "Taxi" without times and without the button.
+4. **Warning, other means of transport.** After the trains: "Bus: leaves [stop] at 06:xx, arrives [get-off stop] at 07:xx" with "Buy ticket"; "Taxi" without times and without the link.
 5. **Warning, no train found.** "No other train found for this trip today", followed by the other ways, if any.
 6. **Warning, nothing found.** "No other way found for this trip today."
 7. **The option changes.** The shown way becomes late by the limit or more, or is cancelled: a new warning arrives, with the updated next way (R3).
 8. The commuter can read the option, close it, or tap "Buy ticket". The app takes no other action for them.
 
-Appearance constraint: each option fits on one line under the warning, arrival time and "Buy ticket" included. Trains are listed above other means of transport.
+Appearance constraint: each option fits on one line under the warning, arrival time included, with "Buy ticket" as a link under it. Trains are listed above other means of transport. No option carries a picture of the vehicle: a bus or a taxi has none, so trains get none either (author's decision, 2026-12-09).
 
 ## Example scenarios
 
-1. **Cancelled early train.** Saved train from the Bassano line, get off at Mestre, about 06:00. Cancelled. The next train between the same stops leaves unspecified minutes later; the app shows it with its arrival at Mestre and the "Buy ticket" button (step 1).
+1. **Cancelled early train.** Saved train from the Bassano line, get off at Mestre, about 06:00. Cancelled. The next train between the same stops leaves unspecified minutes later; the app shows it with its arrival at Mestre and the "Buy ticket" link (step 1).
 2. **Late, but still first.** Saved train 30 minutes late. The next train leaves later and arrives after it. The app shows the saved train as the next way (step 3).
 3. **Leaves first, arrives later.** A regional train leaves first but stops everywhere; a faster one leaves after and arrives first at Mestre. The app shows both (step 2). Times: unspecified.
 4. **No train, a bus.** The operator's running information gives no other train between the two stops that day; a bus reaches the get-off stop. The app says no other train was found and shows the bus (step 5). Times: unspecified.
@@ -66,13 +66,14 @@ Appearance constraint: each option fits on one line under the warning, arrival t
 - Given a warning, when the saved train still arrives first, then the app shows the saved train as the next way. (R1, edge)
 - Given a next way that is itself late, when it is shown, then its delay is shown too. (R1, edge)
 - Given trains and other means of transport both found, when they are shown, then the trains come first. (R1)
-- Given a taxi as an option, when it is shown, then it has no times and no "Buy ticket" button. (R1, R4, edge)
+- Given a taxi as an option, when it is shown, then it has no times and no "Buy ticket" link. (R1, R4, edge)
 - Given a warning, when no train reaches the get-off stop that day but a bus does, then the app says no other train was found and shows the bus. (R2, edge)
 - Given a warning, when no way at all reaches the get-off stop that day, then the app says no other way was found. (R2)
 - Given a way shown, when it becomes late by the commuter's limit or more, or is cancelled, then the app sends a new warning with the next way found again. (R3)
 - Given a way shown, when its delay changes but stays under the limit, then the app sends no new warning. (R3, edge)
 - Given a train or bus option, when the commuter taps "Buy ticket", then the ticket purchase screen opens with the two stops and the departure filled in. (R4)
 - Given any option, when it is shown, then the app does not say whether to take it. (R1)
+- Given an option that sells a ticket, when it is shown, then "Buy ticket" is a text link, less prominent than the warning and the option, and no option shows a vehicle picture. (R4)
 
 ## Out of scope
 
@@ -110,7 +111,7 @@ The behaviour comes from F1's "so that" ("look for another way"), carried by con
 | R1 | F1 | TP 10 | P2 Pt.2 [00:06:15] "o cerco un modo alternativo"; P2 Pt.2.1 [00:07:50]; concept 11 "the next workable way"; other means of transport, trains first, and the two readings of "next": author's decision | concept 11 `[thin]`: no feature in the set behind it; other modes and "first to leave" not in the sources; other modes' times made up |
 | R2 | F1 | TP 10 | P2 Pt.2.1 [00:01:34] "non c'è un'alternativa" (counter-evidence, kept as the edge) | |
 | R3 | F1 | TP 10 | Edge from TP 44 (the word changes late); limit from "My train and my limit" R3; re-warning: author's decision | not in the sources |
-| R4 | F1 | TP 10 | Author's decision | not in the sources |
+| R4 | F1 | TP 10 | Author's decision; shown as a link on 2026-12-09 so that the purpose of the warning stays informing | not in the sources |
 
 ## Verifiability pass
 

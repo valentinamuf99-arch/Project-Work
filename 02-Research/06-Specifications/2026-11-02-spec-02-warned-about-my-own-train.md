@@ -2,7 +2,7 @@
 title: "Specification 02 · Warned about my own train: told unasked, the same day before boarding and on board, that my train is past my limit or cancelled"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 1 and 3), user story F1 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 1 and 3), user story F1 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-12-09: R6 operator notices passed on, R7 the notifications screen opened from the bell, R8 one card per train; author's decisions taken while testing the prototype, from two screenshots of the Trenitalia "Notifiche" screen (Smart caring tab, a strike notice) shared by the author."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -34,12 +34,17 @@ An office-day commuter who takes an early train, about six in the morning, on a 
 | R3 | The app | Sends a warning under R1 or R2. | The warning carries, besides the facts: the reason, if known (see "Why it is late"); a way to see where the train is (see "Following my train stop by stop"); the next way to make the trip (see "Another way to make the trip"). | The warning never says whether to go or not, and never recommends one option. | No change. |
 | R4 | The operator's running information | Has no information about the saved train on the day of the trip, or none newer than the scheduled time. | The app sends no warning. When the commuter opens the train, the app says it has no news of this train, and never shows "on time". | The app cannot tell "no news" from "on time" unless the operator's running information says so. | The train is "no news". |
 | R5 | The operator's running information | Gives, after the train has left the get-on stop, a delay at the next stop equal to or greater than the commuter's limit. | The app warns the commuter unasked, on board: the next stop, its scheduled arrival time, and the delay in minutes at that stop. | Only on a trip day, from the departure from the get-on stop until the arrival at the get-off stop. The delay is the one the operator gives for the next stop; if it gives none, the app shows the delay at the last stop reached and says so, and does not compute one (as in "Following my train stop by stop"). Changes and falling back under the limit follow R1: a new warning at every change, and one when the delay is back under the limit. | The train is "on board, at or beyond the limit" or "on board, under the limit"; a warning has been sent. |
+| R6 | The operator | Sends a notice that concerns the saved train, such as a national strike or works on the line. | The app passes it on unasked, in the operator's words, as "Notice from Trenitalia about train N". | Any day, whatever the limit. A notice carries no reason line and no next way, and does not change the train's state (R1 to R5 go on as before). | A notice has been sent. |
+| R7 | The commuter | Taps the bell at the top right of the app header, or a push banner. | The app opens "Notifications", as in the Trenitalia app: two tabs, "Smart caring" (every warning and notice, newest first) and "Promotions" (empty in the prototype). Each row shows date and time, a three-line preview and a dot while unread. Tapping a row opens the whole warning in a bottom sheet and marks it read: for a notice, "Attention" and the full text; for a warning, its lines, the next way and "See where the train is". A push banner opens the newest warning directly. | The bell is part of the app header, anchored at the top while the screen scrolls, on the Infomobility screen and on the home. It shows the number of unread warnings and notices. | The warning or notice is read; the bell's count goes down. |
+| R8 | The app | Shows the warnings of the followed trains. | One card per train: its newest warning (a notice only when the train has nothing else), with the reason, the next way and "See where the train is". The older warnings and notices of that train fold under "N more updates". | The full history, in order, is in "Notifications" (R7). | No change. |
 
 ## States and data
 
 - **Data read:** the saved train, the get-on stop, the get-off stop, the limit, the days (from "My train and my limit"); the train's delay at the get-on stop and at the next stop, the last stop reached, its cancellation, its reason (from the operator's running information).
 - **States of the saved train on a trip day, before boarding:** under the limit (silent) → at or beyond the limit (R1) or cancelled (R2). From at or beyond the limit it can change minutes (new warning, R1), fall back under the limit (new warning, R1) or move to cancelled (R2). Any state can be "no news" when the information is missing (R4).
 - **On board (R5):** after the departure from the get-on stop, the same states apply to the delay at the next stop, until the arrival at the get-off stop. After that, no state is reported.
+- **Data read for notices (R6):** each notice's time, the trains it concerns and its text, from the operator.
+- **Per warning and notice (R7):** read or unread. In the prototype the read state lasts for the session only.
 
 ## What the commuter gets and does
 
@@ -51,6 +56,8 @@ An office-day commuter who takes an early train, about six in the morning, on a 
 6. **Cancelled after a delay warning.** A second warning, as in step 3.
 7. **On board.** A warning arrives unasked when the delay at the next stop reaches the limit: "[next stop]: arrival [N] minutes late, scheduled [hh:mm]." New warnings at every change and when the delay is back under the limit, until the get-off stop. (R5)
 8. **No news.** No warning. If the commuter opens the train, the app says "No news of this train from the operator" (R4).
+9. **A notice from the operator.** A notice arrives unasked, for example the strike text: "Good morning, from 09:00 pm of Thursday 3 December to 09:00 pm of Friday 4 December, there will be a national strike of the staff of Gruppo FS, Trenitalia, Trenitalia Tper and Trenord. Trains may be subject to changes or cancellations. [...]" (R6)
+10. **More than one warning.** The bell shows how many are unread. Tapping it opens "Notifications": the list, newest first; a tap opens one in full and marks it read (R7). On the Infomobility screen each train has one card with its newest warning and "N more updates" (R8).
 
 Appearance constraint: the first line of the warning holds the train and the minutes (or "cancelled"), in that order, and fits on one line. On board, the first line holds the next stop and the minutes, in that order.
 
@@ -62,6 +69,7 @@ Appearance constraint: the first line of the warning holds the train and the min
 4. **No news yet.** The operator's running information has nothing on the train at 05:45. No warning; opening the train shows "No news of this train from the operator" (step 8).
 5. **The delay grows, then shrinks.** Limit 30 minutes. The warning says 30 minutes (step 2); ten minutes later the operator gives 40 minutes, and a new warning says 40 (step 4); later it gives 25, and a warning says the delay is now under the limit (step 5).
 6. **Late on board.** The commuter has boarded on time. Between two stops the train stops and the operator gives a 35-minute delay at the next stop. A warning arrives on board with the next stop and "35 minutes late" (step 7).
+7. **A strike notice before the delay.** At 05:42 the operator sends the strike notice for the saved train; at 05:50 and 05:55 the delay warnings follow. The bell shows 3; "Notifications" lists the three, newest first; the card for the train shows the newest delay warning and "2 more updates" (steps 9 and 10).
 
 ## Acceptance criteria
 
@@ -78,12 +86,18 @@ Appearance constraint: the first line of the warning holds the train and the min
 - Given a delay warning already sent, when the train is then cancelled, then the app sends a second warning "cancelled". (R2, edge)
 - Given a warning, when the commuter reads it, then it contains no advice to go or not to go. (R3)
 - Given no information about the train, when the commuter opens it, then the app shows "No news of this train from the operator" and not "on time". (R4)
+- Given a notice from the operator about the saved train, when it arrives, then the app passes it on with the operator's text, without a reason line or a next way, and the train's state does not change. (R6)
+- Given three warnings, none opened, when the commuter looks at the app header, then the bell shows 3, on the Infomobility screen and on the home, also after scrolling. (R7)
+- Given the notifications screen, when the commuter taps an unread row, then the warning opens in full and the bell's count goes down by one. (R7)
+- Given a push banner, when the commuter taps it, then the notifications screen opens with the newest warning open. (R7)
+- Given a train with three warnings, when the commuter looks at the followed trains, then there is one card for the train with the newest warning and "2 more updates". (R8)
 
 ## Out of scope
 
 - A verdict or a recommendation (go, don't go, leave now).
 - Warnings after the train has reached the get-off stop.
-- Strikes announced days ahead, and notices about the whole network.
+- Notices about the whole network that name no saved train. Strikes and works reach the commuter only when the operator ties them to a saved train (R6).
+- Promotions: the tab exists, as in the Trenitalia app, and stays empty.
 - Warnings about trains other than the saved one.
 
 ## Links to other parts of the app
@@ -122,6 +136,9 @@ F1 is the main story. The concept narrows the moment to the same day, from home 
 | R3 | F1 | TP 10 | F1 "so that I can decide"; concept: "the warning gives the facts; the decision stays with the commuter" | concept 8 V `[weak]`; concept 11 `[thin]` |
 | R4 | F1 | TP 11, TP 44 | TP 11 and TP 44: the word arrives minutes ahead or late; concept assumption "The delay is known before the commuter leaves" | TP 11 (?) |
 | R5 | F11 (in part) | | F11 P1 [00:10:02] "vediamo che il treno sta fermo", [00:16:19] "qual è la tempistica"; on-board warning: author's decision | not in the concept; F11 asks for how long it stays, not the delay at the next stop |
+| R6 | F1 (in part) | TP 10 | Author's decision 2026-12-09, from a screenshot of a Trenitalia strike notice (Smart caring) shared by the author | `[weak]` not in the interview material |
+| R7 | none | none | Author's decision 2026-12-09, from screenshots of the Trenitalia "Notifiche" screen: the bell, the two tabs, the rows with date and dot, the bottom sheet with "Chiudi" | no story asks for it |
+| R8 | none | none | Author's decision 2026-12-09 (option C of three): the card shows the state at a glance, the notifications keep the history | no story asks for it |
 
 ## Verifiability pass
 
@@ -133,6 +150,8 @@ F1 is the main story. The concept narrows the moment to the same day, from home 
 | R3 | The reason or the next way is empty and the warning looks broken. | Handled in "Why it is late" and "Another way to make the trip" (they say so). | Nothing. | `[note]` |
 | R4 | The commuter reads silence as "on time" and goes to the station. | Whether the app should warn about "no news" unasked. | Nothing. | `[fixable]` |
 | R5 | The operator gives no delay for the next stop, and the delay at the last stop reached is out of date. | Nothing the app can check; the rule says what it shows. | Whether the shown delay holds at the next stop. | `[note]` |
+| R6 | A long notice pushes the delay warning out of sight in the push banner and the list. | How long a notice may be in a preview: the list cuts it at three lines. | Nothing. | `[note]` |
+| R7 | The read state is lost on reload in the prototype, so the bell counts warnings already read. | Nothing for the prototype; a real app keeps it. | Nothing. | `[note]` |
 
 ## Assumptions and open questions
 
@@ -140,4 +159,5 @@ F1 is the main story. The concept narrows the moment to the same day, from home 
 - **Silence is understood as "no problem".** Nothing in the material tests it. Test: show P2 a calm morning with no warning and ask what he concludes.
 - **The warning reaches the commuter at home.** TP 10 has P2 and P3 checking before leaving; ⚠C5 says the benchmark claims they open an app only to buy tickets. Test: ask P2 how he checked on the last late morning.
 - **Warnings at every change are welcome, not noise.** Nothing in the material tests it. Test: show P2 a morning with three warnings in ten minutes and ask whether he would keep them on.
+- **The bell and "Notifications" are found and understood** (R7, author's decision, 2026-12-09). Test: in the prototype test, after three warnings, ask participants to find the first one; see whether they use the bell, the card's "N more updates" or neither.
 - **The same limit fits on board.** The limit was set for deciding whether to leave home; on board the commuter may want to know smaller delays, for a connection at Mestre. Test: ask P2 what delay on board would change what he does.

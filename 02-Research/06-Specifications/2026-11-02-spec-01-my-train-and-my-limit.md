@@ -2,7 +2,7 @@
 title: "Specification 01 · My train and my limit: the commuter names their usual train, their stops and the delay that would change their plans"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 41 and 3), user stories F1 and F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-11-25: R3 default limit of 5 minutes and R4 days picked by the commuter, both author decisions taken while testing the prototype. Edited again on 2026-11-25: R5 removing a saved train, author's decision. Edited on 2026-11-30: R3 limit chosen on a slider from 5 to 30 minutes in steps of 5, author's decision taken while testing the prototype, to be tested with participants. Edited on 2026-12-02: R6 starting the set-up from the ticket purchase, author's decision taken while adding the Trenitalia purchase flow (04-Moodboard/reference-trenitalia 13 to 18) to the prototype."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 41 and 3), user stories F1 and F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-11-25: R3 default limit of 5 minutes and R4 days picked by the commuter, both author decisions taken while testing the prototype. Edited again on 2026-11-25: R5 removing a saved train, author's decision. Edited on 2026-11-30: R3 limit chosen on a slider from 5 to 30 minutes in steps of 5, author's decision taken while testing the prototype, to be tested with participants. Edited on 2026-12-02: R6 starting the set-up from the ticket purchase, author's decision taken while adding the Trenitalia purchase flow (04-Moodboard/reference-trenitalia 13 to 18) to the prototype. Edited on 2026-12-09: R1 finding the train by route, by the commuter's pass or by number, author's decision taken while testing the prototype, after reading the P2, P3, P5 and P6 interview notes on how they buy tickets and name their train."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -10,7 +10,7 @@ tags: [train, work-commute, university-commute, routine, deciding, warning]
 confidence: low
 grade: tertiary
 status: draft
-related: [../plan.md, 2026-11-02-specification-instructions.md, ../05-Ideation/2026-10-26-05-concept-ai.md, ../05-Ideation/2026-10-26-04-prioritisation-ai.md, ../04-Synthesis/2026-10-23-03-user-stories-ai.md, ../04-Synthesis/2026-10-23-02-features-ai.md, ../04-Synthesis/2026-10-23-01.1-touchpoints-ai.md, ../05-Ideation/2026-10-26-01.1-how-might-we-ai.md, ../01.3-Raw/2026-10-24-gaps-notes.md, ../04-Synthesis/User Stories/2026-10-23-user-story-01-f01-own-train-alert-before-leaving.md, ../04-Synthesis/User Stories/2026-10-23-user-story-06-f08-own-train-stop-by-stop.md, 2026-11-02-spec-02-warned-about-my-own-train.md, 2026-11-02-spec-03-another-way-to-make-the-trip.md, 2026-11-02-spec-04-following-my-train-stop-by-stop.md, ../../04-Moodboard/2026-11-23-design-moodboard.md]
+related: [../plan.md, 2026-11-02-specification-instructions.md, ../05-Ideation/2026-10-26-05-concept-ai.md, ../05-Ideation/2026-10-26-04-prioritisation-ai.md, ../04-Synthesis/2026-10-23-03-user-stories-ai.md, ../04-Synthesis/2026-10-23-02-features-ai.md, ../04-Synthesis/2026-10-23-01.1-touchpoints-ai.md, ../05-Ideation/2026-10-26-01.1-how-might-we-ai.md, ../01.3-Raw/2026-10-24-gaps-notes.md, ../04-Synthesis/User Stories/2026-10-23-user-story-01-f01-own-train-alert-before-leaving.md, ../04-Synthesis/User Stories/2026-10-23-user-story-06-f08-own-train-stop-by-stop.md, 2026-11-02-spec-02-warned-about-my-own-train.md, 2026-11-02-spec-03-another-way-to-make-the-trip.md, 2026-11-02-spec-04-following-my-train-stop-by-stop.md, ../../04-Moodboard/2026-11-23-design-moodboard.md, ../01.1-Notes/2026-10-07-interview-matteo-galvagni.md, ../01.1-Notes/2026-10-07-interview-lorena-tonuzi.md, ../01.1-Notes/2026-10-09-interview-anna-baggio.md, ../01.1-Notes/2026-10-09-interview-benedetta-rossi.md]
 ---
 
 # Part A · Specification
@@ -28,7 +28,7 @@ On a calm day, the commuter tells the app which train they take every day, where
 
 | rule | actor | action | response | conditions and edges | state changes |
 |---|---|---|---|---|---|
-| R1 | The commuter | Names their usual train by its number. | The app finds the train in the operator's running information and shows its route: origin, stops, destination and scheduled times. | Only a train the operator's running information knows. If the number is not found, the app says so and saves nothing; it never guesses a near match. The commuter can save more than one usual train: each one is set up on its own, with its own stops, limit and days (R2 to R4). A number already saved is not saved twice: the app says so. | A train is chosen, not yet saved. |
+| R1 | The commuter | Finds their usual train in one of three ways: by route (two stations, the way offered first), by their pass (its two stations, already known to the app), or by its number. | By route or by pass, the app lists the direct trains from the first station to the second, by departure time, each with its number and its scheduled times at the two stations; when the commuter picks one, the app shows its route (origin, stops, destination and scheduled times) with the two stations already chosen as the get-on and get-off stops (R2). By number, the app finds the train in the operator's running information and shows its route. | Only trains the operator's running information knows. By route, both stations are required and must differ; if no direct train runs between them, the app says so. By number, if the number is not found, the app says so and saves nothing; it never guesses a near match. The commuter can save more than one usual train: each one is set up on its own, with its own stops, limit and days (R2 to R4). A number already saved is not saved twice: the app says so. | A train is chosen, not yet saved. |
 | R2 | The commuter | Picks, on that route, the stop where they get on and the stop where they get off. | The app shows the scheduled departure from the first and arrival at the second, and saves the train with the two stops. | The get-off stop must come after the get-on stop on the route. If the commuter changes trains (for example at Mestre), the get-off stop is where they leave this train; the second train is unspecified. | The usual train is saved, with the commuter's two stops. |
 | R3 | The commuter | Sets the delay, in minutes, that would change their plans. | The app saves it as the commuter's limit and says, in one sentence, what it means: "You will be told when this train is N minutes late or more, or cancelled." | A limit is required to save the set-up. The field starts at 5 minutes, which the commuter can change (author's decision, 2026-11-25). The commuter picks the limit on a slider from 5 to 30 minutes, in steps of 5 (author's decision, 2026-11-30; to be tested with participants). [open] Whether a limit of zero (told of any delay) is allowed. | The limit is saved; the warning is active for this train. |
 | R4 | The commuter | Chooses on which days they take the train. | The app saves the days. | The app offers only the days the train runs, none ticked; the commuter ticks the days they take it (author's decision, 2026-11-25). At least one day is required to save the set-up. | The days are saved. |
@@ -39,12 +39,13 @@ On a calm day, the commuter tells the app which train they take every day, where
 
 - **Data from the commuter, for each saved train:** the train number, the get-on stop, the get-off stop, the limit in minutes, the days (R4).
 - **Data from the operator's running information:** the train's route, its stops and scheduled times.
-- **States, for each train:** no train saved → train chosen (R1, or from a ticket being bought, R6) → train saved with stops (R2) → warning active (R3) → removed (R5), back to no train saved. A commuter with one train saved can start again from R1 to add another.
+- **Data from the commuter's account with the operator:** the pass, when they have one: its two stations (R1).
+- **States, for each train:** no train saved → train chosen (R1 by route, pass or number, or from a ticket being bought, R6) → train saved with stops (R2) → warning active (R3) → removed (R5), back to no train saved. A commuter with one train saved can start again from R1 to add another.
 
 ## What the commuter gets and does
 
-1. **No train saved.** The app asks for the number of the train the commuter takes every day.
-2. **Number entered.** The app shows the route with its stops and times (R1), or says "No train with this number was found" and keeps the field open.
+1. **No train saved.** The app asks which train the commuter takes every day and offers three ways to find it: "Route" (chosen first), "Pass" and "Train no." (R1).
+2. **Train found.** By route: the commuter picks the two stations and taps "Show trains"; the app lists the direct trains between them, or says no direct train runs between them. By pass: the app shows the pass's two stations ("Your monthly pass: Bassano → Mestre") and lists the direct trains between them at once. Picking a train from either list shows its route with the two stations already chosen, and the set-up goes on from step 3. By number: the app shows the route with its stops and times, or says "No train with this number was found" and keeps the field open (R1).
 3. **Stops chosen.** The app shows "You get on at A at 06:xx and get off at B at 07:xx" with the scheduled times (R2).
 4. **Limit set.** The slider shows 5 minutes; the commuter keeps it or moves it, in steps of 5, up to 30. The app confirms with the sentence in R3.
 5. **Days chosen.** The commuter ticks the days they take the train, among the days it runs (R4).
@@ -57,13 +58,19 @@ Appearance constraint: each train's summary fits in four lines, one per item, th
 
 ## Example scenarios
 
-1. **The office-day commuter.** Train number: unspecified. Route: from Bassano to Venezia via Mestre (the stops in between: unspecified). Get on: unspecified, a stop after Bassano. Get off: Mestre, where he changes. Departure: about six in the morning. Limit: 30 minutes. Steps 1 to 6 run without an edge.
-2. **The student on a pass.** Train number: unspecified. Route: through Vicenza (the train she follows passes Vicenza, arriving 13:08 and leaving 13:12). Get on and get off: unspecified, on her trip between Bassano and Padova. Limit: unspecified. Steps 1 to 6.
+1. **The office-day commuter.** Train number: unspecified. Route: from Bassano to Venezia via Mestre (the stops in between: unspecified). Get on: unspecified, a stop after Bassano. Get off: Mestre, where he changes. Departure: about six in the morning. Limit: 30 minutes. He finds the train by route, from his get-on stop to Mestre, and picks the one leaving at about six. Steps 1 to 6 run without an edge.
+2. **The student on a pass.** Train number: unspecified. Route: through Vicenza (the train she follows passes Vicenza, arriving 13:08 and leaving 13:12). Get on and get off: unspecified, on her trip between Bassano and Padova. Limit: unspecified. She finds the train from her pass, or by its number, which she already uses on ViaggiaTreno. Steps 1 to 6.
 3. **Number not found.** The commuter types a number the operator's running information does not know. Step 2 shows "No train with this number was found"; nothing is saved.
 4. **Two usual trains.** A commuter who takes one of two trains depending on her timetable (P4 in the concept's assumptions) saves the first, then adds the second (step 7). Train numbers, stops and limits: unspecified.
+5. **No direct train.** By route, the commuter picks two stations that no direct train links (for example Bassano and Rovigo). Step 2 says no direct train runs between them; nothing is listed or saved.
 
 ## Acceptance criteria
 
+- Given two stations linked by direct trains, when the commuter finds by route, then the app lists those trains by departure time, each with its number and its scheduled times at the two stations. (R1)
+- Given a commuter with a pass, when they find by pass, then the app shows the pass's two stations and lists the direct trains between them without asking for anything else. (R1)
+- Given a list of trains by route or by pass, when the commuter picks one, then the app shows its route with the two stations already chosen as the get-on and get-off stops. (R1, R2)
+- Given a missing station, or the same station twice, when the commuter asks for the trains, then the app lists nothing and says why. (R1, edge)
+- Given two stations no direct train links, when the commuter finds by route, then the app says no direct train runs between them and saves nothing. (R1, edge)
 - Given a train number the operator's running information knows, when the commuter enters it, then the app shows that train's route with its stops and scheduled times. (R1)
 - Given a number the operator's running information does not know, when the commuter enters it, then the app says no train was found and saves nothing. (R1, edge)
 - Given one usual train saved, when the commuter adds a second train with its own stops and limit, then both are saved, each with its own stops, limit and days. (R1)
@@ -85,6 +92,7 @@ Appearance constraint: each train's summary fits in four lines, one per item, th
 
 - Saving a whole journey with its changes, or the second train after a change.
 - Suggesting a train, a limit or a time to leave home.
+- Trains with a change in the route or pass list: only direct trains are listed.
 - Buying the ticket itself (prices, payment) and passes: the purchase is the operator's existing flow; this part only takes the train and the two stops from it (R6).
 - Any warning: this part only saves. Warning is "Warned about my own train".
 
@@ -94,6 +102,7 @@ Appearance constraint: each train's summary fits in four lines, one per item, th
 - **Another way to make the trip** reads the get-on and get-off stops.
 - **Following my train stop by stop** reads the saved train and the get-on stop.
 - **Ticket purchase** (the operator's existing flow, Trenitalia references 13 to 18) is a second way into the set-up: it hands over the train and the two stops (R6).
+- **The commuter's pass** (the operator's existing account) hands over its two stations (R1).
 
 # Part B · Traceability
 
@@ -120,7 +129,7 @@ Why they share this behaviour: both need the app to know which train is "my own 
 
 | rule | story | touchpoint | rests on | marks |
 |---|---|---|---|---|
-| R1 | F8 | TP 12 | P3 [00:14:51] "puoi inserire il numero del tuo treno"; concept 41 | `[weak]` |
+| R1 | F8, F1 | TP 12 | P3 [00:14:51] "puoi inserire il numero del tuo treno"; concept 41. By route and by pass: author's decision 2026-12-09, because only P3 names her train by its number (P3 note [00:16:12], ViaggiaTreno), while P3, P5 and P6 travel on a pass that covers two stations, not one train (P5 note [00:03:25], P6 note [00:03:29]) | `[weak]` no participant was asked how they would find their train |
 | R2 | F8, F1 | TP 12, TP 10 | F8 "when it will reach my stop"; F1 "changes trains at Mestre"; concept 11 needs the trip's end to find another way | `[weak]` |
 | R3 | F1 | TP 10 | P2 Pt.2 [00:06:15] "se vedo che mezz'ora di ritardo"; concept 3; "the commuter keeps their own threshold" (concept) | only P2 states a threshold |
 | R4 | F1 | TP 10 | F1 "office-day commuter": the train is not taken every day; author's decision 2026-11-25 | `[weak]` |
@@ -132,6 +141,8 @@ Why they share this behaviour: both need the app to know which train is "my own 
 | rule | how it fails | what is missing | what is uncheckable | severity |
 |---|---|---|---|---|
 | R1 | A commuter who ticks the same day for two trains is warned about both on that morning. | Whether that is wanted; the app allows it. | Nothing. | `[note]` |
+| R1 | A commuter whose usual trip needs a change finds no direct train by route or by pass. | How to offer the first train of a trip with a change. | Nothing. | `[fixable]` |
+| R1 | A commuter who bought the pass on the website (P6) may not find it in the app. | Whether the operator's account links a pass bought on the website to the app. | Whether the operator's account holds it. | `[note]` |
 | R2 | The commuter who changes at Mestre is never told about the second train. | The second leg is out of scope by choice; the rule says so. | Nothing. | `[note]` |
 | R3 | A commuter without a number in mind (P6 calls ten minutes "not excessive", a judgement, not a limit) keeps the 5 minutes without choosing it, and is warned more often than they would want. | Whether 5 is a sensible start: no participant names it. | Nothing. | `[fixable]` |
 | R4 | A commuter who forgets a day is not warned on that day. | Nothing: the summary lists the saved days. | Nothing. | `[note]` |
@@ -142,10 +153,11 @@ Why they share this behaviour: both need the app to know which train is "my own 
 
 - **More than one usual train can be saved** (author's decision, 2026-11-16). It answers the concept assumption "There is one usual train to save": P4 takes either of two trains depending on her timetable (concept, Assumptions). Test: ask each participant how many different trains they take in a week, to check whether two is enough or the list must be longer.
 - **A commuter sets a threshold.** Only P2 states one. Test: ask P3, P5 and P6 at what delay they would change plans, and whether they would set it in advance.
-- **The commuter knows the train's number.** P3 does; nothing shows P2 or P6 do. Choosing the train by stop and time instead was not traced and is not specified. Test: ask P2 and P6 how they name their train.
+- **Finding the train by route, by pass or by number** (R1, author's decision, 2026-12-09). Only P3 knows her train's number; nothing shows P2 or P6 do, so the route is offered first and the number last. Test: in the prototype test, see which way each participant picks first, and ask P2 and P6 how they name their train.
+- **[open] The list shows every direct train of the day.** Whether it should start from a time of day, as the ticket search does. Test: see whether participants scroll a long list or look for a time field.
 - **Removing a saved train** (R5, author's decision, 2026-11-25) rests on no story. Test: ask participants whether their usual train changes with jobs, terms or timetables, and how often.
 - **Editing the set-up** has no rule: no story asks for it. Today the commuter removes the train and sets it up again. Test: whether the prototype needs editing at all.
 - **The 5-minute default** (author's decision, 2026-11-25) departs from the earlier "no default value". It rests on no participant: P2's limit is 30 minutes. Test: in the prototype test, see whether participants change the 5 or keep it without reading it.
 - **The limit goes from 5 to 30 minutes, in steps of 5** (author's decision, 2026-11-30), so that a large limit takes one gesture instead of many taps. It rests on no participant: P2's 30 minutes is the only limit stated, and it sits at the top of the range. Test: in the prototype test, see whether 30 is enough, whether anyone wants a value between two steps (for example 8 or 12), and whether the slider is easy to use on the phone.
 - **Starting from the ticket** (R6, author's decision, 2026-12-02) rests on no participant: nobody was asked whether they would turn on warnings while buying. Test: in the prototype test, see whether participants notice "Get warnings about this train" on the offer screen, and whether they expect it before or after paying.
-- **[open] choices:** R3 limit of zero.
+- **[open] choices:** R3 limit of zero; R1 time of day for the list.

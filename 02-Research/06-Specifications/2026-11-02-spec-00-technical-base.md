@@ -2,7 +2,7 @@
 title: "Specification 00 · Technical base: a front-end only prototype, built from Web Components, that runs every behaviour on mock data and a simulated clock"
 date: 2026-11-02
 activity: desk-research
-source: "Author's request on 2026-11-20 (front end only, no backend, mock data, Web Components); the prototype rules in 03-Prototype/instructions/project-base.md; the data and states named in specifications 01 to 05. Written on 2026-11-20 with the structure of 2026-11-02-specification-instructions.md. Edited on 2026-11-30: R4 exception for the fake home screen, R8 extra key, R10 phone in another app, R11 `elsewhere`, R12 push banner; author's decisions taken while changing the prototype."
+source: "Author's request on 2026-11-20 (front end only, no backend, mock data, Web Components); the prototype rules in 03-Prototype/instructions/project-base.md; the data and states named in specifications 01 to 05. Written on 2026-11-20 with the structure of 2026-11-02-specification-instructions.md. Edited on 2026-11-30: R4 exception for the fake home screen, R8 extra key, R10 phone in another app, R11 `elsewhere`, R12 push banner; author's decisions taken while changing the prototype. Edited on 2026-12-09: R2 the prototype is served by `serve.py`, which tells the browser not to keep old files, author's decision after old files hid a change during testing."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: technical specification, the shared base under the functional specifications 01 to 05
@@ -32,7 +32,7 @@ This file is the only specification that names technologies and describes how th
 | rule | actor | action | response | conditions and edges | state changes |
 |---|---|---|---|---|---|
 | R1 | The builder | Builds the prototype. | It is front end only: HTML, CSS and JavaScript that run natively in a current browser. No backend, no application server, no database, no real network service. | No framework, no UI library, no build step, no package manager, no transpiler. JavaScript uses ES modules (`<script type="module">`, `import`, `export`). | None. |
-| R2 | The builder | Starts the prototype. | It is served by a plain local static server started inside `03-Prototype/` (for example `python3 -m http.server`) and opened at `index.html`. | Opening the file straight from disk is not supported: the browser blocks `fetch` on local files. | None. |
+| R2 | The builder | Starts the prototype. | It is served by `python3 serve.py`, a plain local static server started inside `03-Prototype/`, and opened at `index.html`. | Opening the file straight from disk is not supported: the browser blocks `fetch` on local files. The server sends `Cache-Control: no-store`, so every edit shows on a normal reload. | None. |
 | R3 | The builder | Writes a piece of interface. | It is a Web Component: a custom element defined with `customElements.define`, one class per file in `js/components/`, the file named after the tag (`mt-train-summary` lives in `mt-train-summary.js`). | Every tag starts with the prefix `mt-` ("my train"), so it always contains the hyphen the platform requires and never clashes with a native element. A file defines exactly one element and guards against defining it twice (`if (!customElements.get(...))`). | The element is registered. |
 | R4 | The builder | Styles a component. | The component renders into its own light DOM (no Shadow DOM). Its styles live in `css/components.css`, scoped by the tag name (`mt-train-summary .delay { ... }`), and use only the variables of `css/base.css`. One exception: the icon colours of the fake phone home screen (R10) come from `data/app.json` through a `style` attribute, because they are mock content, not the app's style (author's decision, 2026-11-30). | No `<style>` block and no inline `style` attribute, in pages or in components. [open] Shadow DOM with a shared stylesheet adopted by every component, if style leaks between components become a problem. | None. |
 | R5 | The builder | Passes data to a component. | Data goes in through properties (objects, lists) or attributes (single strings, numbers, true or false). A component re-renders when its data changes. Data goes out through `CustomEvent`s dispatched on the element, with `bubbles: true` and the payload in `detail`. | A component never reads `data/`, never reads or writes `localStorage` and never imports another component's internals. It may contain other `mt-` elements. Event names are lowercase with hyphens and say what happened (`train-saved`, `limit-set`). | None. |
@@ -52,6 +52,7 @@ This file is the only specification that names technologies and describes how th
 ```
 03-Prototype/
 ├── index.html            the only page; holds <mt-app>
+├── serve.py              the local static server, with no browser cache (R2)
 ├── css/base.css          reset and variables
 ├── css/components.css    styles of every mt- element, by tag
 ├── js/main.js            loads the data, starts the store, registers the components

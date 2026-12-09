@@ -9,6 +9,7 @@
   "icon": "assets/icons/app-icon.svg",
   "pushSeconds": 6,
   "defaultLimit": 5,
+  "pass": { "name": "monthly pass", "from": "Bassano", "to": "Mestre" },
   "limitOptions": [5, 10, 15, 20, 25, 30],
   "headerTabs": [
     "Train no.",

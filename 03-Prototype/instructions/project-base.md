@@ -13,7 +13,7 @@ Rules for building and editing the prototype. Read them before creating or chang
 - **Vanilla HTML, CSS and JavaScript** only.
 - No frameworks (React, Vue, Angular, Svelte...), no UI libraries (Bootstrap, Tailwind...), no build tools (Webpack, Vite, npm, transpilers).
 - Modern JavaScript that runs natively in the browser: ES modules (`<script type="module">`), `fetch`, `import`/`export`.
-- The prototype runs from a plain local static server, for example `python3 -m http.server` started inside `Prototype/`. This is needed because `fetch` cannot read the files in `data/` when the HTML is opened directly from disk.
+- The prototype runs from a plain local static server, `python3 serve.py` started inside `03-Prototype/` (it sends `Cache-Control: no-store`, so edits show on a normal reload). This is needed because `fetch` cannot read the files in `data/` when the HTML is opened directly from disk.
 
 ## 3. Folder structure
 

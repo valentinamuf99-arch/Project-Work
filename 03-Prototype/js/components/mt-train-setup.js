@@ -1,6 +1,6 @@
 import { store, toMinutes } from '../store.js';
 
-// Spec 01, R1 to R4: find a train by number, pick the two stops, the limit and the days.
+// Spec 01, R1 to R4: find a train by route, by the commuter's pass or by number, pick the two stops, the limit and the days.
 // Sends "train-saved" (detail: the saved train) or "setup-cancelled".
 class MtTrainSetup extends HTMLElement {
   train = null; // the train found, not yet saved
@@ -8,14 +8,32 @@ class MtTrainSetup extends HTMLElement {
   connectedCallback() {
     const t = key => store.text(key);
     const opts = store.data.app.limitOptions; // slider from first to last option, steps of the gap between them
+    const pass = store.data.app.pass;
+    const stations = `<option value="">${t('chooseStop')}</option>` +
+      [...new Set(store.data.trains.flatMap(tr => tr.stops.map(s => s.stop)))].sort((a, b) => a.localeCompare(b))
+        .map(s => `<option>${s}</option>`).join('');
     this.innerHTML = `
       <form novalidate>
         <h2>${t(store.saved.length ? 'setupTitleAnother' : 'setupTitle')}</h2>
-        <label for="mt-setup-number">${t('numberLabel')}</label>
-        <div class="find">
-          <input id="mt-setup-number" name="number" inputmode="numeric" autocomplete="off">
-          <button type="button" class="find-button">${t('find')}</button>
+        <fieldset class="way"><legend>${t('findBy')}</legend>
+          ${['route', 'pass', 'number'].map((w, i) => `<label><input type="radio" name="way" value="${w}"${i ? '' : ' checked'}><span>${t(`findBy${w[0].toUpperCase()}${w.slice(1)}`)}</span></label>`).join('')}
+        </fieldset>
+        <div class="by by-route">
+          <label for="mt-setup-route-from">${t('routeFromLabel')}</label>
+          <select id="mt-setup-route-from" name="routeFrom">${stations}</select>
+          <label for="mt-setup-route-to">${t('routeToLabel')}</label>
+          <select id="mt-setup-route-to" name="routeTo">${stations}</select>
+          <button type="button" class="list-button">${t('showTrains')}</button>
         </div>
+        <div class="by by-pass" hidden><p class="pass">${t('passValue', pass)}</p></div>
+        <div class="by by-number" hidden>
+          <label for="mt-setup-number">${t('numberLabel')}</label>
+          <div class="find">
+            <input id="mt-setup-number" name="number" inputmode="numeric" autocomplete="off">
+            <button type="button" class="find-button">${t('find')}</button>
+          </div>
+        </div>
+        <div class="choices" role="status"></div>
         <div class="number-message" role="status"></div>
         <div class="details" hidden>
           <h3>${t('routeTitle')}</h3>
@@ -40,8 +58,16 @@ class MtTrainSetup extends HTMLElement {
     this.form = this.querySelector('form');
     this.form.addEventListener('submit', this.onSubmit);
     this.querySelector('.find-button').addEventListener('click', () => this.find());
+    this.querySelector('.list-button').addEventListener('click', () => this.list(this.form.routeFrom.value, this.form.routeTo.value));
+    this.querySelector('.choices').addEventListener('click', e => {
+      const b = e.target.closest('button[data-number]');
+      if (b) this.choose(store.data.trains.find(tr => tr.number === b.dataset.number), b.dataset.from, b.dataset.to);
+    });
     this.form.limit.addEventListener('input', this.showLimit);
-    this.form.addEventListener('change', e => { if (e.target.tagName === 'SELECT') this.checkStops(); });
+    this.form.addEventListener('change', e => {
+      if (e.target.name === 'way') return this.switchWay();
+      if (e.target.name === 'from' || e.target.name === 'to') this.checkStops();
+    });
     this.querySelector('.cancel')?.addEventListener('click', () =>
       this.dispatchEvent(new CustomEvent('setup-cancelled', { bubbles: true })));
   }
@@ -49,9 +75,12 @@ class MtTrainSetup extends HTMLElement {
   // From the purchase flow (number, from, to): the train found and both stops chosen; the commuter
   // still sets the limit and the days. Focus goes to the limit, or to the message when already saved.
   set preset({ number, from, to }) {
-    this.form.number.value = number;
-    this.find();
-    if (!this.train) { // already saved
+    this.choose(store.data.trains.find(t => t.number === number), from, to);
+  }
+
+  // A train picked with its two stops (purchase, route or pass): the commuter still sets the limit and the days.
+  choose(train, from, to) {
+    if (!this.show(train)) { // already saved
       const message = this.querySelector('.number-message');
       message.tabIndex = -1;
       return message.focus();
@@ -61,6 +90,39 @@ class MtTrainSetup extends HTMLElement {
     this.form.to.value = index(to);
     this.checkStops();
     this.form.limit.focus();
+  }
+
+  // Route, pass or number: show only the chosen way and start again from no train.
+  switchWay() {
+    const way = this.form.way.value;
+    this.querySelectorAll('.by').forEach(el => { el.hidden = !el.classList.contains(`by-${way}`); });
+    this.reset();
+    this.querySelector('.choices').innerHTML = '';
+    if (way === 'pass') this.list(store.data.app.pass.from, store.data.app.pass.to);
+  }
+
+  reset() {
+    this.train = null;
+    this.querySelector('.details').hidden = true;
+    const message = this.querySelector('.number-message');
+    message.classList.remove('found');
+    message.textContent = '';
+  }
+
+  // Direct trains from one stop to the other, by departure time; tapping one chooses it with both stops.
+  list(from, to) {
+    this.reset();
+    const box = this.querySelector('.choices');
+    const error = !from || !to ? 'buyStationsMissing' : from === to ? 'buyStationsSame' : null;
+    if (error) return void (box.innerHTML = `<p>${store.text(error)}</p>`);
+    const trains = store.data.trains.flatMap(t => {
+      const a = t.stops.findIndex(s => s.stop === from), b = t.stops.findIndex(s => s.stop === to);
+      return a >= 0 && b > a ? [{ number: t.number, depart: t.stops[a].depart, arrive: t.stops[b].arrive }] : [];
+    }).sort((x, y) => toMinutes(x.depart) - toMinutes(y.depart));
+    box.innerHTML = trains.length
+      ? `<h3>${store.text('trainsOnRoute', { from, to })}</h3><ul>${trains.map(r =>
+        `<li><button type="button" data-number="${r.number}" data-from="${from}" data-to="${to}">${store.text('trainChoice', { ...r, from, to })}</button></li>`).join('')}</ul>`
+      : `<p>${store.text('noTrainsOnRoute', { from, to })}</p>`;
   }
 
   // The chosen limit, shown large above the slider and read out by screen readers.
@@ -73,20 +135,30 @@ class MtTrainSetup extends HTMLElement {
   onSubmit = e => {
     e.preventDefault();
     // Enter with a new number typed means "find"; otherwise "save".
-    if (this.form.number.value.trim() !== this.train?.number) this.find();
-    else this.save();
+    if (this.form.way.value === 'number' && this.form.number.value.trim() !== this.train?.number) this.find();
+    else if (this.train) this.save();
   };
 
-  // R1: exact number only, never a near match; never saved twice.
+  // R1: exact number only, never a near match.
   find() {
     const number = this.form.number.value.trim();
-    const message = this.querySelector('.number-message');
     const found = store.data.trains.find(t => t.number === number);
-    this.train = null;
-    this.querySelector('.details').hidden = true;
-    message.classList.remove('found');
-    if (!found) return void (message.textContent = store.text('notFound'));
-    if (store.saved.some(t => t.number === number)) return void (message.textContent = store.text('alreadySaved', { number }));
+    if (!found) {
+      this.reset();
+      return void (this.querySelector('.number-message').textContent = store.text('notFound'));
+    }
+    this.show(found);
+  }
+
+  // Shows the train's card, route, stops, limit and days; false (nothing shown) when it is already saved.
+  show(found) {
+    const message = this.querySelector('.number-message');
+    const number = found.number;
+    this.reset();
+    if (store.saved.some(t => t.number === number)) {
+      message.textContent = store.text('alreadySaved', { number });
+      return false;
+    }
 
     this.train = found;
     // A card, not a line: which train and its whole run.
@@ -118,6 +190,7 @@ class MtTrainSetup extends HTMLElement {
     this.querySelector('.stops-message').textContent = '';
     this.querySelector('.save-message').textContent = '';
     this.querySelector('.details').hidden = false;
+    return true;
   }
 
   stopLine(s) {

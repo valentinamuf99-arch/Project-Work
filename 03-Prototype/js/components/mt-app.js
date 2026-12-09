@@ -30,6 +30,7 @@ class MtApp extends HTMLElement {
           <main hidden><mt-warnings></mt-warnings><mt-my-trains></mt-my-trains></main>
         </div>
         <mt-tab-bar></mt-tab-bar>
+        <mt-notifications hidden></mt-notifications>
         <mt-ticket hidden></mt-ticket>
         <div class="other-app" role="img" aria-label="${store.text('otherApp')}" hidden>
           <ul class="home">${app.homeApps.map(homeIcon).join('')}</ul>
@@ -43,6 +44,8 @@ class MtApp extends HTMLElement {
     this.addEventListener('push-opened', this.openWarning);
     this.addEventListener('buy-ticket', this.openTicket);
     this.addEventListener('ticket-closed', this.closeTicket);
+    this.addEventListener('open-notifications', () => this.openNotifications());
+    this.addEventListener('notifications-closed', this.closeNotifications);
     this.addEventListener('tab-selected', e => this.show(e.detail));
     this.addEventListener('buy-step-changed', this.syncView);
     this.addEventListener('follow-train', this.followTrain);
@@ -58,7 +61,7 @@ class MtApp extends HTMLElement {
     const on = store.elsewhere;
     this.querySelector('.phone').classList.toggle('elsewhere', on);
     this.querySelector('.other-app').hidden = !on;
-    for (const part of this.querySelectorAll('mt-tab-bar, mt-ticket')) part.inert = on;
+    for (const part of this.querySelectorAll('mt-tab-bar, mt-ticket, mt-notifications')) part.inert = on;
     this.querySelector('.screen').inert = on || this.querySelector('mt-ticket').hasAttribute('open');
   };
 
@@ -90,6 +93,8 @@ class MtApp extends HTMLElement {
 
   // From a warning to the same train (spec 02, R3).
   openTrain = e => {
+    if (this.querySelector('mt-notifications').hasAttribute('open')) this.closeNotifications(false);
+    if (this.view !== 'info') this.show('info');
     const summary = this.querySelector(`mt-train-summary[number="${e.detail}"]`);
     summary?.setAttribute('open', '');
     summary?.querySelector('mt-train-status')?.focus();
@@ -106,19 +111,32 @@ class MtApp extends HTMLElement {
 
   closeTicket = () => {
     this.querySelector('mt-ticket').removeAttribute('open');
-    this.querySelector('.screen').inert = false;
+    this.querySelector('.screen').inert = this.querySelector('mt-notifications').hasAttribute('open');
     this.opener?.focus();
   };
 
-  // From the push banner (in the app or from another app) to the newest warning in the page.
+  // From the push banner (in the app or from another app) to the notifications, the newest one open (as Trenitalia).
   openWarning = () => {
     if (store.elsewhere) store.setElsewhere(false);
     if (this.view !== 'info') this.show('info');
-    const warning = this.querySelector('mt-warnings ol > li');
-    if (!warning) return;
-    warning.tabIndex = -1;
-    warning.focus({ preventScroll: true });
-    this.querySelector('mt-header').scrollIntoView(); // top of the app, so the Infomobility header shows too
+    this.openNotifications().openNewest();
+  };
+
+  // The notifications cover the app until closed; focus goes back to what opened them.
+  openNotifications() {
+    const panel = this.querySelector('mt-notifications');
+    if (!panel.hasAttribute('open')) {
+      this.notifOpener = document.activeElement;
+      panel.setAttribute('open', '');
+      this.querySelector('.screen').inert = true;
+    }
+    return panel;
+  }
+
+  closeNotifications = (refocus = true) => {
+    this.querySelector('mt-notifications').removeAttribute('open');
+    this.querySelector('.screen').inert = false;
+    if (refocus !== false) this.notifOpener?.focus(); // false: something else takes the focus
   };
 
   disconnectedCallback() {

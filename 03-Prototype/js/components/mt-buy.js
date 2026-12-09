@@ -108,6 +108,7 @@ class MtBuy extends HTMLElement {
     const stationRow = (key, value, empty) => `<span class="label">${t(key)}</span><span class="${value ? 'value' : 'empty'}">${value || t(empty)}</span>`;
     const screens = {
       home: () => `
+        <div class="home-bar"><img src="${app.buy.hero}" alt=""><mt-bell></mt-bell></div>
         <div class="hero">
           <img src="${app.buy.hero}" alt="${t('buyHeroAlt')}">
           <p class="promo" aria-hidden="true"><b>${t('buyPromoTitle')}</b><span>${t('buyPromoText')}</span><span class="more">${t('buyPromoLink')}</span><small>${t('buyPromoNote')}</small></p>

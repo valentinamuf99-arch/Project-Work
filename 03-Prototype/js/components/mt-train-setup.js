@@ -2,6 +2,26 @@ import { store, toMinutes } from '../store.js';
 
 // Spec 01, R1 to R4: find a train by route, by the commuter's pass or by number, pick the two stops, the limit and the days.
 // Sends "train-saved" (detail: the saved train) or "setup-cancelled".
+// Direct runs from one stop to another: number, stops and scheduled times, by departure time.
+const legs = (from, to) => store.data.trains.flatMap(t => {
+  const a = t.stops.findIndex(s => s.stop === from), b = t.stops.findIndex(s => s.stop === to);
+  return a >= 0 && b > a ? [{ number: t.number, from, to, depart: t.stops[a].depart, arrive: t.stops[b].arrive }] : [];
+}).sort((x, y) => toMinutes(x.depart) - toMinutes(y.depart));
+
+// Trips with one change: a first train to a stop, then a second leaving it at least CHANGE minutes later.
+// shortcut: one change at most and the same day only; a journey planner would replace this.
+const CHANGE = 5;
+const changes = (from, to) => store.data.trains.flatMap(t => {
+  const a = t.stops.findIndex(s => s.stop === from);
+  if (a < 0) return [];
+  return t.stops.slice(a + 1).flatMap(x => {
+    const first = { number: t.number, from, to: x.stop, depart: t.stops[a].depart, arrive: x.arrive };
+    return legs(x.stop, to)
+      .filter(second => second.number !== t.number && toMinutes(second.depart) >= toMinutes(first.arrive) + CHANGE)
+      .map(second => [first, second]);
+  });
+}).sort(([x], [y]) => toMinutes(x.depart) - toMinutes(y.depart));
+
 class MtTrainSetup extends HTMLElement {
   train = null; // the train found, not yet saved
 
@@ -109,20 +129,28 @@ class MtTrainSetup extends HTMLElement {
     message.textContent = '';
   }
 
-  // Direct trains from one stop to the other, by departure time; tapping one chooses it with both stops.
+  // Direct trains from one stop to the other, by departure time; with none, trips with one change.
+  // Tapping a train chooses it with its two stops; on a trip with a change each train is set up on its own.
   list(from, to) {
     this.reset();
     const box = this.querySelector('.choices');
+    const t = (key, values) => store.text(key, values);
     const error = !from || !to ? 'buyStationsMissing' : from === to ? 'buyStationsSame' : null;
-    if (error) return void (box.innerHTML = `<p>${store.text(error)}</p>`);
-    const trains = store.data.trains.flatMap(t => {
-      const a = t.stops.findIndex(s => s.stop === from), b = t.stops.findIndex(s => s.stop === to);
-      return a >= 0 && b > a ? [{ number: t.number, depart: t.stops[a].depart, arrive: t.stops[b].arrive }] : [];
-    }).sort((x, y) => toMinutes(x.depart) - toMinutes(y.depart));
-    box.innerHTML = trains.length
-      ? `<h3>${store.text('trainsOnRoute', { from, to })}</h3><ul>${trains.map(r =>
-        `<li><button type="button" data-number="${r.number}" data-from="${from}" data-to="${to}">${store.text('trainChoice', { ...r, from, to })}</button></li>`).join('')}</ul>`
-      : `<p>${store.text('noTrainsOnRoute', { from, to })}</p>`;
+    if (error) return void (box.innerHTML = `<p>${t(error)}</p>`);
+    const direct = legs(from, to);
+    const choice = r => `<li><button type="button" data-number="${r.number}" data-from="${r.from}" data-to="${r.to}">
+      <span>${t('trainChoice', r)}</span><img src="assets/icons/chevron-right.svg" alt="" width="20" height="20"></button></li>`;
+    if (direct.length) {
+      box.innerHTML = `<h3>${t('trainsOnRoute', { from, to })}</h3><p class="hint">${t('chooseTrainHint')}</p>
+        <ul>${direct.map(choice).join('')}</ul>`;
+      return;
+    }
+    const trips = changes(from, to);
+    box.innerHTML = trips.length
+      ? `<h3>${t('trainsOnRoute', { from, to })}</h3><p>${t('noDirectTrain', { from, to })}</p><p class="hint">${t('chooseLegHint')}</p>
+        <ul>${trips.map(([a, b]) => `<li class="trip"><p>${t('tripVia', { stop: a.to, depart: a.depart, arrive: b.arrive })}</p>
+          <ul>${choice(a)}${choice(b)}</ul></li>`).join('')}</ul>`
+      : `<p>${t('noTrainsOnRoute', { from, to })}</p>`;
   }
 
   // The chosen limit, shown large above the slider and read out by screen readers.

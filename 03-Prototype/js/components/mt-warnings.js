@@ -1,5 +1,28 @@
 import { store } from '../store.js';
 
+// The lines of one warning: the "Updated" mark, the first line, the rest, and when it was sent.
+export function card(w) {
+  const { mark, first, rest } = store.warningLines(w);
+  return `${mark ? `<p class="mark">${mark}</p>` : ''}<p class="first">${first}</p>
+    ${rest.map(l => `<p>${l}</p>`).join('')}<p class="sent">${store.text('warnSentAt', { time: w.at })}</p>`;
+}
+
+// Spec 03: trains first, then other means of transport; "Buy ticket" only where a ticket is sold.
+export function ways({ trains, others }) {
+  const t = (key, values) => store.text(key, values);
+  // Train rows are cards; no vehicle picture, since a bus or a taxi has none.
+  const row = (text, ticket, train) => `<li class="${train ? 'train' : ''}"><span>${text}</span>${ticket ? `<button type="button" class="buy"
+    data-from="${ticket.from}" data-to="${ticket.to}" data-depart="${ticket.depart}" data-means="${ticket.means}"
+    aria-label="${t('buyTicketLabel', ticket)}">${t('buyTicket')}</button>` : ''}</li>`;
+  const items = trains.map(w => row(
+    `${t(`wayRole.${w.role}`)} ${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`,
+    !w.own && { ...w, means: t('ticketMeansTrain', w) }, true));
+  if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
+  items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), o.ticket && { ...o, means: o.name })));
+  if (!items.length) items.push(row(t('wayNothing')));
+  return `<details class="ways" open><summary>${t('waysTitle')}</summary><ul>${items.join('')}</ul></details>`;
+}
+
 // Spec 02: warnings sent unasked, newest first. Only warnings that arrive while the clock moves are announced (spec 00, R12).
 class MtWarnings extends HTMLElement {
   shown = 0;
@@ -31,36 +54,22 @@ class MtWarnings extends HTMLElement {
     announce.textContent = moved ? warnings.slice(this.shown).map(w => { const { mark, first, rest } = store.warningLines(w); return [mark, first, ...rest].filter(Boolean).join(' '); }).join(' ') : '';
     this.shown = warnings.length;
     this.querySelector('section').hidden = !warnings.length;
-    const latest = new Set();
-    this.querySelector('ol').innerHTML = warnings.slice().reverse().map(w => {
-      const { mark, first, rest } = store.warningLines(w);
-      const isLatest = !latest.has(w.number) && latest.add(w.number); // other ways only under the newest warning of a train
-      return `<li class="${w.kind}">
-        ${mark ? `<p class="mark">${mark}</p>` : ''}
-        <p class="first">${first}</p>
-        ${rest.map(l => `<p>${l}</p>`).join('')}
-        <p class="sent">${store.text('warnSentAt', { time: w.at })}</p>
-        ${isLatest && w.ways ? this.ways(w.ways) : ''}
-        <button type="button" data-train="${w.number}">${store.text('seeTrain')}</button>
+    // One card per train (option C, 2026-12-09): its newest warning, a notice only when there is nothing else,
+    // with the other ways under it; the older ones fold under "N earlier updates". The full history is in the notifications.
+    const byTrain = new Map();
+    for (const w of warnings.slice().reverse()) byTrain.set(w.number, [...(byTrain.get(w.number) ?? []), w]);
+    this.querySelector('ol').innerHTML = [...byTrain.values()].map(list => {
+      const main = list.find(w => w.kind !== 'notice') ?? list[0];
+      const earlier = list.filter(w => w !== main);
+      return `<li class="${main.kind}">
+        ${card(main)}
+        ${main.ways ? ways(main.ways) : ''}
+        ${earlier.length ? `<details class="earlier"><summary>${store.text(earlier.length === 1 ? 'earlierOne' : 'earlierMany', { count: earlier.length })}</summary>
+          <ol>${earlier.map(w => `<li class="${w.kind}">${card(w)}</li>`).join('')}</ol></details>` : ''}
+        <button type="button" data-train="${main.number}">${store.text('seeTrain')}</button>
       </li>`;
     }).join('');
   };
-
-  // Spec 03: trains first, then other means of transport; "Buy ticket" only where a ticket is sold.
-  ways({ trains, others }) {
-    const t = (key, values) => store.text(key, values);
-    // Train rows carry a decorative train picture (moodboard: alternatives with the vehicle image).
-    const row = (text, ticket, image) => `<li class="${image ? 'train' : ''}"><span>${text}</span>${image ? `<img src="${image}" alt="" width="98" height="72">` : ''}${ticket ? `<button type="button" class="buy"
-      data-from="${ticket.from}" data-to="${ticket.to}" data-depart="${ticket.depart}" data-means="${ticket.means}"
-      aria-label="${t('buyTicketLabel', ticket)}">${t('buyTicket')}</button>` : ''}</li>`;
-    const items = trains.map(w => row(
-      `${t(`wayRole.${w.role}`)} ${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`,
-      !w.own && { ...w, means: t('ticketMeansTrain', w) }, w.image));
-    if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
-    items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), o.ticket && { ...o, means: o.name })));
-    if (!items.length) items.push(row(t('wayNothing')));
-    return `<details class="ways" open><summary>${t('waysTitle')}</summary><ul>${items.join('')}</ul></details>`;
-  }
 }
 
 if (!customElements.get('mt-warnings'))

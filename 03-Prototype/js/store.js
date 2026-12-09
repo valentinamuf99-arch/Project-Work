@@ -22,6 +22,7 @@ class Store extends EventTarget {
   minutes = 0;        // simulated minutes since midnight of the scenario's day (R9)
   saved = [];         // commuter's saved trains (R8)
   elsewhere = false;  // the phone shows another app: only the push reaches the commuter
+  read = new Set();   // warnings opened in the notifications, by key (memory only, cleared with the scenario)
 
   init(data) {
     this.data = data;
@@ -80,6 +81,14 @@ class Store extends EventTarget {
     this.#emit('saved');
   }
 
+  // Notifications: a warning is read once opened; the bell counts the others. Sends "read" (not "change").
+  key(w) { return `${w.number} ${w.kind} ${w.at}`; }
+  markRead(w) { this.read.add(this.key(w)); this.dispatchEvent(new CustomEvent('read')); }
+  unread() { return this.warnings().filter(w => !this.read.has(this.key(w))).length; }
+
+  // The scenario day's date: day 0 of app.json buy.calendarStart is a Monday.
+  get date() { return new Date(Date.parse(this.data.app.buy.calendarStart) + DAYS.indexOf(this.now.day) * 86400000); }
+
   // Most recent event at or before the clock; null means "no news", never "on time" (R7).
   stateOf(train, at = this.minutes) {
     let last = null;
@@ -97,6 +106,10 @@ class Store extends EventTarget {
       .filter(e => toMinutes(e.at) <= this.minutes)
       .sort((a, b) => toMinutes(a.at) - toMinutes(b.at));
     for (const saved of this.saved) {
+      // Operator notices (a strike, works) about a saved train: passed on as they are, on any day.
+      for (const n of this.scenario.notices ?? []) {
+        if (n.trains.includes(saved.number) && toMinutes(n.at) <= this.minutes) out.push({ number: saved.number, kind: 'notice', at: n.at, text: n.text, ways: null });
+      }
       if (!saved.days.includes(this.now.day)) continue; // only on a trip day (R1)
       const stops = this.data.trains.find(t => t.number === saved.number).stops;
       const index = name => stops.findIndex(s => s.stop === name);
@@ -167,7 +180,7 @@ class Store extends EventTarget {
       const leaves = toMinutes(t.stops[a].depart) + (state?.delay ?? 0);
       if (leaves < at) continue; // already left
       trains.push({
-        number: t.number, own: t.number === saved.number, delay: state?.delay, image: t.image,
+        number: t.number, own: t.number === saved.number, delay: state?.delay,
         depart: t.stops[a].depart, arrive: t.stops[b].arrive, from: saved.from, to: saved.to,
         leaves, arrives: toMinutes(t.stops[b].arrive) + (state?.delay ?? 0),
       });
@@ -190,7 +203,7 @@ class Store extends EventTarget {
   warningLines(w) {
     const kind = w.kind[0].toUpperCase() + w.kind.slice(1);
     const [first, ...more] = this.text((w.board ? 'warnBoard' : 'warn') + kind, w).split('\n');
-    const reason = !w.kind.startsWith('way') && (w.reason ? this.text('reasonLine', { reason: w.reason }) : this.text('reasonMissing'));
+    const reason = !w.kind.startsWith('way') && w.kind !== 'notice' && (w.reason ? this.text('reasonLine', { reason: w.reason }) : this.text('reasonMissing'));
     return {
       mark: w.updated && this.text(w.updated === 'added' ? 'warnUpdatedAdded' : 'warnUpdatedChanged'),
       first,
@@ -218,7 +231,7 @@ class Store extends EventTarget {
     this.elsewhere = read('mt-elsewhere') === true;
   }
 
-  #load(s, { minutes, saved }) { this.scenario = s; this.minutes = minutes; this.saved = saved; }
+  #load(s, { minutes, saved }) { this.scenario = s; this.minutes = minutes; this.saved = saved; this.read = new Set(); }
 
   #save() {
     write(`mt-${this.scenario.id}`, { minutes: this.minutes, saved: this.saved });

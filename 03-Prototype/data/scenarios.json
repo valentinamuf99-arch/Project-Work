@@ -25,6 +25,15 @@
           "fri"
         ]
       }
+    ],
+    "notices": [
+      {
+        "at": "05:42",
+        "trains": [
+          "20701"
+        ],
+        "text": "Good morning, from 09:00 pm of Thursday 3 December to 09:00 pm of Friday 4 December, there will be a national strike of the staff of Gruppo FS, Trenitalia, Trenitalia Tper and Trenord. Trains may be subject to changes or cancellations. The industrial action may cause changes to the service even before it starts and after it ends. Info on trenitalia.com, at ticket offices and station assistance, call center 800 89 20 21."
+      }
     ]
   },
   {
@@ -151,6 +160,15 @@
           "fri"
         ]
       }
+    ],
+    "notices": [
+      {
+        "at": "05:42",
+        "trains": [
+          "20811"
+        ],
+        "text": "Good morning, from 09:00 pm of Thursday 3 December to 09:00 pm of Friday 4 December, there will be a national strike of the staff of Gruppo FS, Trenitalia, Trenitalia Tper and Trenord. Trains may be subject to changes or cancellations. The industrial action may cause changes to the service even before it starts and after it ends. Info on trenitalia.com, at ticket offices and station assistance, call center 800 89 20 21."
+      }
     ]
   },
   {
@@ -255,6 +273,15 @@
           "thu",
           "fri"
         ]
+      }
+    ],
+    "notices": [
+      {
+        "at": "17:57",
+        "trains": [
+          "20961"
+        ],
+        "text": "Good morning, from 09:00 pm of Thursday 3 December to 09:00 pm of Friday 4 December, there will be a national strike of the staff of Gruppo FS, Trenitalia, Trenitalia Tper and Trenord. Trains may be subject to changes or cancellations. The industrial action may cause changes to the service even before it starts and after it ends. Info on trenitalia.com, at ticket offices and station assistance, call center 800 89 20 21."
       }
     ]
   },

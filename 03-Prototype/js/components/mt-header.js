@@ -7,7 +7,10 @@ class MtHeader extends HTMLElement {
     const { app } = store.data;
     this.innerHTML = `
       <header>
-        <h1>${store.text('headerTitle')}</h1>
+        <div class="top">
+          <h1>${store.text('headerTitle')}</h1>
+          <mt-bell></mt-bell>
+        </div>
         <nav aria-label="${store.text('headerTabsLabel')}"><ul>${app.headerTabs.map(tab =>
           `<li><span${tab === app.currentHeaderTab ? ' aria-current="page"' : ''}>${tab}</span></li>`).join('')}</ul></nav>
       </header>`;

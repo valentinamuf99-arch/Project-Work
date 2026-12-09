@@ -59,7 +59,7 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
 
 /* ---------- Shared buttons and fields ---------- */
 /* Secondary: white, grey border. Primary: red gradient (Trenitalia CTA). */
-:is(mt-my-trains, mt-train-setup, mt-train-summary, mt-warnings, mt-ticket) button {
+:is(mt-my-trains, mt-train-setup, mt-train-summary, mt-warnings, mt-ticket, mt-notifications .sheet) button {
   font: inherit;
   font-weight: 600;
   min-height: 48px;
@@ -70,7 +70,7 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
   color: var(--color-text);
   cursor: pointer;
 }
-:is(mt-train-setup button[type="submit"], mt-warnings .buy) {
+:is(mt-train-setup button[type="submit"], mt-notifications .done) {
   border: 0;
   background: linear-gradient(90deg, var(--color-cta-start), var(--color-cta-end));
   color: var(--color-on-cta);
@@ -87,9 +87,23 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
 :is(mt-my-trains, mt-warnings) h2 { font-size: 1.25rem; }
 
 /* ---------- Header (Infomobilità) ---------- */
-mt-header { display: block; background: var(--color-accent); color: var(--color-on-accent); }
+/* App header: anchored at the top while the screen scrolls, so the bell is always there. */
+mt-header { display: block; position: sticky; top: 0; z-index: 1; background: var(--color-accent); color: var(--color-on-accent); }
 mt-header header { padding: var(--space-3) var(--space-3) var(--space-4); }
 mt-header h1 { font-size: 1.75rem; margin-block-end: var(--space-3); }
+mt-header .top, mt-notifications .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+mt-bell button { position: relative; display: grid; place-items: center; min-width: var(--target-min); min-height: var(--target-min); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+mt-header mt-bell { margin-block-end: var(--space-3); }
+/* Purchase home: the photo already shows Trenitalia's header icons. The live bell sits on the photo's bell
+   (centre 77px from the right, 27px from the top, measured on home-hero.jpg at 393px) and stays while the home scrolls;
+   a disc in the photo's top colour hides the painted bell and keeps the live one visible over white. */
+/* The bar is the photo's top strip (menu, logo, bell, profile), anchored, so the whole header stays while the home scrolls. */
+mt-buy .home-bar { position: sticky; top: 0; z-index: 1; height: 56px; margin-block-end: -56px; overflow: hidden; display: flex; justify-content: flex-end; padding-inline-end: calc(77px - var(--target-min) / 2); }
+mt-buy .home-bar > img { position: absolute; inset: 0 0 auto; width: 100%; height: auto; }
+mt-buy .home-bar mt-bell { position: relative; }
+mt-buy .home-bar mt-bell button { margin-block-start: calc(27px - var(--target-min) / 2); background: var(--color-hero-top); }
+mt-bell .badge { position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding-inline: 5px; border-radius: var(--radius-pill); background: var(--color-cta-end); color: var(--color-on-cta); font-size: 0.75rem; font-weight: 700; line-height: 20px; text-align: center; }
+mt-bell .badge[hidden] { display: none; }
 mt-header ul { list-style: none; padding: 0; display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
 mt-header li span { display: block; white-space: nowrap; padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent-soft); }
 mt-header li [aria-current] { background: var(--color-accent-dark); font-weight: 700; }
@@ -315,8 +329,13 @@ mt-train-setup .way input:checked + span { background: var(--color-accent); bord
 mt-train-setup .way input:focus-visible + span { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 mt-train-setup .pass { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); }
 mt-train-setup .choices ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
-mt-train-setup .choices li button { width: 100%; text-align: start; }
+/* Each train is a row with a chevron, so it reads as something to tap. */
+mt-train-setup .choices li button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); text-align: start; }
+mt-train-setup .choices li button img { flex: none; }
 mt-train-setup .choices p { font-size: 0.875rem; }
+mt-train-setup .choices .hint { color: var(--color-muted); }
+mt-train-setup .choices .trip { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); }
+mt-train-setup .choices .trip p { font-weight: 700; }
 mt-train-setup .find { display: flex; gap: var(--space-2); }
 mt-train-setup #mt-setup-number { flex: 1; min-width: 0; }
 mt-train-setup .number-message:not(:empty), mt-train-setup .stops-message:not(:empty) { font-size: 0.875rem; }
@@ -387,8 +406,15 @@ mt-warnings ol { list-style: none; padding: 0; display: grid; gap: var(--space-3
 /* Card with a state stripe: red over the limit or cancelled, amber back under the limit. Text always says the state too. */
 mt-warnings ol > li { display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--color-border); border-inline-start: 6px solid var(--color-error); border-radius: var(--radius-md); }
 mt-warnings ol > li.under { border-inline-start-color: var(--color-warning); }
+mt-warnings ol > li.notice { border-inline-start-color: var(--color-accent); }
 mt-warnings ol > li.cancelled { background: var(--color-error-soft); }
 mt-warnings .first { font-size: 1.125rem; font-weight: 700; }
+/* Option C: older warnings of a train fold under its newest one. */
+mt-warnings .earlier summary { cursor: pointer; min-height: var(--target-min); display: flex; align-items: center; font-weight: 600; color: var(--color-accent); }
+mt-warnings .earlier ol { gap: var(--space-2); }
+mt-warnings .earlier ol > li { padding: var(--space-2) var(--space-3); border-width: 0 0 0 3px; border-radius: 0; }
+mt-warnings .earlier .first { font-size: 1rem; }
+mt-warnings ol > li.notice p:not(.first, .sent) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 mt-warnings .mark { justify-self: start; padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--color-info-soft); font-size: 0.8125rem; font-weight: 600; color: var(--color-accent); }
 mt-warnings .sent { font-size: 0.875rem; color: var(--color-muted); }
 mt-warnings ol > li > button { margin-block-start: var(--space-2); width: 100%; }
@@ -396,16 +422,16 @@ mt-warnings ol > li > button { margin-block-start: var(--space-2); width: 100%; 
 mt-warnings .announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Spec 03: other ways under the newest warning */
-mt-warnings .ways { margin-block-start: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); }
-mt-warnings .ways summary { font-weight: 700; cursor: pointer; min-height: var(--target-min); display: flex; align-items: center; }
-mt-warnings .ways ul { list-style: none; padding: 0; display: grid; }
-mt-warnings .ways li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); border-block-start: 1px solid var(--color-border); font-size: 0.9375rem; }
+:is(mt-warnings, mt-notifications) .ways { margin-block-start: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); }
+:is(mt-warnings, mt-notifications) .ways summary { font-weight: 700; cursor: pointer; min-height: var(--target-min); display: flex; align-items: center; }
+:is(mt-warnings, mt-notifications) .ways ul { list-style: none; padding: 0; display: grid; }
+:is(mt-warnings, mt-notifications) .ways li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); border-block-start: 1px solid var(--color-border); font-size: 0.9375rem; }
 /* Train row: card with the train picture on the right, button below. */
-mt-warnings .ways li.train { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-block: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 1rem; font-weight: 600; }
-mt-warnings .ways li.train + li { border-block-start: 0; }
-mt-warnings .ways li.train img { width: 98px; height: auto; margin-inline-end: calc(-1 * var(--space-3)); }
-mt-warnings .ways li.train .buy { grid-column: 1 / -1; width: 100%; }
-mt-warnings .ways .buy { flex: none; min-height: var(--target-min); padding: var(--space-1) var(--space-3); font-size: 0.875rem; }
+:is(mt-warnings, mt-notifications) .ways li.train { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-block: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 1rem; font-weight: 600; }
+:is(mt-warnings, mt-notifications) .ways li.train + li { border-block-start: 0; }
+/* "Buy ticket" is a quiet link: the screen is there to inform and show the other ways, not to sell. */
+:is(mt-warnings, mt-notifications) .ways li.train .buy { grid-column: 1 / -1; justify-self: start; }
+:is(mt-warnings, mt-notifications) .ways .buy { flex: none; min-height: var(--target-min); padding: 0; border: 0; background: none; color: var(--color-accent); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Push banner ---------- */
 /* Over the top of the phone; on a real phone, over the top of the screen. */
@@ -463,6 +489,41 @@ mt-ticket .note { display: flex; gap: var(--space-2); padding: var(--space-3); b
 mt-ticket .close { width: 100%; }
 @media (min-width: 500px) {
   mt-ticket { position: absolute; inset: var(--phone-status-height) 0 0; } /* keeps the status bar visible */
+}
+
+/* ---------- Notifications (Trenitalia screenshots of 2026-12-09) ---------- */
+/* Petrol header with title, close and two chips; rows with a round icon, date and time, a three-line preview, a chevron.
+   Unread rows are grey with a dot. A row opens a white bottom sheet over a dark scrim. */
+mt-notifications { position: fixed; z-index: 1; inset: 0; overflow-y: auto; background: var(--color-bg); }
+mt-notifications[hidden] { display: none; }
+mt-notifications header { padding: var(--space-3) var(--space-3) var(--space-4); background: var(--color-accent); color: var(--color-on-accent); }
+mt-notifications h2 { font-size: 1.75rem; }
+mt-notifications .close, mt-notifications .sheet-close { display: grid; place-items: center; min-width: var(--target-min); min-height: var(--target-min); padding: 0; border: 0; background: none; cursor: pointer; }
+mt-notifications .chips { display: flex; gap: var(--space-2); margin-block-start: var(--space-3); }
+mt-notifications .chips button { padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-on-accent); font: inherit; font-size: 1.125rem; cursor: pointer; }
+mt-notifications .chips [aria-pressed="true"] { background: var(--color-accent-dark); font-weight: 600; }
+mt-notifications ol { list-style: none; margin: 0; padding: 0; }
+mt-notifications ol > li { border-block-end: 1px solid var(--color-border); }
+mt-notifications ol > li.unread { background: var(--color-surface-soft); }
+mt-notifications ol button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: var(--space-3); padding: var(--space-4) var(--space-3); border: 0; background: none; color: var(--color-text); font: inherit; text-align: start; cursor: pointer; }
+mt-notifications .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-info-soft); }
+mt-notifications .text { display: grid; gap: var(--space-1); }
+mt-notifications .text b { display: flex; align-items: center; gap: var(--space-2); font-size: 1.125rem; }
+mt-notifications .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
+mt-notifications .preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+mt-notifications .empty { padding: var(--space-4) var(--space-3); color: var(--color-muted); }
+mt-notifications .scrim { position: absolute; inset: 0; display: flex; align-items: flex-end; background: rgb(0 0 0 / 0.55); }
+mt-notifications .sheet { width: 100%; max-height: 85%; overflow-y: auto; display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-bg); text-align: center; }
+mt-notifications .sheet .sheet-close { justify-self: end; min-height: var(--target-min); padding: 0; border: 0; background: none; }
+mt-notifications .sheet .icon { width: 72px; height: 72px; }
+mt-notifications .sheet .body { display: grid; gap: var(--space-2); width: 100%; }
+mt-notifications .sheet .first { font-size: 1.75rem; font-weight: 700; }
+mt-notifications .sheet .sent, mt-notifications .sheet .mark { justify-self: center; color: var(--color-muted); font-size: 0.875rem; }
+mt-notifications .sheet .ways { width: 100%; text-align: start; }
+mt-notifications .sheet .see { width: 100%; }
+mt-notifications .sheet .done { width: 100%; }
+@media (min-width: 500px) {
+  mt-notifications { position: absolute; inset: var(--phone-status-height) 0 0; } /* keeps the status bar visible */
 }
 
 /* ---------- Design tokens page (pages/tokens.html, not part of the app) ---------- */

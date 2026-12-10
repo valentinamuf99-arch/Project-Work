@@ -306,5 +306,15 @@
     "stop": "Rovigo",
     "delay": 13,
     "reason": "un guasto alla linea"
+  },
+  {
+    "scenario": "s15",
+    "train": "20701",
+    "at": "05:50",
+    "stop": "Bassano",
+    "delay": 35,
+    "cancelled": false,
+    "reason": "un guasto a un segnale tra Bassano e Castelfranco",
+    "expected": "06:37"
   }
 ]

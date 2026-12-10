@@ -10,7 +10,7 @@ tags: [train, routine, deciding, warning]
 confidence: medium
 grade: tertiary
 status: draft
-related: [../02-Research/plan.md, ../02-Research/06-Specifications/2026-11-02-spec-00-technical-base.md, ../02-Research/06-Specifications/2026-11-02-spec-01-my-train-and-my-limit.md, ../02-Research/06-Specifications/2026-11-02-spec-02-warned-about-my-own-train.md, ../02-Research/06-Specifications/2026-11-02-spec-03-another-way-to-make-the-trip.md, ../02-Research/06-Specifications/2026-11-02-spec-04-following-my-train-stop-by-stop.md, ../02-Research/06-Specifications/2026-11-02-spec-05-why-it-is-late.md]
+related: [2026-12-10-plan-usability-test-script.md, ../02-Research/plan.md, ../02-Research/06-Specifications/2026-11-02-spec-00-technical-base.md, ../02-Research/06-Specifications/2026-11-02-spec-01-my-train-and-my-limit.md, ../02-Research/06-Specifications/2026-11-02-spec-02-warned-about-my-own-train.md, ../02-Research/06-Specifications/2026-11-02-spec-03-another-way-to-make-the-trip.md, ../02-Research/06-Specifications/2026-11-02-spec-04-following-my-train-stop-by-stop.md, ../02-Research/06-Specifications/2026-11-02-spec-05-why-it-is-late.md]
 ---
 
 # Usability testing · What is still to test

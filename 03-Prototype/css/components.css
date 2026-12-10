@@ -164,18 +164,18 @@ mt-buy .round.swap { width: 40px; height: 40px; right: 12px; background: var(--c
 mt-buy .round.swap img { filter: none; }
 
 /* Home (13): the photo with the Trenitalia header, a white sheet rising over it, quick searches. */
-mt-buy .hero { position: relative; }
+/* Cropped at the bottom (2026-12-10) so less of the photo shows and "I miei treni" comes up sooner. */
+mt-buy .hero { position: relative; height: 280px; overflow: hidden; }
 mt-buy .hero img { width: 100%; height: auto; }
 /* The promotion's words, in English over the photo (the Italian ones are blurred out of the image). */
-mt-buy .promo { position: absolute; inset: 57% 0 auto; display: grid; justify-items: center; gap: 2px; color: var(--color-on-accent); text-align: center; text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); }
+mt-buy .promo { position: absolute; inset: auto 0 36px; display: grid; justify-items: center; gap: 2px; color: var(--color-on-accent); text-align: center; text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); }
 mt-buy .promo b { font-size: 24px; font-weight: 800; letter-spacing: 0.3px; }
 mt-buy .promo span { font-size: 16px; }
 mt-buy .promo .more { font-weight: 600; margin-block-start: 4px; }
 mt-buy .promo small { font-size: 9px; margin-block-start: 8px; }
-mt-buy .step-home .sheet { position: relative; display: grid; gap: var(--space-3); margin-block-start: -25px; padding: 6px var(--space-3) var(--space-3); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-bg); }
+mt-buy .step-home .sheet { position: relative; flex: 1; align-content: start; display: grid; gap: var(--space-3); margin-block-start: -25px; padding: 6px var(--space-3) var(--space-3); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-bg); }
 /* "I miei treni" on the home, above "Acquista un biglietto": one row per saved train with today's state. */
-mt-today { display: grid; gap: var(--space-2); margin-block-start: var(--space-2); }
-mt-today :is(.empty, ul button) { background: var(--color-bg); }
+mt-today { display: grid; gap: var(--space-2); margin-block-start: var(--space-1); }
 mt-today h2 { font-size: var(--font-size-text); }
 mt-today ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 mt-today button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-field-border); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text); font: inherit; text-align: start; cursor: pointer; }
@@ -190,12 +190,13 @@ mt-today .all { justify-content: flex-start; padding: 0; min-height: var(--targe
 mt-buy .handle { justify-self: center; height: 16px; overflow: hidden; }
 mt-buy .handle img { margin-block-start: -6px; }
 mt-buy .step-home h2 { font-size: var(--font-size-text); }
-mt-buy .quick { display: grid; gap: var(--space-3); flex: 1; align-content: start; padding: 26px var(--space-3) var(--space-4); border-block-start: 8px solid var(--color-surface); background: var(--color-surface-soft); }
+/* Inside the "Acquista un biglietto" sheet, with the home card under the quick searches. */
+mt-buy .quick { display: grid; gap: var(--space-2); }
 /* Promotion banners, cut from the Trenitalia home screenshot of 2026-12-10 (Italian text is part of the picture). */
 mt-buy .banners { border-block: 8px solid var(--color-surface); background: var(--color-bg); }
 mt-buy .banners img { display: block; width: 100%; height: auto; }
-mt-buy .quick .card { width: 312px; min-height: 100px; padding: var(--space-3) 11px; align-content: start; }
-mt-buy .quick .card b { margin-block-start: var(--space-2); font-size: var(--font-size-small); }
+mt-buy .quick .card { width: 280px; padding: var(--space-2) var(--space-3); align-content: start; }
+mt-buy .quick .card b { margin-block-start: var(--space-1); font-size: var(--font-size-small); }
 mt-buy .quick .card .muted { font-size: var(--font-size-small); }
 mt-buy .chip { justify-self: start; padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--color-chip); color: var(--color-chip-text); font-size: var(--font-size-small); font-weight: 500; }
 mt-buy .chip.grey { background: var(--color-surface); color: var(--color-muted); }
@@ -320,7 +321,7 @@ mt-my-trains .add { width: 100%; }
 /* Saved train: card in the style of the Trenitalia "Treni seguiti" card. Number row, stations with large times at both ends, chips. */
 mt-train-summary { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
 mt-train-summary .number { display: flex; align-items: center; justify-content: space-between; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-1); padding: var(--space-1) var(--space-3); border-block-end: 1px solid var(--color-border); font-weight: 700; }
-mt-train-summary .remove { display: grid; place-items: center; min-width: var(--target-min); min-height: var(--target-min); margin-inline-end: calc(-1 * var(--space-2)); border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; }
+mt-train-summary button.remove { display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0; margin-inline-end: calc(-1 * var(--space-1)); border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; }
 mt-train-summary .trip { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: var(--space-2); }
 mt-train-summary .trip .end { display: grid; }
 mt-train-summary .trip .end:last-of-type { text-align: end; }
@@ -454,14 +455,11 @@ mt-warnings .ways.toggle summary::-webkit-details-marker { display: none; }
 mt-warnings .ways.toggle summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
 mt-warnings .ways.toggle[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 @media (prefers-reduced-motion: reduce) { mt-warnings .ways.toggle summary::after { transition: none; } }
-:is(mt-warnings, mt-notifications) .ways ul { list-style: none; padding: 0; display: grid; }
-:is(mt-warnings, mt-notifications) .ways li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); border-block-start: 1px solid var(--color-border); font-size: 0.9375rem; }
-/* Train row: card with the train picture on the right, button below. */
-:is(mt-warnings, mt-notifications) .ways li.train { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-block: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 1rem; font-weight: 600; }
-:is(mt-warnings, mt-notifications) .ways li.train + li { border-block-start: 0; }
+:is(mt-warnings, mt-notifications) .ways ul { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
+/* Every option, train, bus or taxi, is the same compact card (2026-12-10). */
+:is(mt-warnings, mt-notifications) .ways li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 0.9375rem; }
 /* "Buy ticket" is a quiet link: the screen is there to inform and show the other ways, not to sell. */
-:is(mt-warnings, mt-notifications) .ways li.train .buy { grid-column: 1 / -1; justify-self: start; }
-:is(mt-warnings, mt-notifications) .ways .buy { flex: none; min-height: var(--target-min); padding: 0; border: 0; background: none; color: var(--color-accent); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+:is(mt-warnings, mt-notifications) .ways .buy { flex: none; min-height: 32px; padding: 0; border: 0; background: none; color: var(--color-accent); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Push banner ---------- */
 /* Over the top of the phone; on a real phone, over the top of the screen. */

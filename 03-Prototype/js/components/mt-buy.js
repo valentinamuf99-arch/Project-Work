@@ -146,17 +146,17 @@ class MtBuy extends HTMLElement {
             <button type="button" data-go="search">${stationRow('buyTo', this.to, 'buyToEmpty')}</button>
             <button type="button" class="round" data-go="search" aria-label="${t('buySearch')}">${icon('search', 30)}</button>
           </div>
-        </section>
-        <section class="quick" aria-labelledby="mt-buy-quick">
-          <h3 id="mt-buy-quick">${t('buyQuickTitle')}</h3>
-          <div class="cards">
-            <button type="button" class="card quick-search">
-              <span class="chip">${t('buyQuickChip')}</span>
-              <b>${app.buy.quickSearch.from} - ${app.buy.quickSearch.to}</b>
-              <span class="muted">${t('buyQuickNote')}</span>
-            </button>
-            <p class="card"><span class="chip grey">${t('buySaveChip')}</span><b>${t('buySaveTitle')}</b></p>
-          </div>
+          <section class="quick" aria-labelledby="mt-buy-quick">
+            <h3 id="mt-buy-quick">${t('buyQuickTitle')}</h3>
+            <div class="cards">
+              <button type="button" class="card quick-search">
+                <span class="chip">${t('buyQuickChip')}</span>
+                <b>${app.buy.quickSearch.from} - ${app.buy.quickSearch.to}</b>
+                <span class="muted">${t('buyQuickNote')}</span>
+              </button>
+              <p class="card"><span class="chip grey">${t('buySaveChip')}</span><b>${t('buySaveTitle')}</b></p>
+            </div>
+          </section>
           <mt-today></mt-today>
         </section>
         <section class="banners"><img src="${app.buy.banners}" alt="${t('buyBannersAlt')}" width="1170" height="470"></section>`,

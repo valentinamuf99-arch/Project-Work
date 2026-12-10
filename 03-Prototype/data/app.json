@@ -1,6 +1,6 @@
 {
   "title": "Trenitalia",
-  "tagline": "Prototype for testing the commute UI",
+  "tagline": "Prototipo per testare l'interfaccia del pendolare",
   "advanceSteps": [
     1,
     5,
@@ -9,15 +9,26 @@
   "icon": "assets/icons/app-icon.svg",
   "pushSeconds": 6,
   "defaultLimit": 5,
-  "pass": { "name": "monthly pass", "from": "Bassano", "to": "Mestre" },
-  "limitOptions": [5, 10, 15, 20, 25, 30],
-  "headerTabs": [
-    "Train no.",
-    "Departures",
-    "From/to",
-    "Followed trains"
+  "pass": {
+    "name": "abbonamento mensile",
+    "from": "Bassano",
+    "to": "Mestre"
+  },
+  "limitOptions": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
   ],
-  "currentHeaderTab": "Followed trains",
+  "headerTabs": [
+    "N. treno",
+    "Partenze",
+    "Da/A",
+    "I miei treni"
+  ],
+  "currentHeaderTab": "I miei treni",
   "tabBar": [
     {
       "label": "Home",
@@ -25,56 +36,56 @@
       "view": "home"
     },
     {
-      "label": "My trips",
+      "label": "I miei viaggi",
       "icon": "assets/icons/tab-trips.svg"
     },
     {
-      "label": "Buy",
+      "label": "Acquista",
       "icon": "assets/icons/tab-buy.svg",
       "view": "buy"
     },
     {
-      "label": "Infomobility",
+      "label": "Infomobilità",
       "icon": "assets/icons/tab-infomobility.svg",
       "view": "info"
     },
     {
-      "label": "Cards",
+      "label": "Carte fedeltà",
       "icon": "assets/icons/tab-cards.svg"
     }
   ],
   "homeApps": [
     {
-      "label": "Photos",
+      "label": "Foto",
       "glyph": "🌼",
       "color": "#ffffff"
     },
     {
-      "label": "Maps",
+      "label": "Mappe",
       "glyph": "🧭",
       "color": "#7fd37a"
     },
     {
-      "label": "Weather",
+      "label": "Meteo",
       "widget": true
     },
     {
-      "label": "Camera",
+      "label": "Fotocamera",
       "glyph": "📷",
       "color": "#c9ccd1"
     },
     {
-      "label": "Health",
+      "label": "Salute",
       "glyph": "❤️",
       "color": "#ffffff"
     },
     {
-      "label": "Settings",
+      "label": "Impostazioni",
       "glyph": "⚙️",
       "color": "#8e8e93"
     },
     {
-      "label": "Calculator",
+      "label": "Calcolatrice",
       "glyph": "🧮",
       "color": "#1c1c1e"
     },
@@ -83,32 +94,32 @@
       "trenitalia": true
     },
     {
-      "label": "Books",
+      "label": "Libri",
       "glyph": "📖",
       "color": "#ff9500"
     },
     {
-      "label": "Notes",
+      "label": "Note",
       "glyph": "📝",
       "color": "#ffd60a"
     },
     {
-      "label": "Clock",
+      "label": "Orologio",
       "glyph": "⏰",
       "color": "#1c1c1e"
     },
     {
-      "label": "Music",
+      "label": "Musica",
       "glyph": "🎵",
       "color": "#ff375f"
     },
     {
-      "label": "Files",
+      "label": "File",
       "glyph": "📁",
       "color": "#ffffff"
     },
     {
-      "label": "Calendar",
+      "label": "Calendario",
       "glyph": "📅",
       "color": "#ffffff"
     },
@@ -118,14 +129,14 @@
       "color": "#1e90ff"
     },
     {
-      "label": "Podcasts",
+      "label": "Podcast",
       "glyph": "🎙️",
       "color": "#a259ff"
     }
   ],
   "homeDock": [
     {
-      "label": "Phone",
+      "label": "Telefono",
       "glyph": "📞",
       "color": "#34c759"
     },
@@ -135,12 +146,12 @@
       "color": "#ffffff"
     },
     {
-      "label": "Messages",
+      "label": "Messaggi",
       "glyph": "💬",
       "color": "#34c759"
     },
     {
-      "label": "Music",
+      "label": "Musica",
       "glyph": "🎵",
       "color": "#ff375f"
     }
@@ -148,7 +159,7 @@
   "homeWeather": {
     "place": "Bassano",
     "temp": "4°",
-    "note": "Cloudy"
+    "note": "Nuvoloso"
   },
   "buy": {
     "calendarStart": "2026-11-30",
@@ -183,15 +194,18 @@
       "to": "Mestre"
     },
     "fare": {
-      "class": "2nd Class",
-      "smartClass": "2nd Class Smart",
+      "class": "2ª Classe",
+      "smartClass": "2ª Classe Smart",
       "offer": "STANDARD",
-      "price": "€5.85"
+      "price": "5,85 €"
     },
     "madeUp": {
       "count": 6,
       "every": 30,
-      "minutes": [35, 110]
+      "minutes": [
+        35,
+        110
+      ]
     }
   }
 }

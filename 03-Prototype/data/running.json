@@ -16,7 +16,7 @@
     "stop": "Bassano",
     "delay": 35,
     "cancelled": false,
-    "reason": "a signal fault between Bassano and Castelfranco",
+    "reason": "un guasto a un segnale tra Bassano e Castelfranco",
     "expected": "06:37"
   },
   {
@@ -26,7 +26,7 @@
     "stop": "Bassano",
     "delay": 40,
     "cancelled": false,
-    "reason": "a signal fault between Bassano and Castelfranco",
+    "reason": "un guasto a un segnale tra Bassano e Castelfranco",
     "expected": "06:42"
   },
   {
@@ -42,7 +42,7 @@
     "at": "06:00",
     "stop": "Bassano",
     "cancelled": true,
-    "reason": "the train is out of service for a technical fault"
+    "reason": "il treno è fuori servizio per un guasto tecnico"
   },
   {
     "scenario": "s3",
@@ -60,7 +60,7 @@
     "stop": "Bassano",
     "delay": 25,
     "cancelled": false,
-    "reason": "a signal fault between Bassano and Castelfranco",
+    "reason": "un guasto a un segnale tra Bassano e Castelfranco",
     "expected": "06:27"
   },
   {
@@ -90,7 +90,7 @@
     "stop": "Piombino Dese",
     "delay": 35,
     "cancelled": false,
-    "reason": "a broken-down train ahead"
+    "reason": "un treno guasto che precede"
   },
   {
     "scenario": "s5",
@@ -126,7 +126,7 @@
     "stop": "Bassano",
     "delay": 40,
     "cancelled": false,
-    "reason": "a signal fault between Bassano and Castelfranco"
+    "reason": "un guasto a un segnale tra Bassano e Castelfranco"
   },
   {
     "scenario": "s2",
@@ -151,7 +151,7 @@
     "stop": "Bassano",
     "delay": 15,
     "cancelled": false,
-    "reason": "a late connecting train"
+    "reason": "il ritardo di un treno in coincidenza"
   },
   {
     "scenario": "s8",
@@ -159,7 +159,7 @@
     "at": "05:50",
     "stop": "Bassano",
     "cancelled": true,
-    "reason": "a staff shortage"
+    "reason": "una carenza di personale"
   },
   {
     "scenario": "s9",
@@ -167,7 +167,7 @@
     "at": "05:50",
     "stop": "Bassano",
     "cancelled": true,
-    "reason": "a staff shortage"
+    "reason": "una carenza di personale"
   },
   {
     "scenario": "s10",
@@ -223,7 +223,7 @@
     "cancelled": true,
     "cancelledFrom": "Bassano",
     "cancelledTo": "Rossano Veneto",
-    "reason": "works on the line between Bassano and Rossano Veneto"
+    "reason": "lavori sulla linea tra Bassano e Rossano Veneto"
   },
   {
     "scenario": "s12",
@@ -249,7 +249,7 @@
     "stop": "Padova",
     "delay": 10,
     "expected": "18:19",
-    "reason": "a fault on the line"
+    "reason": "un guasto alla linea"
   },
   {
     "scenario": "s13",
@@ -258,7 +258,7 @@
     "stop": "Padova",
     "delay": 10,
     "expected": "18:19",
-    "reason": "a train ahead with a fault"
+    "reason": "un guasto a un treno che precede"
   },
   {
     "scenario": "s14",
@@ -294,7 +294,7 @@
     "left": "18:10",
     "stop": "Terme Euganee",
     "delay": 12,
-    "reason": "a person on the tracks near Terme Euganee"
+    "reason": "una persona sui binari vicino a Terme Euganee"
   },
   {
     "scenario": "s14",
@@ -305,6 +305,6 @@
     "left": "18:46",
     "stop": "Rovigo",
     "delay": 13,
-    "reason": "a fault on the line"
+    "reason": "un guasto alla linea"
   }
 ]

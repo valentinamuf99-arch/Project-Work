@@ -73,7 +73,7 @@ class MtBuy extends HTMLElement {
   dateOf(offset) { return new Date(Date.parse(store.data.app.buy.calendarStart) + (this.today + offset) * DAY_MS); }
   dayOf(offset) { return DAYS[((this.today + offset) % 7 + 7) % 7]; }
   get chosenTime() { return this.time ?? store.now.time; }
-  shortDate(offset) { return this.dateOf(offset).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' }); }
+  shortDate(offset) { return this.dateOf(offset).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', timeZone: 'UTC' }); }
 
   get stations() {
     return [...new Set(store.data.trains.flatMap(t => t.stops.map(s => s.stop)))].sort((a, b) => a.localeCompare(b));
@@ -140,6 +140,7 @@ class MtBuy extends HTMLElement {
         </div>
         <section class="sheet" aria-labelledby="mt-buy-title">
           <span class="handle">${icon('handle', 28)}</span>
+          <mt-today></mt-today>
           <h2 id="mt-buy-title" tabindex="-1">${t('buyTitle')}</h2>
           <div class="stations">
             <button type="button" data-go="search">${stationRow('buyFrom', this.from, 'buyFromEmpty')}</button>
@@ -254,7 +255,7 @@ class MtBuy extends HTMLElement {
     const start = Date.UTC(y, m, 1), length = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
     const lead = (new Date(start).getUTCDay() + 6) % 7;
     const offsetOf = d => Math.round((Date.UTC(y, m, d) - first.getTime()) / DAY_MS);
-    const month = new Date(start).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const month = new Date(start).toLocaleDateString('it-IT', { month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/^\p{Ll}/u, c => c.toUpperCase());
     return `
       <div class="dim" aria-hidden="true"></div>
       <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt-buy-when">

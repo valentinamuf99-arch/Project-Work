@@ -31,7 +31,8 @@ class MtNotifications extends HTMLElement {
   render = () => {
     if (this.hidden) return;
     const t = (key, values) => store.text(key, values);
-    const date = store.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    // As Trenitalia: "07 Dicembre 2026", month capitalised.
+    const date = store.date.toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/\p{Ll}/u, c => c.toUpperCase());
     const rows = this.list.map(({ w, i }) => {
       const unread = !store.read.has(store.key(w));
       const { first, rest } = store.warningLines(w);

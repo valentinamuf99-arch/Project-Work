@@ -173,6 +173,16 @@ mt-buy .promo span { font-size: 16px; }
 mt-buy .promo .more { font-weight: 600; margin-block-start: 4px; }
 mt-buy .promo small { font-size: 9px; margin-block-start: 8px; }
 mt-buy .step-home .sheet { position: relative; display: grid; gap: var(--space-3); margin-block-start: -25px; padding: 6px var(--space-3) var(--space-3); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-bg); }
+/* "I miei treni" on the home, above "Acquista un biglietto": one row per saved train with today's state. */
+mt-today { display: grid; gap: var(--space-2); margin-block-end: var(--space-3); }
+mt-today h2 { font-size: var(--font-size-text); }
+mt-today ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+mt-today button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-field-border); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text); font: inherit; text-align: start; cursor: pointer; }
+mt-today .what, mt-today .add { display: grid; gap: 2px; }
+mt-today .what > span:not(.state) { color: var(--color-muted); font-size: var(--font-size-small); }
+mt-today .state { font-weight: 600; }
+mt-today .state.bad { color: var(--color-error); }
+mt-today .add span { color: var(--color-muted); font-size: var(--font-size-small); }
 mt-buy .handle { justify-self: center; height: 16px; overflow: hidden; }
 mt-buy .handle img { margin-block-start: -6px; }
 mt-buy .step-home h2 { font-size: var(--font-size-text); }

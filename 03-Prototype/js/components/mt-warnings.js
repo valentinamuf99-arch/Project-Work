@@ -8,7 +8,8 @@ export function card(w) {
 }
 
 // Spec 03: trains first, then other means of transport; "Buy ticket" only where a ticket is sold.
-export function ways({ trains, others }) {
+// toggle: in the warning card the ways stay folded under "Vedi alternative", so the card keeps only the main facts (2026-12-10).
+export function ways({ trains, others }, toggle = false, open = !toggle) {
   const t = (key, values) => store.text(key, values);
   // Train rows are cards; no vehicle picture, since a bus or a taxi has none.
   const row = (text, ticket, train) => `<li class="${train ? 'train' : ''}"><span>${text}</span>${ticket ? `<button type="button" class="buy"
@@ -20,7 +21,7 @@ export function ways({ trains, others }) {
   if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
   items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), o.ticket && { ...o, means: o.name })));
   if (!items.length) items.push(row(t('wayNothing')));
-  return `<details class="ways" open><summary>${t('waysTitle')}</summary><ul>${items.join('')}</ul></details>`;
+  return `<details class="ways${toggle ? ' toggle' : ''}"${open ? ' open' : ''}><summary>${t(toggle ? 'waysShow' : 'waysTitle')}</summary><ul>${items.join('')}</ul></details>`;
 }
 
 // Spec 02: warnings sent unasked, newest first. Only warnings that arrive while the clock moves are announced (spec 00, R12).
@@ -56,14 +57,15 @@ class MtWarnings extends HTMLElement {
     this.querySelector('section').hidden = !warnings.length;
     // One card per train (option C, 2026-12-09): its newest warning, a notice only when there is nothing else,
     // with the other ways under it; the older ones fold under "N earlier updates". The full history is in the notifications.
+    const opened = new Set([...this.querySelectorAll('[data-number] > .ways[open]')].map(d => d.parentElement.dataset.number));
     const byTrain = new Map();
     for (const w of warnings.slice().reverse()) byTrain.set(w.number, [...(byTrain.get(w.number) ?? []), w]);
     this.querySelector('ol').innerHTML = [...byTrain.values()].map(list => {
       const main = list.find(w => w.kind !== 'notice') ?? list[0];
       const earlier = list.filter(w => w !== main);
-      return `<li class="${main.kind}">
+      return `<li class="${main.kind}" data-number="${main.number}">
         ${card(main)}
-        ${main.ways ? ways(main.ways) : ''}
+        ${main.ways ? ways(main.ways, true, opened.has(main.number)) : ''}
         ${earlier.length ? `<details class="earlier"><summary>${store.text(earlier.length === 1 ? 'earlierOne' : 'earlierMany', { count: earlier.length })}</summary>
           <ol>${earlier.map(w => `<li class="${w.kind}">${card(w)}</li>`).join('')}</ol></details>` : ''}
         <button type="button" data-train="${main.number}">${store.text('seeTrain')}</button>

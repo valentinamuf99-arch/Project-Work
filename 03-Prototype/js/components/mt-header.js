@@ -14,8 +14,6 @@ class MtHeader extends HTMLElement {
         <nav aria-label="${store.text('headerTabsLabel')}"><ul>${app.headerTabs.map(tab =>
           `<li><span${tab === app.currentHeaderTab ? ' aria-current="page"' : ''}>${tab}</span></li>`).join('')}</ul></nav>
       </header>`;
-    const chips = this.querySelector('ul');
-    chips.scrollLeft = chips.scrollWidth; // the current chip is the last one: keep it in view
   }
 }
 

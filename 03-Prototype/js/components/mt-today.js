@@ -2,7 +2,8 @@ import { store } from '../store.js';
 
 // "I miei treni" on the home (author's decision, 2026-12-10): the commuter opens the app on the home, so the state of
 // today's usual trains is there, without going to Infomobilità. Never "in orario" unless the operator gives a delay
-// of 0 (spec 02, R4). Tapping a train sends "open-train"; with no train saved, "tab-selected" (info) opens the set-up.
+// of 0 (spec 02, R4). Tapping a train sends "open-train"; "Aggiungi un treno" and "Vedi tutti" send "tab-selected" (info),
+// which opens the set-up when no train is saved, the list of saved trains otherwise.
 class MtToday extends HTMLElement {
   connectedCallback() {
     this.addEventListener('click', this.onClick);
@@ -25,7 +26,8 @@ class MtToday extends HTMLElement {
 
   render = () => {
     const t = (key, values) => store.text(key, values);
-    const rows = store.saved.map(saved => {
+    // Only the first saved train, so the home stays short; the others are one tap away in Infomobilità (2026-12-10).
+    const rows = store.saved.slice(0, 1).map(saved => {
       const stops = store.data.trains.find(tr => tr.number === saved.number).stops;
       const at = name => stops.find(s => s.stop === name);
       const { text, bad } = this.state(saved, stops);
@@ -37,7 +39,9 @@ class MtToday extends HTMLElement {
     }).join('');
     this.innerHTML = `
       <h2>${t('myTrainsTitle')}</h2>
-      ${rows ? `<ul>${rows}</ul>` : `<button type="button" class="add"><b>${t('todayEmpty')}</b><span>${t('todayEmptyNote')}</span></button>`}`;
+      ${rows ? `<ul>${rows}</ul>` : `<div class="empty"><b>${t('todayEmpty')}</b><span>${t('todayEmptyNote')}</span>
+        <button type="button" class="add">${t('todayAdd')}</button></div>`}
+      ${store.saved.length > 1 ? `<button type="button" class="all">${t('todayAll', { count: store.saved.length })}</button>` : ''}`;
   };
 
   onClick = e => {

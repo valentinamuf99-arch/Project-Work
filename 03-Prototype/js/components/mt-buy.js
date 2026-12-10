@@ -140,7 +140,6 @@ class MtBuy extends HTMLElement {
         </div>
         <section class="sheet" aria-labelledby="mt-buy-title">
           <span class="handle">${icon('handle', 28)}</span>
-          <mt-today></mt-today>
           <h2 id="mt-buy-title" tabindex="-1">${t('buyTitle')}</h2>
           <div class="stations">
             <button type="button" data-go="search">${stationRow('buyFrom', this.from, 'buyFromEmpty')}</button>
@@ -158,6 +157,7 @@ class MtBuy extends HTMLElement {
             </button>
             <p class="card"><span class="chip grey">${t('buySaveChip')}</span><b>${t('buySaveTitle')}</b></p>
           </div>
+          <mt-today></mt-today>
         </section>
         <section class="banners"><img src="${app.buy.banners}" alt="${t('buyBannersAlt')}" width="1170" height="470"></section>`,
       search: () => `

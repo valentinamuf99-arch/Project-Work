@@ -81,7 +81,6 @@ class MtApp extends HTMLElement {
     bar.hidden = !info && step !== 'home';
     bar.setAttribute('current', info ? 'info' : 'home');
     this.querySelector('.phone').dataset.view = info ? 'info' : step;
-    if (info) { const chips = this.querySelector('mt-header ul'); chips.scrollLeft = chips.scrollWidth; } // hidden at start: scroll the current chip into view now
     this.querySelector('.screen').scrollTop = 0;
   };
 

@@ -238,5 +238,8 @@
   "todayLate": "{minutes} min di ritardo",
   "todayOnTime": "In orario secondo l'operatore",
   "todayEmpty": "Aggiungi il treno che prendi ogni giorno",
-  "todayEmptyNote": "Ricevi un avviso solo quando è in ritardo oltre il tuo limite."
+  "todayEmptyNote": "Ricevi un avviso solo quando è in ritardo oltre il tuo limite.",
+  "todayAdd": "Aggiungi un treno",
+  "todayAll": "Vedi tutti i tuoi treni ({count})",
+  "waysShow": "Vedi alternative"
 }

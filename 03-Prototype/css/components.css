@@ -174,7 +174,8 @@ mt-buy .promo .more { font-weight: 600; margin-block-start: 4px; }
 mt-buy .promo small { font-size: 9px; margin-block-start: 8px; }
 mt-buy .step-home .sheet { position: relative; display: grid; gap: var(--space-3); margin-block-start: -25px; padding: 6px var(--space-3) var(--space-3); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-bg); }
 /* "I miei treni" on the home, above "Acquista un biglietto": one row per saved train with today's state. */
-mt-today { display: grid; gap: var(--space-2); margin-block-end: var(--space-3); }
+mt-today { display: grid; gap: var(--space-2); margin-block-start: var(--space-2); }
+mt-today :is(.empty, ul button) { background: var(--color-bg); }
 mt-today h2 { font-size: var(--font-size-text); }
 mt-today ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 mt-today button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-field-border); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text); font: inherit; text-align: start; cursor: pointer; }
@@ -182,7 +183,10 @@ mt-today .what, mt-today .add { display: grid; gap: 2px; }
 mt-today .what > span:not(.state) { color: var(--color-muted); font-size: var(--font-size-small); }
 mt-today .state { font-weight: 600; }
 mt-today .state.bad { color: var(--color-error); }
-mt-today .add span { color: var(--color-muted); font-size: var(--font-size-small); }
+mt-today .empty { display: grid; gap: 2px; padding: var(--space-3); border: 1px solid var(--color-field-border); border-radius: var(--radius-md); }
+mt-today .empty span { color: var(--color-muted); font-size: var(--font-size-small); }
+mt-today .empty .add { justify-content: center; margin-block-start: var(--space-2); min-height: 48px; border: 0; background: linear-gradient(90deg, var(--color-cta-start), var(--color-cta-end)); color: var(--color-on-cta); font-weight: 600; }
+mt-today .all { justify-content: flex-start; padding: 0; min-height: var(--target-min); border: 0; background: none; color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 mt-buy .handle { justify-self: center; height: 16px; overflow: hidden; }
 mt-buy .handle img { margin-block-start: -6px; }
 mt-buy .step-home h2 { font-size: var(--font-size-text); }
@@ -444,6 +448,12 @@ mt-warnings .announce { position: absolute; width: 1px; height: 1px; overflow: h
 /* Spec 03: other ways under the newest warning */
 :is(mt-warnings, mt-notifications) .ways { margin-block-start: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); }
 :is(mt-warnings, mt-notifications) .ways summary { font-weight: 700; cursor: pointer; min-height: var(--target-min); display: flex; align-items: center; }
+mt-warnings .ways.toggle { padding: 0; background: none; }
+mt-warnings .ways.toggle summary { gap: var(--space-2); color: var(--color-accent); font-weight: 600; list-style: none; }
+mt-warnings .ways.toggle summary::-webkit-details-marker { display: none; }
+mt-warnings .ways.toggle summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+mt-warnings .ways.toggle[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { mt-warnings .ways.toggle summary::after { transition: none; } }
 :is(mt-warnings, mt-notifications) .ways ul { list-style: none; padding: 0; display: grid; }
 :is(mt-warnings, mt-notifications) .ways li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); border-block-start: 1px solid var(--color-border); font-size: 0.9375rem; }
 /* Train row: card with the train picture on the right, button below. */

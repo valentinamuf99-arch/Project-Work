@@ -2,7 +2,7 @@
 title: "Specification 04 · Following my train stop by stop: where my own train is on its way, and when it will reach my stop"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 5 and 41), user story F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 5 and 41), user story F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-12-10: the quoted interface sentences replaced with the Italian ones the prototype now uses, author's decision to have the whole prototype in Italian."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -28,9 +28,9 @@ A student on a monthly pass who takes the same train between Bassano and Padova 
 | rule | actor | action | response | conditions and edges | state changes |
 |---|---|---|---|---|---|
 | R1 | The commuter | Opens the saved train (directly, or from the warning). | The app shows the train's stops in order up to the commuter's get-on stop. For each stop already reached: actual arrival and departure times. For the last stop reached: marked as the train's current position. For the get-on stop: scheduled time and expected time. | Only on a trip day, until the train leaves the get-on stop. The expected time at the get-on stop is shown only if the operator's running information gives it; otherwise the app shows the scheduled time and the delay at the last stop reached, and does not compute one. | No change. |
-| R2 | The app | Shows the train's position. | The app says the time of the last update ("last stop reached at 13:12"). | The position is known only stop by stop. Between two stops the app shows that the train is travelling from the last stop reached towards the next one ("travelling to [next stop]"), without placing it along the line. | No change. |
+| R2 | The app | Shows the train's position. | The app says the time of the last update ("Ultima fermata raggiunta: Vicenza alle 13:12"). | The position is known only stop by stop. Between two stops the app shows that the train is travelling from the last stop reached towards the next one ("In viaggio verso [next stop]"), without placing it along the line. | No change. |
 | R3 | The commuter | Opens a train that has not left its origin. | The app says the train has not left yet and shows its scheduled departure from the origin. | If the departure time from the origin has passed and the train is neither shown as left nor as cancelled, the app says exactly that: "not left yet, not cancelled", with the time of the last update. It never guesses which it will be. | No change. |
-| R4 | The commuter | Opens a train that is cancelled. | The app says it is cancelled, on the first line, above the stops. | Both whole run and part of the run. Whole run: "Cancelled." Part of the run: the first line says from which stop to which stop ("Cancelled from [stop] to [stop]") and those stops are marked cancelled; the stops still served are shown as in R1. | No change. |
+| R4 | The commuter | Opens a train that is cancelled. | The app says it is cancelled, on the first line, above the stops. | Both whole run and part of the run. Whole run: "Cancellato." Part of the run: the first line says from which stop to which stop ("Cancellato da [stop] a [stop].") and those stops are marked cancelled; the stops still served are shown as in R1. | No change. |
 
 ## States and data
 
@@ -39,19 +39,19 @@ A student on a monthly pass who takes the same train between Bassano and Padova 
 
 ## What the commuter gets and does
 
-1. **On its way, no problem.** The stops passed with their times, the current position, and "Expected at [get-on stop] [time] (scheduled [time])".
-2. **On its way, late.** Same, with the delay: "Expected at [get-on stop] [time] (scheduled [time]), [N] minutes late."
-3. **No expected time given.** "Scheduled at [get-on stop] [time]. [N] minutes late at [last stop reached]."
-4. **Not left yet.** "Not left [origin] yet. Scheduled departure [time]."
-5. **Not left, not cancelled, past its time.** "Not left [origin] yet, not cancelled. Last update [time]."
-6. **Cancelled.** "Cancelled." above the stops.
-7. **Cancelled for part of the run.** "Cancelled from [stop] to [stop]." above the stops, with those stops marked cancelled.
+1. **On its way, no problem.** The stops passed with their times, the current position, and "Atteso a [get-on stop] alle [time] (previsto [time])."
+2. **On its way, late.** Same, with the delay: "Atteso a [get-on stop] alle [time] (previsto [time]), [N] minuti di ritardo."
+3. **No expected time given.** "Previsto a [get-on stop] alle [time]. [N] minuti di ritardo a [last stop reached]."
+4. **Not left yet.** "Non ancora partito da [origin]. Partenza prevista alle [time]."
+5. **Not left, not cancelled, past its time.** "Non ancora partito da [origin], non cancellato. Ultimo aggiornamento alle [time]."
+6. **Cancelled.** "Cancellato." above the stops.
+7. **Cancelled for part of the run.** "Cancellato da [stop] a [stop]." above the stops, with those stops marked cancelled.
 
 Appearance constraint: the current position and the expected time at the get-on stop are the first two lines.
 
 ## Example scenarios
 
-1. **Following from home.** The student's train passes Vicenza: arrived 13:08, left 13:12. The app shows Vicenza as the last stop reached, "last stop reached at 13:12", and the expected time at her stop if the operator gives it (her stop and its time: unspecified) (steps 1 to 3).
+1. **Following from home.** The student's train passes Vicenza: arrived 13:08, left 13:12. The app shows Vicenza as the last stop reached, "Ultima fermata raggiunta: Vicenza alle 13:12", and the expected time at her stop if the operator gives it (her stop and its time: unspecified) (steps 1 to 3).
 2. **Neither left nor cancelled.** The train should have left its origin; the operator's running information shows neither. The app shows step 5.
 3. **Cancelled.** The operator marks the train cancelled. Step 6.
 
@@ -63,7 +63,7 @@ Appearance constraint: the current position and the expected time at the get-on 
 - Given any position, when it is shown, then the time of the last update is shown with it. (R2)
 - Given a train between two stops, when the commuter opens it, then the last stop reached is shown and the train is shown as travelling to the next stop, with no position along the line. (R2, edge)
 - Given a train past its departure, neither left nor cancelled, when the commuter opens it, then the app shows "not left yet, not cancelled" and the time of the last update. (R3, edge)
-- Given a cancelled train, when the commuter opens it, then "Cancelled" is the first line. (R4)
+- Given a cancelled train, when the commuter opens it, then "Cancellato." is the first line. (R4)
 - Given a train cancelled for part of its run, when the commuter opens it, then the first line says from which stop to which stop it is cancelled, and those stops are marked cancelled. (R4, edge)
 
 ## Out of scope
@@ -117,5 +117,5 @@ One story only. The concept places concept 5 (Real-time train view) here, though
 - **The value is thin.** F8's "so that" restates the capability (HMW note): no decision is shown that P3 would make with the time. Test: ask P3 what she did the last time she followed her train from home.
 - **The operator's running information is right.** Reviewers say the live status is wrong (TP 14). The app cannot correct it. Test: the open-data check against the board for several runs.
 - **Computing an expected time** at the get-on stop from the last delay would answer the "so that" but is not in any source. Left out, listed here.
-- **"Travelling to [next stop]" between stops** (R2) and **partial cancellation** (R4) are design choices, not in the sources.
+- **"In viaggio verso [next stop]" between stops** (R2) and **partial cancellation** (R4) are design choices, not in the sources.
 - **"In the operator's own channel"** is part of the story's capability and is a question of who provides the app, not of its behaviour; not specified.

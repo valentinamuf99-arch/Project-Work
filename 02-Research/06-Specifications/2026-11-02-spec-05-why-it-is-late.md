@@ -2,7 +2,7 @@
 title: "Specification 05 · Why it is late: the warning gives the reason for the delay, or says it is not known"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concept 8; F9 enters only as the reason line in the warning), user story F9 (and F11 in part, for on board) in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concept 8; F9 enters only as the reason line in the warning), user story F9 (and F11 in part, for on board) in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-12-10: the quoted interface sentences replaced with the Italian ones the prototype now uses, author's decision to have the whole prototype in Italian."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -28,8 +28,8 @@ A student from Monselice who, after her six o'clock lesson in Padova, finds her 
 | rule | actor | action | response | conditions and edges | state changes |
 |---|---|---|---|---|---|
 | R1 | The app | Sends a warning (before boarding or on board: at or beyond the limit, or cancelled) and the operator's running information gives a reason. | The warning carries a reason line: the reason in plain words, as the operator gives it, without codes. | The app does not rewrite the reason into a forecast, and does not add how long the delay will last. On board, the reason is the one the operator gives for the saved train, also when the train is stopped between two stops. | The warning carries a reason. |
-| R2 | The app | Sends a warning and the operator's running information gives no reason. | The reason line says "Reason not given yet". | The app never infers or invents a reason. | The warning carries "reason not given yet". |
-| R3 | The operator's running information | Gives a reason after a warning has been sent with "Reason not given yet", or changes a reason already given. | The app sends a new warning, marked as updated, that says the reason has been added or changed: the same facts as the last warning (train and minutes, or next stop and minutes on board, or "cancelled"), with the new reason line. | Only within the warning's window (from the trip day until the train's arrival at the get-off stop, see "Warned about my own train"). If a delay change and a new reason arrive together, one warning carries both. A new warning at every change of reason. | The reason line moves from "not given yet" to "given", or from one reason to another; a new warning has been sent. |
+| R2 | The app | Sends a warning and the operator's running information gives no reason. | The reason line says "Causa non ancora comunicata." | The app never infers or invents a reason. | The warning carries "reason not given yet". |
+| R3 | The operator's running information | Gives a reason after a warning has been sent with "Causa non ancora comunicata.", or changes a reason already given. | The app sends a new warning, marked as updated, that says the reason has been added or changed: the same facts as the last warning (train and minutes, or next stop and minutes on board, or "cancelled"), with the new reason line. | Only within the warning's window (from the trip day until the train's arrival at the get-off stop, see "Warned about my own train"). If a delay change and a new reason arrive together, one warning carries both. A new warning at every change of reason. | The reason line moves from "not given yet" to "given", or from one reason to another; a new warning has been sent. |
 
 ## States and data
 
@@ -38,30 +38,30 @@ A student from Monselice who, after her six o'clock lesson in Padova, finds her 
 
 ## What the commuter gets and does
 
-1. **Reason given.** Under the first line of the warning: "Reason: a fault on the line."
-2. **No reason given.** "Reason not given yet."
-3. **Reason added later.** A new warning, marked as updated: "Updated: reason added." The first line repeats the train and the minutes (or the next stop and the minutes on board), and under it: "Reason: a fault on the line." If the operator later changes the reason, another warning: "Updated: reason changed", with the new reason. (R3)
+1. **Reason given.** Under the first line of the warning: "Causa: un guasto alla linea."
+2. **No reason given.** "Causa non ancora comunicata."
+3. **Reason added later.** A new warning, marked as updated: "Aggiornato: causa aggiunta." The first line repeats the train and the minutes (or the next stop and the minutes on board), and under it: "Causa: un guasto alla linea." If the operator later changes the reason, another warning: "Aggiornato: causa cambiata.", with the new reason. (R3)
 4. The commuter reads it. There is no action on the reason line.
 
-Appearance constraint: the reason line is one line, directly under the delay, before boarding and on board. In an updated warning, the mark "Updated: reason added" or "Updated: reason changed" sits above the first line.
+Appearance constraint: the reason line is one line, directly under the delay, before boarding and on board. In an updated warning, the mark "Aggiornato: causa aggiunta." or "Aggiornato: causa cambiata." sits above the first line.
 
 ## Example scenarios
 
 1. **The evening train at Padova.** Saved train: the 18:09 from Padova, the student's usual train. The train is late (delay unspecified; in the student's own trip it was about ten minutes, which she did not call excessive). The operator's running information gives a reason: unspecified. The warning shows the reason line (step 1).
-2. **A fault on the line.** Same train; the operator gives "fault on the line" as the reason. The line reads "Reason: a fault on the line." (step 1).
-3. **No reason yet.** Same train; no reason given. The line reads "Reason not given yet." (step 2).
-4. **The reason comes later.** Same train; the warning went out with "Reason not given yet". A few minutes later the operator gives "fault on the line". A new warning arrives, marked "Updated: reason added", with the same minutes and "Reason: a fault on the line." (step 3).
-5. **The reason changes.** Same train; the warning carries "Reason: a fault on the line." Later the operator changes it to "a train ahead with a fault". A new warning arrives, marked "Updated: reason changed", with the same minutes and the new reason (step 3).
-6. **Stopped on board.** The commuter is on the train; it stops between two stops and an on-board warning arrives with the next stop and the minutes. The operator gives no reason: "Reason not given yet." When the operator gives one, an updated warning brings it (steps 2 and 3).
+2. **A fault on the line.** Same train; the operator gives "un guasto alla linea" as the reason. The line reads "Causa: un guasto alla linea." (step 1).
+3. **No reason yet.** Same train; no reason given. The line reads "Causa non ancora comunicata." (step 2).
+4. **The reason comes later.** Same train; the warning went out with "Causa non ancora comunicata." A few minutes later the operator gives "un guasto alla linea". A new warning arrives, marked "Aggiornato: causa aggiunta.", with the same minutes and "Causa: un guasto alla linea." (step 3).
+5. **The reason changes.** Same train; the warning carries "Causa: un guasto alla linea." Later the operator changes it to "un guasto a un treno che precede". A new warning arrives, marked "Aggiornato: causa cambiata.", with the same minutes and the new reason (step 3).
+6. **Stopped on board.** The commuter is on the train; it stops between two stops and an on-board warning arrives with the next stop and the minutes. The operator gives no reason: "Causa non ancora comunicata." When the operator gives one, an updated warning brings it (steps 2 and 3).
 
 ## Acceptance criteria
 
 - Given a warning and a reason from the operator, when the warning is shown, then it contains that reason in plain words. (R1)
 - Given a reason, when it is shown, then no expected length of delay is added to it. (R1, edge)
-- Given a warning and no reason from the operator, when the warning is shown, then it says "Reason not given yet". (R2)
+- Given a warning and no reason from the operator, when the warning is shown, then it says "Causa non ancora comunicata." (R2)
 - Given no reason, when the warning is shown, then no reason of the app's own appears. (R2, edge)
-- Given a warning sent with "Reason not given yet", when the operator then gives a reason, then the app sends a new warning marked "Updated: reason added", with the same facts and the reason line. (R3)
-- Given a warning that carries a reason, when the operator changes the reason, then the app sends a new warning marked "Updated: reason changed", with the same facts and the new reason. (R3)
+- Given a warning sent with "Causa non ancora comunicata.", when the operator then gives a reason, then the app sends a new warning marked "Aggiornato: causa aggiunta.", with the same facts and the reason line. (R3)
+- Given a warning that carries a reason, when the operator changes the reason, then the app sends a new warning marked "Aggiornato: causa cambiata.", with the same facts and the new reason. (R3)
 - Given the train has reached the get-off stop, when the operator gives or changes a reason, then no new warning is sent. (R3, edge)
 - Given the commuter is on board and an on-board warning is sent, when the operator gives a reason, then the warning carries it as before boarding. (R1, on board)
 

@@ -23,9 +23,33 @@ class MtBuy extends HTMLElement {
     this.addEventListener('change', this.onChange);
     store.addEventListener('change', this.onStore);
     if (!this.hasAttribute('step')) this.setAttribute('step', 'home'); // with a step already set, it rendered on upgrade
+    this.screen = this.closest('.screen');
+    this.screen?.addEventListener('scroll', this.onScroll, { passive: true });
   }
 
-  disconnectedCallback() { store.removeEventListener('change', this.onStore); }
+  disconnectedCallback() {
+    store.removeEventListener('change', this.onStore);
+    this.screen?.removeEventListener('scroll', this.onScroll);
+  }
+
+  // Home scroll (Trenitalia screenshots of 2026-12-10): --home-scroll goes from 0 at the top to 1 when the sheet
+  // reaches the header; the header band and the status bar turn white along it, the photo scrolling under the band.
+  // --home-icons fades the header icons in while the ones painted in the photo scroll out (one header height). 0 elsewhere.
+  // shortcut: reads the phone's own scroll box only; on a narrow screen the page scrolls and the header stays dark.
+  onScroll = () => {
+    const sheet = this.step === 'home' && this.querySelector('.sheet');
+    let p = 0, icons = 0;
+    if (sheet && this.screen) {
+      const box = this.screen.getBoundingClientRect();
+      const top = sheet.getBoundingClientRect().top - box.top + this.screen.scrollTop; // the sheet's place with no scroll
+      const header = this.querySelector('.home-bar').offsetHeight;
+      const end = this.screen.scrollHeight - this.screen.clientHeight; // the prototype's home is shorter than Trenitalia's
+      p = Math.min(1, Math.max(0, this.screen.scrollTop / Math.max(1, Math.min(top - header, end))));
+      icons = Math.min(1, this.screen.scrollTop / header);
+    }
+    this.closest('.phone')?.style.setProperty('--home-scroll', p);
+    this.closest('.phone')?.style.setProperty('--home-icons', icons);
+  };
 
   // A new scenario starts from an empty search on the home.
   onStore = e => {
@@ -37,6 +61,7 @@ class MtBuy extends HTMLElement {
   attributeChangedCallback() {
     if (!this.isConnected) return;
     this.render();
+    this.onScroll();
     this.dispatchEvent(new CustomEvent('buy-step-changed', { bubbles: true, detail: this.step }));
   }
 
@@ -108,7 +133,7 @@ class MtBuy extends HTMLElement {
     const stationRow = (key, value, empty) => `<span class="label">${t(key)}</span><span class="${value ? 'value' : 'empty'}">${value || t(empty)}</span>`;
     const screens = {
       home: () => `
-        <div class="home-bar"><img src="${app.buy.hero}" alt=""><mt-bell></mt-bell></div>
+        <div class="home-bar"><span class="band"></span><img class="icons" src="${app.buy.heroHeaderIcons}" alt=""><mt-bell></mt-bell></div>
         <div class="hero">
           <img src="${app.buy.hero}" alt="${t('buyHeroAlt')}">
           <p class="promo" aria-hidden="true"><b>${t('buyPromoTitle')}</b><span>${t('buyPromoText')}</span><span class="more">${t('buyPromoLink')}</span><small>${t('buyPromoNote')}</small></p>
@@ -132,7 +157,8 @@ class MtBuy extends HTMLElement {
             </button>
             <p class="card"><span class="chip grey">${t('buySaveChip')}</span><b>${t('buySaveTitle')}</b></p>
           </div>
-        </section>`,
+        </section>
+        <section class="banners"><img src="${app.buy.banners}" alt="${t('buyBannersAlt')}" width="1170" height="470"></section>`,
       search: () => `
         ${white(t('buySearchTitle'), 'home')}
         <form class="body" novalidate>

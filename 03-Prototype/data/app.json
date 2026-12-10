@@ -153,6 +153,8 @@
   "buy": {
     "calendarStart": "2026-11-30",
     "hero": "assets/images/home-hero.jpg",
+    "heroHeaderIcons": "assets/images/home-header-icons.png",
+    "banners": "assets/images/home-banners.png",
     "icons": {
       "search": "assets/icons/tab-buy.svg",
       "handle": "assets/icons/chevron-up-grey.svg",

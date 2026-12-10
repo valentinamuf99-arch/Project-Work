@@ -53,7 +53,10 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
   mt-app .phone[data-view="search"] .status-bar { background: var(--color-bg); color: var(--color-text); }
   mt-app .phone[data-view="date"] .status-bar { background: var(--color-dim); }
   /* Home: the colour of the top of the photo, which starts just below. */
-  mt-app .phone[data-view="home"] .status-bar { background: var(--color-hero-top); }
+  mt-app .phone[data-view="home"] .status-bar { /* turns white with the home header as the home scrolls (mt-buy --home-scroll) */
+    background: color-mix(in srgb, var(--color-bg) calc(var(--home-scroll, 0) * 100%), var(--color-hero-top));
+    color: color-mix(in srgb, var(--color-text) calc(var(--home-scroll, 0) * 100%), var(--color-on-accent));
+  }
   mt-app mt-tab-bar { padding-block-end: 20px; } /* room for the home indicator */
 }
 
@@ -97,11 +100,15 @@ mt-header mt-bell { margin-block-end: var(--space-3); }
 /* Purchase home: the photo already shows Trenitalia's header icons. The live bell sits on the photo's bell
    (centre 77px from the right, 27px from the top, measured on home-hero.jpg at 393px) and stays while the home scrolls;
    a disc in the photo's top colour hides the painted bell and keeps the live one visible over white. */
-/* The bar is the photo's top strip (menu, logo, bell, profile), anchored, so the whole header stays while the home scrolls. */
-mt-buy .home-bar { position: sticky; top: 0; z-index: 1; height: 56px; margin-block-end: -56px; overflow: hidden; display: flex; justify-content: flex-end; padding-inline-end: calc(77px - var(--target-min) / 2); }
-mt-buy .home-bar > img { position: absolute; inset: 0 0 auto; width: 100%; height: auto; }
+/* The bar is a band over the photo: transparent at the top, where the photo shows its own painted icons, and white once
+   scrolled, the photo passing under it. The icons (cut from the Trenitalia screenshot, white made transparent) fade in
+   as the painted ones scroll away; the bell turns black. */
+mt-buy .home-bar { position: sticky; top: 0; z-index: 1; height: 56px; margin-block-end: -56px; display: flex; justify-content: flex-end; padding-inline-end: calc(77px - var(--target-min) / 2); }
+mt-buy .home-bar .band { position: absolute; inset: 0; background: var(--color-bg); opacity: var(--home-scroll, 0); }
+mt-buy .home-bar .icons { position: absolute; inset: 0 0 auto; width: 100%; height: auto; opacity: var(--home-icons, 0); }
 mt-buy .home-bar mt-bell { position: relative; }
-mt-buy .home-bar mt-bell button { margin-block-start: calc(27px - var(--target-min) / 2); background: var(--color-hero-top); }
+mt-buy .home-bar mt-bell button { margin-block-start: calc(27px - var(--target-min) / 2); background: color-mix(in srgb, var(--color-bg) calc(var(--home-scroll, 0) * 100%), var(--color-hero-top)); }
+mt-buy .home-bar mt-bell img { filter: invert(var(--home-scroll, 0)); }
 mt-bell .badge { position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding-inline: 5px; border-radius: var(--radius-pill); background: var(--color-cta-end); color: var(--color-on-cta); font-size: 0.75rem; font-weight: 700; line-height: 20px; text-align: center; }
 mt-bell .badge[hidden] { display: none; }
 mt-header ul { list-style: none; padding: 0; display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
@@ -170,6 +177,9 @@ mt-buy .handle { justify-self: center; height: 16px; overflow: hidden; }
 mt-buy .handle img { margin-block-start: -6px; }
 mt-buy .step-home h2 { font-size: var(--font-size-text); }
 mt-buy .quick { display: grid; gap: var(--space-3); flex: 1; align-content: start; padding: 26px var(--space-3) var(--space-4); border-block-start: 8px solid var(--color-surface); background: var(--color-surface-soft); }
+/* Promotion banners, cut from the Trenitalia home screenshot of 2026-12-10 (Italian text is part of the picture). */
+mt-buy .banners { border-block: 8px solid var(--color-surface); background: var(--color-bg); }
+mt-buy .banners img { display: block; width: 100%; height: auto; }
 mt-buy .quick .card { width: 312px; min-height: 100px; padding: var(--space-3) 11px; align-content: start; }
 mt-buy .quick .card b { margin-block-start: var(--space-2); font-size: var(--font-size-small); }
 mt-buy .quick .card .muted { font-size: var(--font-size-small); }

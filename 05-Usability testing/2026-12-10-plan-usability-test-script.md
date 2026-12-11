@@ -2,10 +2,10 @@
 title: "Usability testing · Script for the 10-minute prototype session: saving the usual train, then the delay warning and the other ways"
 date: 2026-12-10
 activity: plan
-source: "Author's test design of 2026-12-10 (one continuous story: no train saved, then a delay warning on that train), the prototype's scenario 15 in 03-Prototype/data, and the items of 2026-11-30-usability-test-list.md, chosen by AI on the author's request. Edited on 2026-12-11: tapping the push banner now opens Infomobilità with the warning card, author's decision; task 2 in three steps (what they see, what they would do, the other ways only if not opened), author's decision; the extra part with the cancelled train (scenario 3) and the list of what this round does not test, written on the author's request"
+source: "Author's test design of 2026-12-10 (one continuous story: no train saved, then a delay warning on that train), the prototype's scenario 15 in 03-Prototype/data, and the items of 2026-11-30-usability-test-list.md, chosen by AI on the author's request. Edited on 2026-12-11: tapping the push banner now opens Infomobilità with the warning card, author's decision; task 2 in three steps (what they see, what they would do, the other ways only if not opened), author's decision; the extra part with the cancelled train (scenario 3) and the list of what this round does not test, written on the author's request. Edited again on 2026-12-11: the session is remote, on the participant's own computer, so the facilitator sends one link per task instead of moving the clock, author's decision"
 author: "Eugenia Valentina Muffolini"
 channel: web
-method: moderated usability test script, think-aloud, with a facilitator moving the prototype's clock
+method: remote moderated usability test script, think-aloud, one prototype link per task
 tags: [train, routine, warning, noticing, deciding, alternative]
 confidence: medium
 grade: tertiary
@@ -21,7 +21,17 @@ The session lasts about 10 minutes, so it tests only the core of the study: a co
 
 ## Before each session
 
-The prototype runs with `python3 serve.py` in `03-Prototype` and opens at `http://127.0.0.1:8000/#facilitator`, which shows the facilitator controls next to the phone. In the controls, the facilitator picks scenario "15 · Test utenti: nessun treno salvato, poi il 20701 in ritardo" and taps "Ricomincia lo scenario", so that the train saved by the previous participant is cleared. "Telefono in un'altra app" stays off. The phone shows the home at 05:30 on a Monday, with no train saved. The participant only sees and touches the phone, not the controls.
+The session is remote: the participant uses their own computer and shares their screen in the video call, and the facilitator uses theirs. The facilitator's controls (`#facilitator`) only move the prototype in the facilitator's own browser, so they cannot reach the participant. Each task has its own link instead, which sets the prototype up by itself (author's decision, 2026-12-11):
+
+| link | what the participant sees |
+|---|---|
+| `?task=1` | Scenario 15 on Monday at 05:30, the home with no train saved and "Aggiungi un treno". |
+| `?task=2` | Scenario 15 with the 20701 already saved, the phone in another app. After 3 seconds the clock goes to 05:50 and the push banner arrives. |
+| `?task=3` | Scenario 3 with the 20701 already saved, the phone in another app. After 3 seconds the clock goes to 05:50 and the push banner says the train is cancelled. |
+
+The link starts the task from a clean state, so whatever the previous participant or task left is cleared, and the facilitator controls never show. After the page opens, the link drops its `?task=`, so a reload keeps what the participant did. With these links the push banner stays until the participant taps or closes it, however long they think aloud.
+
+The participant opens the link in their browser with the phone view of the developer tools on (the professor's setup). The facilitator pastes each link in the call's chat only when the task starts, after reading the task aloud. [open] The prototype must be online for the participant to open the links (for example on GitHub Pages); the professor is to confirm that a prototype that looks like the Trenitalia app can be published.
 
 ## What scenario 15 does
 
@@ -33,7 +43,7 @@ The scenario starts on Monday at 05:30 with no train saved and no notice. At 05:
 |---|---|---|
 | Introduction | 1 | Think aloud, nothing can go wrong, we test the app, not you. |
 | Task 1: save the train | 4 | From the home, with no train saved. |
-| Task 2: the warning | 4 | The facilitator moves the clock; the push banner arrives. |
+| Task 2: the warning | 4 | The facilitator sends the link of task 2; the push banner arrives. |
 | Closing questions | 1 to 2 | Two or three of the questions below, as time allows. |
 
 If task 1 runs over 5 minutes, the facilitator helps the participant finish the save, so that task 2, the core of the study, always happens.
@@ -54,19 +64,19 @@ What to watch and note:
 - **The limit:** whether they read the 5-minute default or move it, which value they pick, and whether the slider is easy to use (test list, items 1 and 2; spec 01, R3). Once saved, ask: "Perché hai scelto [N] minuti?" (test list, item 11).
 - **What they understand when they save:** ask "Cosa succederà adesso?" and note whether they read the sentence "Riceverai un avviso quando questo treno avrà N minuti di ritardo o più, o sarà cancellato." (spec 01, R3).
 
-Before going on, the facilitator checks that the saved train is the 20701 at 06:02 and that Monday is ticked. If not, the facilitator says "Facciamo finta che tu abbia salvato il treno delle 6:02" and fixes it, out of the participant's view, before task 2.
+Before going on, the facilitator checks that the saved train is the 20701 at 06:02 and that Monday is ticked. If not, the facilitator says "Facciamo finta che tu abbia salvato il treno delle 6:02": the link of task 2 already has it saved, so the task goes on in any case.
 
 ## Optional step · Silence before the warning
 
-Only if task 1 ended within 4 minutes. The facilitator taps "+15 min" (the clock goes to 05:45), with the phone on the home, and says:
+Only if task 1 ended within 4 minutes. The participant stays on the page of task 1 and goes back to the home. The facilitator says:
 
-> "Sono le 5:45 e apri l'app. Cosa capisci del tuo treno?"
+> "È la mattina dopo, apri l'app. Cosa capisci del tuo treno?"
 
 The home card shows "Nessuna notizia di questo treno dall'operatore". Note whether the participant reads it as "on time", as "no problem" or as "nothing known yet" (test list, item 4; spec 02, R4 and R9).
 
 ## Task 2 · The warning and the other ways
 
-The facilitator turns on "Telefono in un'altra app", so the phone shows a home screen with another app open, then moves the clock to 05:50: "+5 min" after the optional step, or "+15 min" and then "+5 min" if it was skipped. The push banner arrives: "06:02 Bassano: 35 min di ritardo" with the reason. The facilitator says:
+The facilitator says the sentence below, then pastes the link of task 2. The phone shows a home screen with another app open; after 3 seconds the push banner arrives: "06:02 Bassano: 35 min di ritardo" with the reason.
 
 > "Sono le 5:50, sei a casa e ti arriva questa notifica."
 
@@ -94,11 +104,11 @@ Two or three of these, in this order, as time allows. They are about the partici
 
 ## If there is time left · The cancelled train
 
-Only if the session reaches the closing questions with at least 2 minutes left. A cancellation is half of what the interviews describe ("late or cancelled", spec 02, R2), and the main session shows only a delay. The facilitator picks scenario "3 · Cancellato, con un'alternativa" and taps "Ricomincia lo scenario": it starts on a Wednesday at 05:40 with the 20701 already saved, limit 30 minutes. With "Telefono in un'altra app" on, the facilitator taps "+5 min" twice. At 05:50 the push banner says that the 20701 is cancelled, with no reason yet ("Causa non ancora comunicata."). The facilitator says:
+Only if the session reaches the closing questions with at least 2 minutes left. A cancellation is half of what the interviews describe ("late or cancelled", spec 02, R2), and the main session shows only a delay. The facilitator pastes the link of task 3: scenario "3 · Cancellato, con un'alternativa" starts on a Wednesday at 05:40 with the 20701 already saved, limit 30 minutes, and the phone in another app. After 3 seconds the clock goes to 05:50 and the push banner says that the 20701 is cancelled, with no reason yet ("Causa non ancora comunicata."). The facilitator says:
 
 > "Un altro giorno, sono le 5:50 e ti arriva questa notifica. Cosa faresti?"
 
-What to watch and note: whether "cancellato" changes what they do compared with the delay, whether they open "Vedi alternative" sooner than in task 2, and what they make of a warning with no reason yet (spec 05, R2). If there is still time, "+10 min" brings at 06:00 an updated warning with the reason ("Aggiornato: causa aggiunta.", spec 05, R3): ask "Questo secondo avviso ti serve?" (test list, item 9).
+What to watch and note: whether "cancellato" changes what they do compared with the delay, whether they open "Vedi alternative" sooner than in task 2, and what they make of a warning with no reason yet (spec 05, R2). The updated warning that scenario 3 brings at 06:00 with the reason ("Aggiornato: causa aggiunta.", spec 05, R3; test list, item 9) has no link and is left out of the remote session.
 
 ## What this round does not test
 
@@ -111,8 +121,9 @@ The 10 minutes leave out: editing the set-up (item 3), updated warnings that onl
 ## Risks for the session
 
 - **The wrong train or no Monday:** no warning arrives. The facilitator checks the saved train before task 2 (see task 1).
-- **The previous participant's train is still saved:** the scenario keeps its state between page reloads. "Ricomincia lo scenario" before every session clears it.
-- **The push banner is missed:** it appears only when "Telefono in un'altra app" is on and the clock passes 05:50. If it was missed, the home card shows "35 min di ritardo" in red and opens the train in Infomobilità, with the warning card at the top.
+- **The previous state is still there:** each link clears it. A participant who opens the prototype without `?task=` sees where their browser left it: the facilitator sends the link again.
+- **The prototype is not online, or the connection drops:** the links do not open. Fallback: the facilitator shares their own screen with the prototype at `http://127.0.0.1:8000/?task=2` and the participant says where they would tap.
+- **The push banner is missed:** it stays until tapped or closed. If it was closed, the home card shows "35 min di ritardo" in red and opens the train in Infomobilità, with the warning card at the top.
 - **The participant asks what a word means:** the facilitator answers "Cosa pensi che voglia dire?" and notes the word.
 
 ## Notes for each participant

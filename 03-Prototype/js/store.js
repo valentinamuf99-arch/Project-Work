@@ -30,7 +30,17 @@ class Store extends EventTarget {
     for (const t of read('mt-made-up') ?? []) if (!data.trains.some(x => x.number === t.number)) data.trains.push(t);
     this.#restore();
     // A second window (commuter or facilitator) follows the changes made in this one.
-    addEventListener('storage', e => { if (e.key?.startsWith('mt-')) { this.#restore(); this.#emit('scenario'); } });
+    // The clock moved by the facilitator's window counts as a clock move here, so the push banner shows (R12).
+    addEventListener('storage', e => {
+      if (!e.key?.startsWith('mt-')) return;
+      const { scenario, minutes: from, read: seen } = this;
+      this.#restore();
+      if (this.scenario !== scenario || this.minutes < from) return this.#emit('scenario');
+      this.read = seen; // same run: keep what was already read
+      if (this.minutes === from) return this.#emit(e.key === 'mt-elsewhere' ? 'elsewhere' : 'saved');
+      this.#emit('clock');
+      if (this.#events().some(ev => toMinutes(ev.at) > from && toMinutes(ev.at) <= this.minutes)) this.#emit('running');
+    });
   }
 
   get now() {

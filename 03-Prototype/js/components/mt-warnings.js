@@ -32,7 +32,7 @@ class MtWarnings extends HTMLElement {
     this.innerHTML = `
       <div class="announce" role="alert"></div>
       <section aria-labelledby="mt-warnings-title" hidden>
-        <h2 id="mt-warnings-title">${store.text('warningsTitle')}</h2>
+        <h2 id="mt-warnings-title" tabindex="-1">${store.text('warningsTitle')}</h2>
         <ol></ol>
       </section>`;
     this.addEventListener('click', e => {

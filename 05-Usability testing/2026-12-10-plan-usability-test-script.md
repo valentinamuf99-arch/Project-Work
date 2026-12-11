@@ -2,7 +2,7 @@
 title: "Usability testing · Script for the 10-minute prototype session: saving the usual train, then the delay warning and the other ways"
 date: 2026-12-10
 activity: plan
-source: "Author's test design of 2026-12-10 (one continuous story: no train saved, then a delay warning on that train), the prototype's scenario 15 in 03-Prototype/data, and the items of 2026-11-30-usability-test-list.md, chosen by AI on the author's request"
+source: "Author's test design of 2026-12-10 (one continuous story: no train saved, then a delay warning on that train), the prototype's scenario 15 in 03-Prototype/data, and the items of 2026-11-30-usability-test-list.md, chosen by AI on the author's request. Edited on 2026-12-11: tapping the push banner now opens Infomobilità with the warning card, author's decision; task 2 in three steps (what they see, what they would do, the other ways only if not opened), author's decision"
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: moderated usability test script, think-aloud, with a facilitator moving the prototype's clock
@@ -68,19 +68,21 @@ The home card shows "Nessuna notizia di questo treno dall'operatore". Note wheth
 
 The facilitator turns on "Telefono in un'altra app", so the phone shows a home screen with another app open, then moves the clock to 05:50: "+5 min" after the optional step, or "+15 min" and then "+5 min" if it was skipped. The push banner arrives: "06:02 Bassano: 35 min di ritardo" with the reason. The facilitator says:
 
-> "Sono le 5:50, sei a casa e ti arriva questa notifica. Cosa fai?"
+> "Sono le 5:50, sei a casa e ti arriva questa notifica."
 
-Tapping the banner opens "Notifiche" with the warning open in full, the other ways already shown under "Altre soluzioni". In Infomobilità, instead, the same ways are folded under "Vedi alternative".
+Tapping the banner opens Infomobilità with the warning card at the top: the delay, the reason, "Vedi alternative" (folded) and "Vedi dove si trova il treno", with the saved train under it (author's decision, 2026-12-11). If the participant does not tap the banner, the facilitator waits about 10 seconds, then says "Aprila pure".
 
-What to watch and note:
+The task then runs in three steps, in this order:
 
-- **What they understand at first glance:** which train, how late, why. Ask them to say it in their own words.
-- **What they decide** and on what: the minutes, the reason or the other ways. The app gives no advice (spec 02, R3): note whether they look for one.
-- **Whether they use the other ways without being asked.** If they do not, the facilitator asks, in this order, stopping at the first that works: "C'è qualcosa qui che ti aiuterebbe a decidere?", then "Cosa faresti se non volessi aspettare?", and only then points at the other ways. How far down the ladder the facilitator goes is a result.
+1. **What they see.** The facilitator asks "Cosa vedi? Raccontami cosa ti dice." and lets the participant describe the screen without help. Note what they understand at first glance: which train, how late, why, and whether they mention "Vedi alternative".
+2. **What they would do.** The facilitator asks "Data questa informazione, cosa faresti?". Note what they decide and on what: the minutes, the reason or the other ways. The app gives no advice (spec 02, R3): note whether they look for one. The key observation is whether they open "Vedi alternative" by themselves at this point.
+3. **The other ways, only if they did not open them.** The facilitator asks, in this order, stopping at the first that works: "C'è qualcosa qui che ti aiuterebbe a decidere?", then "Cosa faresti se non volessi aspettare?", and only then points at "Vedi alternative". How far down the ladder the facilitator goes is a result.
+
+Once the other ways are open:
+
 - **"Parte prima" and "Arriva prima":** ask "Quale di queste due prenderesti, e perché?" (test list, item 6; spec 03, R1).
 - **The reason:** ask "Il motivo del ritardo ti cambia qualcosa?" (test list, item 7; spec 05).
 - **"Acquista il biglietto":** note whether they tap it unasked (test list, item 17; spec 03, R4).
-- **If they go to Infomobilità** through the bell or the tab: whether they find "Vedi alternative" in the warning card.
 
 ## Closing questions
 
@@ -98,7 +100,7 @@ The 10 minutes leave out: editing the set-up (item 3), updated warnings that onl
 
 - **The wrong train or no Monday:** no warning arrives. The facilitator checks the saved train before task 2 (see task 1).
 - **The previous participant's train is still saved:** the scenario keeps its state between page reloads. "Ricomincia lo scenario" before every session clears it.
-- **The push banner is missed:** it appears only when "Telefono in un'altra app" is on and the clock passes 05:50. If it was missed, the bell on the home shows 1 and opens the same warning.
+- **The push banner is missed:** it appears only when "Telefono in un'altra app" is on and the clock passes 05:50. If it was missed, the home card shows "35 min di ritardo" in red and opens the train in Infomobilità, with the warning card at the top.
 - **The participant asks what a word means:** the facilitator answers "Cosa pensi che voglia dire?" and notes the word.
 
 ## Notes for each participant

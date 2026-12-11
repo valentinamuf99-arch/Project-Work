@@ -3,7 +3,7 @@ import { card, ways } from './mt-warnings.js';
 
 // The Trenitalia notifications screen (screenshots of 2026-12-09): "Smart caring" lists every warning, newest first,
 // with date, time, a three-line preview and a dot while unread; "Promotions" is empty in the prototype.
-// Tapping a row opens it in a bottom sheet and marks it read. Attribute: open. Property: openNewest().
+// Tapping a row opens it in a bottom sheet and marks it read. Attribute: open.
 // Sends "notifications-closed", and from the sheet "open-train" and "buy-ticket".
 class MtNotifications extends HTMLElement {
   static observedAttributes = ['open'];
@@ -59,12 +59,6 @@ class MtNotifications extends HTMLElement {
         ${caring && rows ? `<ol>${rows}</ol>` : `<p class="empty">${t(caring ? 'notifNone' : 'notifNoPromo')}</p>`}
       </section>`;
   };
-
-  // From the push: the newest warning, opened.
-  openNewest() {
-    const newest = this.list[0];
-    if (newest) this.openSheet(newest.i);
-  }
 
   openSheet(i) {
     const w = store.warnings()[i];

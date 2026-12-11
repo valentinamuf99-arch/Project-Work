@@ -114,11 +114,16 @@ class MtApp extends HTMLElement {
     this.opener?.focus();
   };
 
-  // From the push banner (in the app or from another app) to the notifications, the newest one open (as Trenitalia).
+  // From the push banner (in the app or from another app) to Infomobilità, where the warning cards sit at the top:
+  // the card has more than the notification sheet (author's decision, 2026-12-11, replacing the notifications).
   openWarning = () => {
     if (store.elsewhere) store.setElsewhere(false);
+    this.closeNotifications(false);
     if (this.view !== 'info') this.show('info');
-    this.openNotifications().openNewest();
+    this.querySelector('.screen').scrollTop = 0;
+    this.querySelector('mt-warnings h2')?.focus({ preventScroll: true });
+    const newest = store.warnings().at(-1); // warnings() is oldest first
+    if (newest) store.markRead(newest);
   };
 
   // The notifications cover the app until closed; focus goes back to what opened them.

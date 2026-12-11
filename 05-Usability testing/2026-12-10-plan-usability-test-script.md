@@ -2,7 +2,7 @@
 title: "Usability testing · Script for the 10-minute prototype session: saving the usual train, then the delay warning and the other ways"
 date: 2026-12-10
 activity: plan
-source: "Author's test design of 2026-12-10 (one continuous story: no train saved, then a delay warning on that train), the prototype's scenario 15 in 03-Prototype/data, and the items of 2026-11-30-usability-test-list.md, chosen by AI on the author's request. Edited on 2026-12-11: tapping the push banner now opens Infomobilità with the warning card, author's decision; task 2 in three steps (what they see, what they would do, the other ways only if not opened), author's decision"
+source: "Author's test design of 2026-12-10 (one continuous story: no train saved, then a delay warning on that train), the prototype's scenario 15 in 03-Prototype/data, and the items of 2026-11-30-usability-test-list.md, chosen by AI on the author's request. Edited on 2026-12-11: tapping the push banner now opens Infomobilità with the warning card, author's decision; task 2 in three steps (what they see, what they would do, the other ways only if not opened), author's decision; the extra part with the cancelled train (scenario 3) and the list of what this round does not test, written on the author's request"
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: moderated usability test script, think-aloud, with a facilitator moving the prototype's clock
@@ -91,6 +91,18 @@ Two or three of these, in this order, as time allows. They are about the partici
 1. "L'ultima volta che il tuo treno del mattino era in ritardo, come l'hai saputo, e dove eri?" (test list, item 14: the warning reaches the commuter at home.)
 2. "Sul tuo percorso esiste davvero un'alternativa al tuo treno? Cosa hai fatto l'ultima volta?" (test list, item 16: there is a workable other way to show.)
 3. "Se il ritardo cambiasse e ti arrivassero tre avvisi in dieci minuti, li terresti attivi?" (test list, item 5: warnings at every change are welcome, not noise.)
+
+## If there is time left · The cancelled train
+
+Only if the session reaches the closing questions with at least 2 minutes left. A cancellation is half of what the interviews describe ("late or cancelled", spec 02, R2), and the main session shows only a delay. The facilitator picks scenario "3 · Cancellato, con un'alternativa" and taps "Ricomincia lo scenario": it starts on a Wednesday at 05:40 with the 20701 already saved, limit 30 minutes. With "Telefono in un'altra app" on, the facilitator taps "+5 min" twice. At 05:50 the push banner says that the 20701 is cancelled, with no reason yet ("Causa non ancora comunicata."). The facilitator says:
+
+> "Un altro giorno, sono le 5:50 e ti arriva questa notifica. Cosa faresti?"
+
+What to watch and note: whether "cancellato" changes what they do compared with the delay, whether they open "Vedi alternative" sooner than in task 2, and what they make of a warning with no reason yet (spec 05, R2). If there is still time, "+10 min" brings at 06:00 an updated warning with the reason ("Aggiornato: causa aggiunta.", spec 05, R3): ask "Questo secondo avviso ti serve?" (test list, item 9).
+
+## What this round does not test
+
+This session covers specification 01, R1 to R4; specification 02, R1, R3, R9 and, with the optional step, R4; specification 03, R1 and, if the participant taps it, R4; specification 05, R1. With the extra part above, also specification 02, R2 and specification 05, R2 and R3. It does not test: removing a train or saving it from a ticket (spec 01, R5 and R6); the warning on board, the operator's notices, the bell with "Notifiche" and more than one warning on the same train (spec 02, R5 to R8); no other way found, and a new warning when the other way is late too (spec 03, R2 and R3); following the train stop by stop (spec 04), unless the participant taps "Vedi dove si trova il treno"; the technical base (spec 00), which is not for participants. Results from this round speak only for the parts it covers.
 
 ## Items of the test list left out
 

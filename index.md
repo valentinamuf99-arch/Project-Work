@@ -95,3 +95,7 @@ Every research file in this repository, grouped by folder, oldest first. Format:
 
 - 2026-11-30-usability-test-list.md — plan · draft · tertiary · medium
 - 2026-12-10-plan-usability-test-script.md — plan · draft · tertiary · medium
+
+## 05-Usability testing/agent/
+
+- 2026-12-14-observation-browser-agent.md — observation · needs-review · tertiary · low

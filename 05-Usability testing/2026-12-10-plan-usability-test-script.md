@@ -10,7 +10,7 @@ tags: [train, routine, warning, noticing, deciding, alternative, cancellation]
 confidence: medium
 grade: tertiary
 status: draft
-related: [2026-11-30-usability-test-list.md, ../02-Research/plan.md, ../02-Research/06-Specifications/2026-11-02-spec-01-my-train-and-my-limit.md, ../02-Research/06-Specifications/2026-11-02-spec-02-warned-about-my-own-train.md, ../02-Research/06-Specifications/2026-11-02-spec-03-another-way-to-make-the-trip.md, ../02-Research/06-Specifications/2026-11-02-spec-05-why-it-is-late.md]
+related: [2026-11-30-usability-test-list.md, agent/2026-12-14-observation-browser-agent.md, ../02-Research/plan.md, ../02-Research/06-Specifications/2026-11-02-spec-01-my-train-and-my-limit.md, ../02-Research/06-Specifications/2026-11-02-spec-02-warned-about-my-own-train.md, ../02-Research/06-Specifications/2026-11-02-spec-03-another-way-to-make-the-trip.md, ../02-Research/06-Specifications/2026-11-02-spec-05-why-it-is-late.md]
 ---
 
 # Usability testing · Script for the 12-minute prototype session

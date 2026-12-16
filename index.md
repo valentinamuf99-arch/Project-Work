@@ -95,6 +95,7 @@ Every research file in this repository, grouped by folder, oldest first. Format:
 
 - 2026-11-30-usability-test-list.md — plan · draft · tertiary · medium
 - 2026-12-10-plan-usability-test-script.md — plan · draft · tertiary · medium
+- 2026-12-15-transcript-p7-timestamped.md — observation · complete · primary · medium
 
 ## 05-Usability testing/agent/
 

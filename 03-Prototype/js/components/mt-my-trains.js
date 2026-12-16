@@ -54,6 +54,7 @@ class MtMyTrains extends HTMLElement {
     const saved = store.saved;
     const list = saved.length ? `
       <h2>${store.text('myTrainsTitle')}</h2>
+      <p class="note">${store.text('myTrainsNote')}</p>
       <p class="confirm" tabindex="-1"></p>
       <ul>${saved.map(t => `<li><mt-train-summary number="${t.number}"></mt-train-summary></li>`).join('')}</ul>` : '';
     const action = this.adding || !saved.length

@@ -1,6 +1,6 @@
 import { store } from '../store.js';
 
-// Spec 01, step 6: one saved train in four lines (train, stops with times, limit, days), with a remove button (R5).
+// Spec 01, step 6: one saved train in four lines (train, days, stops with times, limit), with a remove button (R5).
 // The "open" attribute shows what the operator says about it now (spec 02, R4).
 class MtTrainSummary extends HTMLElement {
   static observedAttributes = ['open'];
@@ -12,6 +12,7 @@ class MtTrainSummary extends HTMLElement {
     this.innerHTML = `
       <p class="number">${store.text('summaryTrain', { number: saved.number })}
         <button type="button" class="remove" aria-label="${store.text('removeTrainLabel', { number: saved.number })}"><img src="assets/icons/trash.svg" alt="" width="20" height="20"></button></p>
+      <p class="days">${store.text('summaryDays', { days: saved.days.map(d => store.text(`dayShort.${d}`)).join(', ') })}</p>
       <p class="trip">
         <span class="sr-only">${store.text('summaryStops', { from: saved.from, depart: at(saved.from).depart, to: saved.to, arrive: at(saved.to).arrive })}</span>
         <span class="end" aria-hidden="true"><span class="stop">${saved.from}</span><span class="time">${at(saved.from).depart}</span></span>
@@ -20,7 +21,6 @@ class MtTrainSummary extends HTMLElement {
       </p>
       <p class="details">
         <span>${store.text('summaryLimit', { minutes: saved.limit })}</span>
-        <span>${store.text('summaryDays', { days: saved.days.map(d => store.text(`dayShort.${d}`)).join(', ') })}</span>
       </p>
       <button type="button" class="toggle" aria-expanded="false">${store.text('showTrain')}</button>`;
     this.querySelector('.toggle').addEventListener('click', () => this.toggleAttribute('open'));

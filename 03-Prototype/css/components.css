@@ -313,7 +313,8 @@ mt-facilitator .trains { width: 100%; padding-inline-start: var(--space-3); font
 
 /* ---------- My trains (spec 01) ---------- */
 mt-my-trains { display: block; }
-mt-my-trains h2 { margin-block-end: var(--space-3); }
+mt-my-trains h2 { margin-block-end: var(--space-1); }
+mt-my-trains .note { margin-block-end: var(--space-3); color: var(--color-muted); font-size: var(--font-size-small); }
 mt-my-trains ul { list-style: none; padding: 0; display: grid; gap: var(--space-3); margin-block-end: var(--space-3); }
 mt-my-trains .confirm:not(:empty) { margin-block-end: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-info-soft); }
 mt-my-trains .add { width: 100%; }
@@ -322,6 +323,7 @@ mt-my-trains .add { width: 100%; }
 mt-train-summary { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
 mt-train-summary .number { display: flex; align-items: center; justify-content: space-between; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-1); padding: var(--space-1) var(--space-3); border-block-end: 1px solid var(--color-border); font-weight: 700; }
 mt-train-summary button.remove { display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0; margin-inline-end: calc(-1 * var(--space-1)); border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; }
+mt-train-summary .days { color: var(--color-accent); font-weight: 600; }
 mt-train-summary .trip { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: var(--space-2); }
 mt-train-summary .trip .end { display: grid; }
 mt-train-summary .trip .end:last-of-type { text-align: end; }

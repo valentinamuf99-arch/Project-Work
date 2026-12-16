@@ -30,7 +30,7 @@ Only one finding BLOCKS a task (T-13), and it is parked: its cause is not identi
 | ID | title | evidence (quote or log line) | where (file, component, spec section) | severity | effort | cycle | designer's priority |
 |---|---|---|---|---|---|---|---|
 | T-13 | Find why P7 needed to be sent to Infomobilità | "aspetta perché forse non funziona tutto è Allora Prova ad andare su infomobilità" (00:13:49), speakers not separated | not identifiable from the evidence (the push banner, `mt-push.js`, opens Infomobilità; spec 02, R7) | BLOCKS | M | LATER: parked, not workable (author's decision, 2026-12-16): the cause is not in the evidence, most likely a slip of the prototype during the live session; to watch in the next round | |
-| T-04 | "Aggiungi un altro treno" reads as buying another ticket | "aggiungi un altro treno e vedi alternative anche qui mi sembra un doppione" (00:17:18); "aggiungi un altro treno vuol dire che se io compro il treno per andare a Milano e poi dopo però da Milano devo prenderne un altro" (00:20:39) | `mt-my-trains.js`, label `addTrain` in `texts.json`; spec 01, step 7 | SLOWS | S | LATER | yes |
+| T-04 | "Aggiungi un altro treno" reads as buying another ticket | "aggiungi un altro treno e vedi alternative anche qui mi sembra un doppione" (00:17:18); "aggiungi un altro treno vuol dire che se io compro il treno per andare a Milano e poi dopo però da Milano devo prenderne un altro" (00:20:39) | `mt-my-trains.js`, label `addTrain` in `texts.json`; spec 01, step 7 | SLOWS | S | LATER: fixed on 2026-12-16 (branch `fix/T-04`), to check in the next round | yes |
 | T-02 | Show the cancellation on the saved train, not only on the warning card | "io qua vorrei vedere subito che è il treno cancellato non vorrei dover schiacciare mostra il treno" (00:15:11); agent T3.06: "Expanded the "I miei treni" card below (out of view): "Cancellato."" | `mt-train-summary.js`, `mt-train-status.js`; spec 01, step 6; spec 04, R4 | SLOWS | M | LATER | yes |
 | T-05 | "Vedi dove si trova il treno" moves the page and the commuter loses her place | "ah perché sono andata in su sono andata giù non sono no ho cambiato schermata" (00:08:48); "il fatto di poter tornare indietro e vedere che percorso ho fatto mi torna utile" (00:08:48); agent T2.08: "Tapped "Vedi dove si trova il treno". Nothing visible changed at the top of the screen" | "Vedi dove si trova il treno" in `mt-warnings.js`, opening `mt-train-status.js`; spec 02, R3 and R8; spec 04, R1 | SLOWS | M | LATER | yes |
 | T-14 | "Parte prima" led to an option that arrives after the late train | "prendo il treno alle 6 e 20 e quindi esco comunque di casa" (00:08:48); agent T2.06: "The 06:20 "Parte prima" arrives 07:40, later than everything else, so "prima" is misleading to me" | options in `mt-warnings.js`; spec 03, R1 and step 2 | SLOWS | M | LATER | |
@@ -61,7 +61,7 @@ Findings that show a specification rule missing or wrong. Each one is a decision
 | #10 | spec 03, R1 and R4 | Wrong for the commuter: the taxi had no times and no action, as specified. | Updated on 2026-12-16 (commit fa1b3ea): estimate of the travel time and "Chiama un taxi", new R5. The prototype is not updated yet. |
 | #1, #2 | spec 01, step 6; spec 02, R8; spec 04, R4 | Missing: whether the saved train under a warning shows its state of the day, such as "Cancellato.". The summary has four lines and no state; the state is only on the home card (spec 02, R9) or once the train is opened. | Open |
 | #3 | spec 01, R5 | Missing: what removal does, or whether it is offered, on a train with an open warning or a cancellation. | Open |
-| #4 | spec 01, step 7 | Missing: the label for adding another usual train, and what tells it apart from the other ways of spec 03. | Open |
+| #4 | spec 01, step 7 | Missing: the label for adding another usual train, and what tells it apart from the other ways of spec 03. | Updated on 2026-12-16: label "Ricevi avvisi su un altro treno" in step 7. The prototype is updated too. |
 | #5 | spec 02, R3 and R8; spec 04, R1 | Missing: where "Vedi dove si trova il treno" opens on the screen, and how the commuter gets back to the warning. | Open |
 | #9 | spec 02, R3; spec 04, R4 | Unclear: the link is added to every warning, cancellation included, and for a cancelled train it opens only "Cancellato.". | Open |
 | #6 | spec 03, R1 | Missing: whether the commuter's ticket or pass is valid on the options shown. | Open |
@@ -72,9 +72,9 @@ Findings that show a specification rule missing or wrong. Each one is a decision
 
 ## Proposals, not decided
 
-Ideas written down while sorting, to discuss when the tickets are worked on. They are proposals, not decisions: no specification and no part of the prototype changes because of them.
+Ideas written down while sorting, to discuss when the tickets are worked on. They are proposals, not decisions, unless marked as decided: no specification and no part of the prototype changes because of them until then.
 
-- **T-04, the label of "Aggiungi un altro treno"** (spec 01, step 7, then `addTrain` in `texts.json`). Three proposals:
+- **T-04, the label of "Aggiungi un altro treno"** (spec 01, step 7, then `addTrain` in `texts.json`). Decided by the author on 2026-12-16: the first one. The three proposals were:
   - "Ricevi avvisi su un altro treno": names the purpose, the warnings, and echoes "Ricevi avvisi su questo treno" of the ticket purchase.
   - "Aggiungi un altro treno abituale": a small change; "abituale" sets it apart from today's trip, and it matches the title of the set-up it opens.
   - "Segui un altro treno": short, with no word of buying; "segui" is used nowhere else in the app.

@@ -98,6 +98,7 @@ Every research file in this repository, grouped by folder, oldest first. Format:
 - 2026-12-15-spontaneous-notes-p7.md — unknown · unknown · unknown · unknown
 - 2026-12-15-transcript-p7-timestamped.md — observation · complete · primary · medium
 - 2026-12-15-usability-test-p7.md — observation · complete · primary · medium
+- 2026-12-16-report-usability-test.md — observation · needs-review · secondary · medium
 
 ## 05-Usability testing/agent/
 

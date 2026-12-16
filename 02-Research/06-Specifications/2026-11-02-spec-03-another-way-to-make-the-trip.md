@@ -2,7 +2,7 @@
 title: "Specification 03 · Another way to make the trip: the warning comes with the next workable way for the same trip, trains first"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concept 11, verdict dropped), user story F1 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md; other modes, the meaning of 'next', the re-warning and the ticket button added on 2026-11-16 by the author's decision. Interview notes and transcripts not read. Edited on 2026-12-09: R4 "Buy ticket" shown as a quiet link, and no vehicle pictures, author's decisions taken while testing the prototype. Edited on 2026-12-10: the quoted interface sentences replaced with the Italian ones the prototype now uses, author's decision to have the whole prototype in Italian. Edited again on 2026-12-10: options folded under "Vedi alternative" in the warning card, author's decision. Edited again on 2026-12-10: every option in the same compact card, author's decision."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concept 11, verdict dropped), user story F1 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md; other modes, the meaning of 'next', the re-warning and the ticket button added on 2026-11-16 by the author's decision. Interview notes and transcripts not read. Edited on 2026-12-09: R4 "Buy ticket" shown as a quiet link, and no vehicle pictures, author's decisions taken while testing the prototype. Edited on 2026-12-10: the quoted interface sentences replaced with the Italian ones the prototype now uses, author's decision to have the whole prototype in Italian. Edited again on 2026-12-10: options folded under "Vedi alternative" in the warning card, author's decision. Edited again on 2026-12-10: every option in the same compact card, author's decision. Edited on 2026-12-16: the taxi shows an estimate of the travel time and a link to call one (R5), author's decision after the first usability test (05-Usability testing/2026-12-16-report-usability-test.md, finding 10)."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -27,22 +27,23 @@ An office-day commuter on an early train from the Bassano line who, if the train
 
 | rule | actor | action | response | conditions and edges | state changes |
 |---|---|---|---|---|---|
-| R1 | The app | Sends a warning about the saved train (at or beyond the limit, or cancelled). | The app looks for the next way that leaves the commuter's get-on stop and reaches the get-off stop, and shows it with its departure and arrival times and its own delay, if any. Trains come first, from the operator's running information; other means of transport (bus, replacement bus, taxi and the like) come after the trains. | "Next" has two readings, and the app shows both when they differ: the way with the earliest arrival at the get-off stop, and the way with the earliest departure that goes to the same get-off stop. When one way is both, it is shown once. If the saved train, even late, still arrives first, it is shown as the next way. Trains always come before other means of transport, whatever their times. A taxi has no timetable: it is shown as a way, without departure and arrival times. The times of other means of transport are made up for the prototype (author's decision, 2026-11-16), not read from an operator. | An option is shown with the warning. |
+| R1 | The app | Sends a warning about the saved train (at or beyond the limit, or cancelled). | The app looks for the next way that leaves the commuter's get-on stop and reaches the get-off stop, and shows it with its departure and arrival times and its own delay, if any. Trains come first, from the operator's running information; other means of transport (bus, replacement bus, taxi and the like) come after the trains. | "Next" has two readings, and the app shows both when they differ: the way with the earliest arrival at the get-off stop, and the way with the earliest departure that goes to the same get-off stop. When one way is both, it is shown once. If the saved train, even late, still arrives first, it is shown as the next way. Trains always come before other means of transport, whatever their times. A taxi has no timetable: it is shown as a way without departure and arrival times, with an estimate of the travel time from the get-on stop to the get-off stop (author's decision, 2026-12-16). The times of other means of transport, and the taxi's estimate, are made up for the prototype (author's decision, 2026-11-16), not read from an operator. | An option is shown with the warning. |
 | R2 | The app | Finds no train and no other means of transport that reaches the get-off stop on the same day. | The app says that no other way was found for this trip today. It never invents an option. | If no train is found but another means of transport is, the app says that no other train was found and shows the other way. | "No other way found" is shown. |
 | R3 | The operator's running information | Changes the way shown after the warning: it is late by the commuter's limit or more, or cancelled. | The app sends another warning, unasked, with the new delay or the cancellation, and the next way found again under R1. | The limit is the one the commuter set for the saved train (see "My train and my limit", R3); the same limit applies to the way shown. A delay under the limit sends no new warning. Same day window as the own-train warning (see "Warned about my own train"). | A new warning has been sent; the option shown is updated. |
-| R4 | The commuter | Taps "Acquista il biglietto" next to an option. | The app opens the ticket purchase screen for that option, with the get-on stop, the get-off stop and the departure already filled in. | Only on options that sell a ticket (train, bus). A taxi has no link. "Acquista il biglietto" is a quiet text link, not a coloured button: the warning is there to inform and to show the ways, not to sell (author's decision, 2026-12-09). | The ticket purchase screen is open. |
+| R4 | The commuter | Taps "Acquista il biglietto" next to an option. | The app opens the ticket purchase screen for that option, with the get-on stop, the get-off stop and the departure already filled in. | Only on options that sell a ticket (train, bus). A taxi has no ticket link: it has its own link instead (R5). "Acquista il biglietto" is a quiet text link, not a coloured button: the warning is there to inform and to show the ways, not to sell (author's decision, 2026-12-09). | The ticket purchase screen is open. |
+| R5 | The commuter | Taps "Chiama un taxi" under the taxi option. | The app starts a call to a taxi service near the get-on stop. | Only on the taxi option. "Chiama un taxi" is a quiet text link, like "Acquista il biglietto" (R4). [open] Which taxi service is called, and how the app knows it. In the prototype no call is made: a screen says that the call is not part of the prototype, as the ticket screen does for price and payment (author's decision, 2026-12-16). | A call is started (in the prototype, the screen is open). |
 
 ## States and data
 
-- **Data read:** the get-on and get-off stops and the limit (from "My train and my limit"); trains between the two stops, their times, delays and cancellations (from the operator's running information); other means of transport between the two stops (times made up for the prototype).
-- **States:** no option (no warning yet) → option shown (R1) or no other way found (R2) → option updated with a new warning (R3). From an option shown: ticket purchase screen open (R4).
+- **Data read:** the get-on and get-off stops and the limit (from "My train and my limit"); trains between the two stops, their times, delays and cancellations (from the operator's running information); other means of transport between the two stops (times, and the taxi's travel time estimate, made up for the prototype).
+- **States:** no option (no warning yet) → option shown (R1) or no other way found (R2) → option updated with a new warning (R3). From an option shown: ticket purchase screen open (R4), or a call to a taxi started (R5).
 
 ## What the commuter gets and does
 
 1. **Warning with an option.** Under the warning: "Prossima soluzione: 06:xx → [get-off stop] 07:xx" If that train is late too, its delay follows on the same line. A "Acquista il biglietto" link sits under the line.
 2. **Warning, first to leave and first to arrive differ.** Two lines: "Parte prima: ..." and "Arriva prima: ...", each with its times and its "Acquista il biglietto" link.
 3. **Warning, the late train still arrives first.** "Prossima soluzione: il tuo treno → [get-off stop] 07:xx" The commuter sees that waiting is still the quickest.
-4. **Warning, other means of transport.** After the trains: "Bus 06:xx → [get-off stop] 07:xx" with "Acquista il biglietto"; "Taxi" without times and without the link.
+4. **Warning, other means of transport.** After the trains: "Bus 06:xx → [get-off stop] 07:xx" with "Acquista il biglietto"; "Taxi · circa N min → [get-off stop]", without departure and arrival times, with "Chiama un taxi" instead of "Acquista il biglietto" (R5).
 5. **Warning, no train found.** "Nessun altro treno trovato per questo viaggio oggi", followed by the other ways, if any.
 6. **Warning, nothing found.** "Nessun'altra soluzione trovata per questo viaggio oggi."
 7. **The option changes.** The shown way becomes late by the limit or more, or is cancelled: a new warning arrives, with the updated next way (R3).
@@ -66,12 +67,13 @@ Appearance constraint: in the warning card the options stay folded under "Vedi a
 - Given a warning, when the saved train still arrives first, then the app shows the saved train as the next way. (R1, edge)
 - Given a next way that is itself late, when it is shown, then its delay is shown too. (R1, edge)
 - Given trains and other means of transport both found, when they are shown, then the trains come first. (R1)
-- Given a taxi as an option, when it is shown, then it has no times and no "Acquista il biglietto" link. (R1, R4, edge)
+- Given a taxi as an option, when it is shown, then it has an estimate of the travel time, no departure and arrival times, and "Chiama un taxi" instead of "Acquista il biglietto". (R1, R4, R5, edge)
 - Given a warning, when no train reaches the get-off stop that day but a bus does, then the app says no other train was found and shows the bus. (R2, edge)
 - Given a warning, when no way at all reaches the get-off stop that day, then the app says no other way was found. (R2)
 - Given a way shown, when it becomes late by the commuter's limit or more, or is cancelled, then the app sends a new warning with the next way found again. (R3)
 - Given a way shown, when its delay changes but stays under the limit, then the app sends no new warning. (R3, edge)
 - Given a train or bus option, when the commuter taps "Acquista il biglietto", then the ticket purchase screen opens with the two stops and the departure filled in. (R4)
+- Given the taxi option, when the commuter taps "Chiama un taxi", then a call to a taxi service near the get-on stop starts; in the prototype, a screen says the call is not part of the prototype. (R5)
 - Given any option, when it is shown, then the app does not say whether to take it. (R1)
 - Given a warning card in Infomobilità, when it is shown, then the options are folded under "Vedi alternative" and unfold on a tap. (R1)
 - Given an option that sells a ticket, when it is shown, then "Acquista il biglietto" is a text link, less prominent than the warning and the option, and no option shows a vehicle picture. (R4)
@@ -82,6 +84,7 @@ Appearance constraint: in the warning card the options stay folded under "Vedi a
 - Lifts and car sharing.
 - Ways after a change of train (the second leg).
 - The ticket purchase screen and the purchase itself (price, payment, the ticket): this part only opens the screen.
+- The taxi call itself and the taxi booking: this part only starts the call (R5).
 
 ## Links to other parts of the app
 
@@ -113,6 +116,7 @@ The behaviour comes from F1's "so that" ("look for another way"), carried by con
 | R2 | F1 | TP 10 | P2 Pt.2.1 [00:01:34] "non c'è un'alternativa" (counter-evidence, kept as the edge) | |
 | R3 | F1 | TP 10 | Edge from TP 44 (the word changes late); limit from "My train and my limit" R3; re-warning: author's decision | not in the sources |
 | R4 | F1 | TP 10 | Author's decision; shown as a link on 2026-12-09 so that the purpose of the warning stays informing | not in the sources |
+| R5 | F1 | TP 10 | Usability test report of 2026-12-16, finding 10 (browser agent, T2.05: ""Taxi" with no action"); author's decision, 2026-12-16 | found by the browser agent only, not by a participant; the estimate is made up |
 
 ## Verifiability pass
 
@@ -124,6 +128,7 @@ The behaviour comes from F1's "so that" ("look for another way"), carried by con
 | R2 | None within the rule. | | | `[note]` |
 | R3 | The commuter has already bought a ticket for the way that is then cancelled. | What happens to that ticket: outside this part. | Nothing. | `[note]` |
 | R4 | The purchase screen is out of scope, so "filled in" is checked only as far as the screen opening. | Nothing: out of scope by choice. | What happens on the purchase screen. | `[note]` |
+| R5 | No taxi service is named, so the call has no number. | Which service is called. | Whether a call is what the commuter wants from a warning, rather than a booking app. | `[open]` |
 
 ## Assumptions and open questions
 
@@ -132,4 +137,5 @@ The behaviour comes from F1's "so that" ("look for another way"), carried by con
 - **Other means of transport: times made up.** For the prototype the bus times are invented, not read from an operator (author's decision, 2026-11-16). A real product would need the bus operators' data, not checked.
 - **Showing both "first to leave" and "first to arrive" helps rather than confuses.** Author's decision. Test: show P2 and P6 the two lines and ask which one they would act on.
 - **The commuter wants to buy the ticket from the warning.** Author's decision; P3 travels on a monthly pass and would not need it. Test: ask P2 and P6 how they bought a ticket the last time they took a different train.
-- **[open] choices:** none left.
+- **A taxi with an estimate and a call is worth showing.** Author's decision after the first usability test (2026-12-16), where only the browser agent noticed the taxi. Test: in the next round, note whether participants look at the taxi and whether they tap "Chiama un taxi".
+- **[open] choices:** which taxi service "Chiama un taxi" calls (R5).

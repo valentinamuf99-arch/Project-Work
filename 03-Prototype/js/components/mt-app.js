@@ -105,9 +105,8 @@ class MtApp extends HTMLElement {
     this.querySelector('mt-my-trains').follow(e.detail);
   };
 
-  // From a warning to the same train (spec 02, R3).
+  // From the home card to the same train (spec 02, R9).
   openTrain = e => {
-    this.closeWarnings(false);
     this.show('info');
     const summary = this.querySelector(`mt-train-summary[number="${e.detail}"]`);
     summary?.setAttribute('open', '');
@@ -143,10 +142,10 @@ class MtApp extends HTMLElement {
     (card || page.querySelector('h2')).focus();
   };
 
-  closeWarnings(refocus = true) {
+  closeWarnings() {
     this.querySelector('mt-warnings').removeAttribute('open');
     this.cover();
-    if (refocus) this.warningsOpener?.focus(); // false: something else takes the focus
+    this.warningsOpener?.focus();
   }
 
   disconnectedCallback() {

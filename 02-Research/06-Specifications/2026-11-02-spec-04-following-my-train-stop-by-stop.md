@@ -2,7 +2,7 @@
 title: "Specification 04 · Following my train stop by stop: where my own train is on its way, and when it will reach my stop"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 5 and 41), user story F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-12-10: the quoted interface sentences replaced with the Italian ones the prototype now uses, author's decision to have the whole prototype in Italian."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 5 and 41), user story F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-12-10: the quoted interface sentences replaced with the Italian ones the prototype now uses, author's decision to have the whole prototype in Italian. Edited on 2026-12-17: R1 and R4 from a warning the train unfolds inside the warning itself, and a train cancelled for its whole run is not offered there (spec 02, R8), after findings 5 and 9 of the first usability test report; author's decisions."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -27,10 +27,10 @@ A student on a monthly pass who takes the same train between Bassano and Padova 
 
 | rule | actor | action | response | conditions and edges | state changes |
 |---|---|---|---|---|---|
-| R1 | The commuter | Opens the saved train (directly, or from the warning). | The app shows the train's stops in order up to the commuter's get-on stop. For each stop already reached: actual arrival and departure times. For the last stop reached: marked as the train's current position. For the get-on stop: scheduled time and expected time. | Only on a trip day, until the train leaves the get-on stop. The expected time at the get-on stop is shown only if the operator's running information gives it; otherwise the app shows the scheduled time and the delay at the last stop reached, and does not compute one. | No change. |
+| R1 | The commuter | Opens the saved train on "Treni salvati" or from the home, or unfolds it inside the warning ("Warned about my own train", R8). | The app shows the train's stops in order up to the commuter's get-on stop. For each stop already reached: actual arrival and departure times. For the last stop reached: marked as the train's current position. For the get-on stop: scheduled time and expected time. | Only on a trip day, until the train leaves the get-on stop. The expected time at the get-on stop is shown only if the operator's running information gives it; otherwise the app shows the scheduled time and the delay at the last stop reached, and does not compute one. | No change. |
 | R2 | The app | Shows the train's position. | The app says the time of the last update ("Ultima fermata raggiunta: Vicenza alle 13:12"). | The position is known only stop by stop. Between two stops the app shows that the train is travelling from the last stop reached towards the next one ("In viaggio verso [next stop]"), without placing it along the line. | No change. |
 | R3 | The commuter | Opens a train that has not left its origin. | The app says the train has not left yet and shows its scheduled departure from the origin. | If the departure time from the origin has passed and the train is neither shown as left nor as cancelled, the app says exactly that: "not left yet, not cancelled", with the time of the last update. It never guesses which it will be. | No change. |
-| R4 | The commuter | Opens a train that is cancelled. | The app says it is cancelled, on the first line, above the stops. | Both whole run and part of the run. Whole run: "Cancellato." Part of the run: the first line says from which stop to which stop ("Cancellato da [stop] a [stop].") and those stops are marked cancelled; the stops still served are shown as in R1. | No change. |
+| R4 | The commuter | Opens a train that is cancelled (from its warning, only when part of the run is cancelled). | The app says it is cancelled, on the first line, above the stops. | Both whole run and part of the run. Whole run: "Cancellato." Part of the run: the first line says from which stop to which stop ("Cancellato da [stop] a [stop].") and those stops are marked cancelled; the stops still served are shown as in R1. | No change. |
 
 ## States and data
 
@@ -75,7 +75,7 @@ Appearance constraint: the current position and the expected time at the get-on 
 ## Links to other parts of the app
 
 - **My train and my limit** gives the train and the get-on stop.
-- **Warned about my own train** opens this part from the warning.
+- **Warned about my own train** unfolds this part inside the warning.
 
 # Part B · Traceability
 

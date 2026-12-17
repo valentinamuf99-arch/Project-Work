@@ -439,12 +439,12 @@ mt-warnings .none { color: var(--color-muted); }
 @media (min-width: 500px) {
   mt-warnings .page { position: absolute; inset: var(--phone-status-height) 0 0; } /* keeps the status bar visible */
 }
-mt-warnings ol { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+mt-warnings ol:where(:not(.stops)) { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
 /* Card with a state stripe: red over the limit or cancelled, amber back under the limit. Text always says the state too. */
-mt-warnings ol > li { display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--color-border); border-inline-start: 6px solid var(--color-error); border-radius: var(--radius-md); }
-mt-warnings ol > li.under { border-inline-start-color: var(--color-warning); }
-mt-warnings ol > li.notice { border-inline-start-color: var(--color-accent); }
-mt-warnings ol > li.cancelled { background: var(--color-error-soft); }
+mt-warnings ol:where(:not(.stops)) > li { display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--color-border); border-inline-start: 6px solid var(--color-error); border-radius: var(--radius-md); }
+mt-warnings ol:where(:not(.stops)) > li.under { border-inline-start-color: var(--color-warning); }
+mt-warnings ol:where(:not(.stops)) > li.notice { border-inline-start-color: var(--color-accent); }
+mt-warnings ol:where(:not(.stops)) > li.cancelled { background: var(--color-error-soft); }
 mt-warnings .first { font-size: 1.125rem; font-weight: 700; }
 /* Option C: older warnings of a train fold under its newest one. */
 mt-warnings .earlier summary { cursor: pointer; min-height: var(--target-min); display: flex; align-items: center; font-weight: 600; color: var(--color-accent); }
@@ -453,17 +453,15 @@ mt-warnings .earlier ol > li { padding: var(--space-2) var(--space-3); border-wi
 mt-warnings .earlier .first { font-size: 1rem; }
 mt-warnings .mark { justify-self: start; padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--color-info-soft); font-size: 0.8125rem; font-weight: 600; color: var(--color-accent); }
 mt-warnings .sent { font-size: 0.875rem; color: var(--color-muted); }
-mt-warnings ol > li > button { margin-block-start: var(--space-2); width: 100%; }
 /* Read by screen readers only: the same warning is already in the list below. */
 mt-warnings .announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Spec 03: other ways under the newest warning */
-mt-warnings .ways { margin-block-start: var(--space-2); }
-mt-warnings .ways summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); color: var(--color-accent); font-weight: 600; list-style: none; cursor: pointer; }
-mt-warnings .ways summary::-webkit-details-marker { display: none; }
-mt-warnings .ways summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
-mt-warnings .ways[open] summary::after { transform: translateY(2px) rotate(-135deg); }
-@media (prefers-reduced-motion: reduce) { mt-warnings .ways summary::after { transition: none; } }
+/* Under the newest warning, folded: the other ways (spec 03) and where the train is (spec 04). */
+mt-warnings :is(.ways, .where) summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); color: var(--color-accent); font-weight: 600; list-style: none; cursor: pointer; }
+mt-warnings :is(.ways, .where) summary::-webkit-details-marker { display: none; }
+mt-warnings :is(.ways, .where) summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+mt-warnings :is(.ways, .where)[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { mt-warnings :is(.ways, .where) summary::after { transition: none; } }
 mt-warnings .ways ul { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
 /* Every option, train, bus or taxi, is the same compact card (2026-12-10). */
 mt-warnings .ways li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 0.9375rem; }

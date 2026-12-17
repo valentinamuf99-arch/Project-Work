@@ -5,7 +5,7 @@ import { store } from '../store.js';
 // Nothing is computed: an expected time is shown only if the operator gives it (spec 02, R4: no news is never "on time").
 class MtTrainStatus extends HTMLElement {
   connectedCallback() {
-    this.tabIndex = -1; // focus target when opened from a warning
+    this.tabIndex = -1; // focus target when opened from the home card
     store.addEventListener('change', this.render);
     this.render();
   }

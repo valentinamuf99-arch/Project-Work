@@ -26,7 +26,7 @@ function ways({ trains, others }, open) {
 
 // Spec 02: warnings sent unasked, newest first: the Avvisi page, over the app, opened from the bell,
 // a push or a train's chip (author's decision, 2026-12-17). Attribute: open; closed, only the announcements stay.
-// Sends "warnings-closed", "open-train" and "buy-ticket". Only warnings that arrive while the clock moves are announced (spec 00, R12).
+// Sends "warnings-closed" and "buy-ticket". Only warnings that arrive while the clock moves are announced (spec 00, R12).
 class MtWarnings extends HTMLElement {
   shown = 0;
 
@@ -45,8 +45,6 @@ class MtWarnings extends HTMLElement {
     this.querySelector('.close').addEventListener('click', close);
     this.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     this.addEventListener('click', e => {
-      const number = e.target.closest('[data-train]')?.dataset.train;
-      if (number) this.dispatchEvent(new CustomEvent('open-train', { bubbles: true, detail: number }));
       const buy = e.target.closest('.buy');
       if (buy) this.dispatchEvent(new CustomEvent('buy-ticket', { bubbles: true, detail: { ...buy.dataset } }));
     });
@@ -66,7 +64,10 @@ class MtWarnings extends HTMLElement {
     this.querySelector('.none').hidden = !!warnings.length;
     // One card per train (option C, 2026-12-09): its newest warning, a notice only when there is nothing else,
     // with the other ways under it; the older ones fold under "N earlier updates".
-    const opened = new Set([...this.querySelectorAll('[data-number] > .ways[open]')].map(d => d.parentElement.dataset.number));
+    const opened = (number, part) => !!this.querySelector(`[data-number="${number}"] > .${part}[open]`);
+    // Where the train is opens inside its warning, so the commuter keeps their place; a train cancelled for its whole
+    // run is nowhere to be seen (usability test findings 5 and 9).
+    const gone = number => store.runningOf(number).some(e => e.cancelled && !e.cancelledFrom);
     const byTrain = new Map();
     for (const w of warnings.slice().reverse()) byTrain.set(w.number, [...(byTrain.get(w.number) ?? []), w]);
     this.querySelector('ol').innerHTML = [...byTrain.values()].map(list => {
@@ -75,10 +76,11 @@ class MtWarnings extends HTMLElement {
       return `<li class="${main.kind}" data-number="${main.number}" tabindex="-1">
         <p class="number"><span class="brand">${store.text('buyRegionale')}</span> ${main.number}</p>
         ${card(main)}
-        ${main.ways ? ways(main.ways, opened.has(main.number)) : ''}
+        ${main.ways ? ways(main.ways, opened(main.number, 'ways')) : ''}
+        ${gone(main.number) ? '' : `<details class="where"${opened(main.number, 'where') ? ' open' : ''}><summary>${store.text('seeTrain')}</summary>
+          <mt-train-status number="${main.number}"></mt-train-status></details>`}
         ${earlier.length ? `<details class="earlier"><summary>${store.text(earlier.length === 1 ? 'earlierOne' : 'earlierMany', { count: earlier.length })}</summary>
           <ol>${earlier.map(w => `<li class="${w.kind}">${card(w)}</li>`).join('')}</ol></details>` : ''}
-        <button type="button" data-train="${main.number}">${store.text('seeTrain')}</button>
       </li>`;
     }).join('');
   };

@@ -52,12 +52,21 @@ function ways(open, number) {
   };
   const onOther = o => !o.depart ? action('callTaxi', { ...o, means: o.name })
     : (ticket ? note('invalidTicket', 'no') : pass ? note('invalidPass', 'no') : '') + (o.ticket ? action('buyTicket', { ...o, means: o.name }) : '');
+  // A fault on a stretch of the line ("between", spec 03, R8): which of these trains run on it too. Facts only, no forecast.
+  const [a, b] = store.runningOf(number).findLast(e => e.reason)?.between ?? [];
+  const same = trains.filter(w => {
+    const stops = store.data.trains.find(x => x.number === w.number).stops.map(s => s.stop);
+    return a && !w.own && stops.includes(a) && stops.indexOf(a) < stops.indexOf(b);
+  });
+  const key = same.length > 1 ? 'sameLineMany' : 'sameLineOne';
+  const line = !same.length ? '' : `<p class="same-line">${t(key, { a, b, depart: same[0].depart })}${
+    same.some(w => w.delay) ? '' : ` ${t(`${key}Ok`)}`}</p>`;
   const items = trains.map(w => row(
     `${t(`wayRole.${w.role}`)} ${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`, onTrain(w), true));
   if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
   items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), onOther(o))));
   if (!items.length) items.push(row(t('wayNothing')));
-  return `<details class="ways"${open ? ' open' : ''}><summary>${t('waysShow')}</summary><ul>${items.join('')}</ul></details>`;
+  return `<details class="ways"${open ? ' open' : ''}><summary>${t('waysShow')}</summary>${line}<ul>${items.join('')}</ul></details>`;
 }
 
 // Spec 02: warnings sent unasked, newest first: the Avvisi page, over the app, opened from the bell,

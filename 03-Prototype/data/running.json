@@ -17,6 +17,7 @@
     "delay": 35,
     "cancelled": false,
     "reason": "un guasto a un segnale tra Bassano e Castelfranco",
+    "between": ["Bassano", "Castelfranco"],
     "expected": "06:37"
   },
   {
@@ -27,6 +28,7 @@
     "delay": 40,
     "cancelled": false,
     "reason": "un guasto a un segnale tra Bassano e Castelfranco",
+    "between": ["Bassano", "Castelfranco"],
     "expected": "06:42"
   },
   {
@@ -61,6 +63,7 @@
     "delay": 25,
     "cancelled": false,
     "reason": "un guasto a un segnale tra Bassano e Castelfranco",
+    "between": ["Bassano", "Castelfranco"],
     "expected": "06:27"
   },
   {
@@ -126,7 +129,8 @@
     "stop": "Bassano",
     "delay": 40,
     "cancelled": false,
-    "reason": "un guasto a un segnale tra Bassano e Castelfranco"
+    "reason": "un guasto a un segnale tra Bassano e Castelfranco",
+    "between": ["Bassano", "Castelfranco"]
   },
   {
     "scenario": "s2",
@@ -223,7 +227,8 @@
     "cancelled": true,
     "cancelledFrom": "Bassano",
     "cancelledTo": "Rossano Veneto",
-    "reason": "lavori sulla linea tra Bassano e Rossano Veneto"
+    "reason": "lavori sulla linea tra Bassano e Rossano Veneto",
+    "between": ["Bassano", "Rossano Veneto"]
   },
   {
     "scenario": "s12",
@@ -315,6 +320,7 @@
     "delay": 35,
     "cancelled": false,
     "reason": "un guasto a un segnale tra Bassano e Castelfranco",
+    "between": ["Bassano", "Castelfranco"],
     "expected": "06:37"
   }
 ]

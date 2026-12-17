@@ -221,9 +221,7 @@ class Store extends EventTarget {
     const trains = this.trainsFrom(saved, at);
     const first = key => trains.reduce((best, t) => (!best || t[key] < best[key] ? t : best), null);
     const leaves = first('leaves'), arrives = first('arrives');
-    const shown = !trains.length ? []
-      : leaves === arrives ? [{ ...leaves, role: 'next' }]
-      : [{ ...leaves, role: 'leaves' }, { ...arrives, role: 'arrives' }];
+    const shown = [...new Set([leaves, arrives])].filter(Boolean);
     const kinds = new Set();
     const others = this.data.alternatives
       .filter(o => o.from === saved.from && o.to === saved.to && (!o.depart || toMinutes(o.depart) >= at))

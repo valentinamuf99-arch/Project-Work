@@ -62,7 +62,7 @@ function ways(open, number) {
   const line = !same.length ? '' : `<p class="same-line">${t(key, { a, b, depart: same[0].depart })}${
     same.some(w => w.delay) ? '' : ` ${t(`${key}Ok`)}`}</p>`;
   const items = trains.map(w => row(
-    `${t(`wayRole.${w.role}`)} ${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`, onTrain(w), true));
+    `${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`, onTrain(w), true));
   if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
   items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), onOther(o))));
   if (!items.length) items.push(row(t('wayNothing')));

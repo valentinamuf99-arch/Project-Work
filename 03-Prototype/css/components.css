@@ -6,6 +6,12 @@ mt-app main { padding: var(--space-4) var(--space-3); display: grid; gap: var(--
 mt-app .status-bar { display: none; }
 mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
 
+/* On a real phone the app fills the screen, so the tab bar stays at the bottom also when the page is short. */
+@media (max-width: 499.98px) {
+  mt-app .phone { display: flex; flex-direction: column; min-height: 100dvh; }
+  mt-app .screen { flex: 1; }
+}
+
 /* Wide screen: the app is drawn inside an iPhone 16 (393 x 852 screen), the facilitator beside it. */
 @media (min-width: 500px) {
   mt-app { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--space-4); padding: var(--space-4); }

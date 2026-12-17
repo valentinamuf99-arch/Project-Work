@@ -22,7 +22,7 @@ class MtMyTrains extends HTMLElement {
   onSaved = e => {
     store.saveTrain(e.detail);
     const confirm = this.querySelector('.confirm');
-    confirm.textContent = store.text('limitMeaning', { minutes: e.detail.limit });
+    confirm.textContent = store.text('limitMeaning', { number: e.detail.number, minutes: e.detail.limit });
     confirm.focus();
   };
 

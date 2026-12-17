@@ -22,6 +22,7 @@
     "to": "Mestre",
     "kind": "taxi",
     "name": "Taxi",
+    "minutes": 60,
     "ticket": false
   },
   {

@@ -7,19 +7,20 @@ function card(w) {
     ${rest.map(l => `<p>${l}</p>`).join('')}<p class="sent">${store.text('warnSentAt', { time: w.at })}</p>`;
 }
 
-// Spec 03: trains first, then other means of transport; "Buy ticket" only where a ticket is sold.
+// Spec 03: trains first, then other means of transport; "Buy ticket" only where a ticket is sold; a taxi,
+// which has no departure time, has "Chiama un taxi" instead (R5).
 // The ways stay folded under "Vedi alternative", so the card keeps only the main facts (2026-12-10).
 function ways({ trains, others }, open) {
   const t = (key, values) => store.text(key, values);
   // Train rows are cards; no vehicle picture, since a bus or a taxi has none.
   const row = (text, ticket, train) => `<li class="${train ? 'train' : ''}"><span>${text}</span>${ticket ? `<button type="button" class="buy"
     data-from="${ticket.from}" data-to="${ticket.to}" data-depart="${ticket.depart}" data-means="${ticket.means}"
-    aria-label="${t('buyTicketLabel', ticket)}">${t('buyTicket')}</button>` : ''}</li>`;
+    aria-label="${t(ticket.depart ? 'buyTicketLabel' : 'callTaxiLabel', ticket)}">${t(ticket.depart ? 'buyTicket' : 'callTaxi')}</button>` : ''}</li>`;
   const items = trains.map(w => row(
     `${t(`wayRole.${w.role}`)} ${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`,
     !w.own && { ...w, means: t('ticketMeansTrain', w) }, true));
   if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
-  items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), o.ticket && { ...o, means: o.name })));
+  items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), (o.ticket || !o.depart) && { ...o, depart: o.depart ?? '', means: o.name })));
   if (!items.length) items.push(row(t('wayNothing')));
   return `<details class="ways"${open ? ' open' : ''}><summary>${t('waysShow')}</summary><ul>${items.join('')}</ul></details>`;
 }

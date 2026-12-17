@@ -1,4 +1,4 @@
-import { store } from '../store.js';
+import { store, toMinutes } from '../store.js';
 
 // The lines of one warning: the "Updated" mark, the first line, the rest, and when it was sent.
 function card(w) {
@@ -7,20 +7,45 @@ function card(w) {
     ${rest.map(l => `<p>${l}</p>`).join('')}<p class="sent">${store.text('warnSentAt', { time: w.at })}</p>`;
 }
 
-// Spec 03: trains first, then other means of transport; "Buy ticket" only where a ticket is sold; a taxi,
-// which has no departure time, has "Chiama un taxi" instead (R5).
+// Scheduled departure of a saved train from the get-on stop, and whether a ticket for it can still be changed.
+const departure = number => store.data.trains.find(t => t.number === number).stops
+  .find(s => s.stop === store.saved.find(x => x.number === number).from).depart;
+const ticketChangeable = number => store.minutes < toMinutes(departure(number));
+
+// Spec 03: trains first, then other means of transport, each with whether the commuter's pass or ticket is valid on it (R6)
+// and one action at most: nothing where it is valid, "Cambia orario" for a ticket on another train, "Acquista il
+// biglietto" where one must be bought; a taxi, which has no departure time, has "Chiama un taxi" (R5).
 // The ways stay folded under "Vedi alternative", so the card keeps only the main facts (2026-12-10).
-function ways({ trains, others }, open) {
+// A single ticket (Trenitalia rules read on 2026-12-17): its time can be changed until the scheduled departure of its
+// train; after that it is valid as it is on the first train that leaves.
+// number: the saved train the ways replace.
+function ways({ trains, others }, open, number) {
   const t = (key, values) => store.text(key, values);
-  // Train rows are cards; no vehicle picture, since a bus or a taxi has none.
-  const row = (text, ticket, train) => `<li class="${train ? 'train' : ''}"><span>${text}</span>${ticket ? `<button type="button" class="buy"
-    data-from="${ticket.from}" data-to="${ticket.to}" data-depart="${ticket.depart}" data-means="${ticket.means}"
-    aria-label="${t(ticket.depart ? 'buyTicketLabel' : 'callTaxiLabel', ticket)}">${t(ticket.depart ? 'buyTicket' : 'callTaxi')}</button>` : ''}</li>`;
+  const saved = store.saved.find(s => s.number === number);
+  const ticket = store.holds === 'ticket';
+  const pass = !ticket && store.passCovers(saved.from, saved.to); // a pass for another route is never mentioned
+  const depart = departure(number);
+  const changeable = ticketChangeable(number);
+  const first = Math.min(...trains.filter(w => !w.own && w.leaves >= store.minutes).map(w => w.leaves));
+  // kind: "yes" (tick), "no" (triangle: something must be bought) or none.
+  const note = (key, kind = '', values) => `<span class="valid ${kind}">${kind === 'no' ? '<img src="assets/icons/warning.svg" alt="" width="16" height="16">' : ''}${t(key, values)}</span>`;
+  const action = (key, o, current = '') => `<button type="button" class="buy" data-from="${o.from}" data-to="${o.to}"
+    data-depart="${o.depart ?? ''}" data-means="${o.means}" data-current="${current}" aria-label="${t(`${key}Label`, o)}">${t(key)}</button>`;
+  // No vehicle picture, since a bus or a taxi has none.
+  const row = (text, rest = '', train) => `<li class="${train ? 'train' : ''}"><span>${text}</span>${rest}</li>`;
+  const onTrain = w => {
+    const o = { ...w, means: t('ticketMeansTrain', w) };
+    if (pass) return note('validPass', 'yes');
+    if (ticket && changeable && !w.own) return note('changeBy', '', { depart }) + action('changeTicket', o, t('ticketCurrentValue', { number, depart }));
+    if (ticket) return w.own || w.leaves === first ? note('validTicket', 'yes') : note('firstTrainOnly', 'no') + action('buyTicket', o);
+    return w.own ? '' : action('buyTicket', o);
+  };
+  const onOther = o => !o.depart ? action('callTaxi', { ...o, means: o.name })
+    : (ticket ? note('invalidTicket', 'no') : pass ? note('invalidPass', 'no') : '') + (o.ticket ? action('buyTicket', { ...o, means: o.name }) : '');
   const items = trains.map(w => row(
-    `${t(`wayRole.${w.role}`)} ${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`,
-    !w.own && { ...w, means: t('ticketMeansTrain', w) }, true));
+    `${t(`wayRole.${w.role}`)} ${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`, onTrain(w), true));
   if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
-  items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), (o.ticket || !o.depart) && { ...o, depart: o.depart ?? '', means: o.name })));
+  items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), onOther(o))));
   if (!items.length) items.push(row(t('wayNothing')));
   return `<details class="ways"${open ? ' open' : ''}><summary>${t('waysShow')}</summary><ul>${items.join('')}</ul></details>`;
 }
@@ -58,9 +83,11 @@ class MtWarnings extends HTMLElement {
   update = e => {
     const warnings = store.warnings();
     const moved = e?.detail === 'clock' || e?.detail === 'running';
-    if (moved && warnings.length === this.shown) return; // nothing new; keep the last announcement
-    const announce = this.querySelector('.announce');
-    announce.textContent = moved ? warnings.slice(this.shown).map(w => { const { mark, first, rest } = store.warningLines(w); return [mark, first, ...rest].filter(Boolean).join(' '); }).join(' ') : '';
+    const fresh = !moved || warnings.length !== this.shown;
+    const tickets = store.saved.map(s => ticketChangeable(s.number)).join();
+    if (!fresh && tickets === this.tickets) return; // nothing new
+    this.tickets = tickets;
+    if (fresh) this.querySelector('.announce').textContent = moved ? warnings.slice(this.shown).map(w => { const { mark, first, rest } = store.warningLines(w); return [mark, first, ...rest].filter(Boolean).join(' '); }).join(' ') : '';
     this.shown = warnings.length;
     this.querySelector('.none').hidden = !!warnings.length;
     // One card per train (option C, 2026-12-09): its newest warning, a notice only when there is nothing else,
@@ -77,7 +104,7 @@ class MtWarnings extends HTMLElement {
       return `<li class="${main.kind}" data-number="${main.number}" tabindex="-1">
         <p class="number"><span class="brand">${store.text('buyRegionale')}</span> ${main.number}</p>
         ${card(main)}
-        ${main.ways ? ways(main.ways, opened(main.number, 'ways')) : ''}
+        ${main.ways ? ways(main.ways, opened(main.number, 'ways'), main.number) : ''}
         ${gone(main.number) ? '' : `<details class="where"${opened(main.number, 'where') ? ' open' : ''}><summary>${store.text('seeTrain')}</summary>
           <mt-train-status number="${main.number}"></mt-train-status></details>`}
         ${earlier.length ? `<details class="earlier"><summary>${store.text(earlier.length === 1 ? 'earlierOne' : 'earlierMany', { count: earlier.length })}</summary>

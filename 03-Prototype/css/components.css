@@ -465,6 +465,10 @@ mt-warnings :is(.ways, .where)[open] summary::after { transform: translateY(2px)
 mt-warnings .ways ul { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
 /* Every option, train, bus or taxi, is the same compact card (2026-12-10). */
 mt-warnings .ways li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 0.9375rem; }
+/* Whether the pass or the ticket is valid: its own line, the text says it, the tick and the triangle (to buy) only help. */
+mt-warnings .ways .valid { display: flex; align-items: center; gap: 6px; flex-basis: 100%; color: var(--color-muted); font-size: var(--font-size-small); }
+mt-warnings .ways .valid.yes { color: var(--color-accent); font-weight: 600; }
+mt-warnings .ways .valid.yes::before { content: "✓" / ""; }
 /* "Buy ticket" is a quiet link: the screen is there to inform and show the other ways, not to sell. */
 mt-warnings .ways .buy { flex: none; min-height: 32px; padding: 0; border: 0; background: none; color: var(--color-accent); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 

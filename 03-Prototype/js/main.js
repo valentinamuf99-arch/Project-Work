@@ -19,9 +19,12 @@ await Promise.all(COMPONENTS.map(name => import(`./components/${name}.js`)));
 
 // Remote usability test: each link (?task=1, 2 or 3) starts its task from a clean state, so the facilitator only sends a link.
 // The push comes a few seconds after the page opens, so the participant sees it arrive.
-const task = new URLSearchParams(location.search).get('task');
+// With &ticket the participant has a single ticket for their train, otherwise the pass.
+const params = new URLSearchParams(location.search);
+const task = params.get('task');
 if (task && !missing.length) {
   history.replaceState(null, '', location.pathname); // a reload keeps what the participant did
+  store.setHolds(params.has('ticket') ? 'ticket' : 'pass');
   const daily = { number: '20701', from: 'Bassano', to: 'Mestre', limit: 30, days: ['mon', 'tue', 'wed', 'thu', 'fri'] };
   store.data.app.pushSeconds = 86400; // the push stays until the participant taps it, however long they think aloud
   const arrive = minutes => setTimeout(() => store.advance(minutes), 3000);

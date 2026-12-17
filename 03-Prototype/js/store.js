@@ -21,6 +21,7 @@ class Store extends EventTarget {
   scenario = null;
   minutes = 0;        // simulated minutes since midnight of the scenario's day (R9)
   saved = [];         // commuter's saved trains (R8)
+  holds = 'pass';     // what the commuter travels on: "pass" (app.json) or "ticket", a single one for their train today
   elsewhere = false;  // the phone shows another app: only the push reaches the commuter
   read = new Set();   // warnings seen on the Avvisi page, by key (memory only, cleared with the scenario)
 
@@ -37,7 +38,7 @@ class Store extends EventTarget {
       this.#restore();
       if (this.scenario !== scenario || this.minutes < from) return this.#emit('scenario');
       this.read = seen; // same run: keep what was already read
-      if (this.minutes === from) return this.#emit(e.key === 'mt-elsewhere' ? 'elsewhere' : 'saved');
+      if (this.minutes === from) return this.#emit({ 'mt-elsewhere': 'elsewhere', 'mt-holds': 'holds' }[e.key] ?? 'saved');
       this.#emit('clock');
       if (this.#events().some(ev => toMinutes(ev.at) > from && toMinutes(ev.at) <= this.minutes)) this.#emit('running');
     });
@@ -61,6 +62,21 @@ class Store extends EventTarget {
     this.elsewhere = on;
     write('mt-elsewhere', on);
     this.#emit('elsewhere');
+  }
+
+  setHolds(kind) {
+    this.holds = kind;
+    write('mt-holds', kind);
+    this.#emit('holds');
+  }
+
+  // Spec 03, R6: the pass covers every trip between its two stations, on any train that serves them in that order.
+  passCovers(from, to) {
+    const { pass } = this.data.app;
+    return this.data.trains.some(t => {
+      const [a, b, c, d] = [pass.from, from, to, pass.to].map(name => t.stops.findIndex(s => s.stop === name));
+      return a >= 0 && a <= b && b < c && c <= d;
+    });
   }
 
   advance(minutes) {
@@ -240,6 +256,7 @@ class Store extends EventTarget {
     const s = this.data.scenarios.find(x => x.id === read('mt-scenario')) ?? this.data.scenarios[0];
     this.#load(s, read(`mt-${s.id}`) ?? fresh(s));
     this.elsewhere = read('mt-elsewhere') === true;
+    this.holds = read('mt-holds') === 'ticket' ? 'ticket' : 'pass';
   }
 
   #load(s, { minutes, saved }) { this.scenario = s; this.minutes = minutes; this.saved = saved; this.read = new Set(); }

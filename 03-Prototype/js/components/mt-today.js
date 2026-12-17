@@ -1,7 +1,7 @@
 import { store } from '../store.js';
 
-// "I miei treni" on the home (author's decision, 2026-12-10): the commuter opens the app on the home, so the state of
-// today's usual trains is there, without going to Infomobilità. Never "in orario" unless the operator gives a delay
+// "Treni salvati" on the home (author's decision, 2026-12-10): the commuter opens the app on the home, so the state of
+// today's usual trains is there, without going to the Treni salvati page. Never "in orario" unless the operator gives a delay
 // of 0 (spec 02, R4). Tapping a train sends "open-train"; "Aggiungi un treno" and "Vedi tutti" send "tab-selected" (info),
 // which opens the set-up when no train is saved, the list of saved trains otherwise.
 class MtToday extends HTMLElement {
@@ -26,7 +26,7 @@ class MtToday extends HTMLElement {
 
   render = () => {
     const t = (key, values) => store.text(key, values);
-    // Only the first saved train, so the home stays short; the others are one tap away in Infomobilità (2026-12-10).
+    // Only the first saved train, so the home stays short; the others are one tap away in Treni salvati (2026-12-10).
     const rows = store.saved.slice(0, 1).map(saved => {
       const stops = store.data.trains.find(tr => tr.number === saved.number).stops;
       const at = name => stops.find(s => s.stop === name);

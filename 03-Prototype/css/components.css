@@ -45,7 +45,7 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
     background: var(--color-text);
     transform: translateX(-50%);
   }
-  /* Green like the Infomobilità header below it. */
+  /* Green like the Treni salvati header below it. */
   mt-app .status-bar { display: flex; flex: none; align-items: center; height: var(--phone-status-height); padding-inline: 36px; font-weight: 600; background: var(--color-accent); color: var(--color-on-accent); }
   mt-app .screen { flex: 1; overflow-y: auto; }
   /* White status bar over the white search and date screens of the purchase flow. */
@@ -62,7 +62,7 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
 
 /* ---------- Shared buttons and fields ---------- */
 /* Secondary: white, grey border. Primary: red gradient (Trenitalia CTA). */
-:is(mt-my-trains, mt-train-setup, mt-train-summary, mt-warnings, mt-ticket, mt-notifications .sheet) button {
+:is(mt-my-trains, mt-train-setup, mt-train-summary, mt-warnings, mt-ticket) button {
   font: inherit;
   font-weight: 600;
   min-height: 48px;
@@ -73,7 +73,7 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
   color: var(--color-text);
   cursor: pointer;
 }
-:is(mt-train-setup button[type="submit"], mt-notifications .done) {
+mt-train-setup button[type="submit"] {
   border: 0;
   background: linear-gradient(90deg, var(--color-cta-start), var(--color-cta-end));
   color: var(--color-on-cta);
@@ -87,16 +87,14 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
   background: var(--color-bg);
   color: var(--color-text);
 }
-:is(mt-my-trains, mt-warnings) h2 { font-size: 1.25rem; }
 
-/* ---------- Header (Infomobilità) ---------- */
+/* ---------- Header (Treni salvati) ---------- */
 /* App header: anchored at the top while the screen scrolls, so the bell is always there. */
 mt-header { display: block; position: sticky; top: 0; z-index: 1; background: var(--color-accent); color: var(--color-on-accent); }
-mt-header header { padding: var(--space-3) var(--space-3) var(--space-4); }
-mt-header h1 { font-size: 1.75rem; margin-block-end: var(--space-3); }
-mt-header .top, mt-notifications .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+mt-header header { padding: var(--space-3); }
+mt-header h1 { font-size: 1.75rem; }
+:is(mt-header, mt-warnings) .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 mt-bell button { position: relative; display: grid; place-items: center; min-width: var(--target-min); min-height: var(--target-min); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-mt-header mt-bell { margin-block-end: var(--space-3); }
 /* Purchase home: the photo already shows Trenitalia's header icons. The live bell sits on the photo's bell
    (centre 77px from the right, 27px from the top, measured on home-hero.jpg at 393px) and stays while the home scrolls;
    a disc in the photo's top colour hides the painted bell and keeps the live one visible over white. */
@@ -111,9 +109,6 @@ mt-buy .home-bar mt-bell button { margin-block-start: calc(27px - var(--target-m
 mt-buy .home-bar mt-bell img { filter: invert(var(--home-scroll, 0)); }
 mt-bell .badge { position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding-inline: 5px; border-radius: var(--radius-pill); background: var(--color-cta-end); color: var(--color-on-cta); font-size: 0.75rem; font-weight: 700; line-height: 20px; text-align: center; }
 mt-bell .badge[hidden] { display: none; }
-mt-header ul { list-style: none; padding: 0; display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
-mt-header li span { display: block; white-space: nowrap; padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent-soft); }
-mt-header li [aria-current] { background: var(--color-accent-dark); font-weight: 700; }
 
 /* ---------- Bottom bar ---------- */
 mt-tab-bar { display: block; position: sticky; bottom: 0; flex: none; background: var(--color-bg); border-block-start: 1px solid var(--color-border); }
@@ -313,30 +308,33 @@ mt-facilitator .trains { width: 100%; padding-inline-start: var(--space-3); font
 
 /* ---------- My trains (spec 01) ---------- */
 mt-my-trains { display: block; }
-mt-my-trains h2 { margin-block-end: var(--space-1); }
 mt-my-trains .note { margin-block-end: var(--space-3); color: var(--color-muted); font-size: var(--font-size-small); }
 mt-my-trains ul { list-style: none; padding: 0; display: grid; gap: var(--space-3); margin-block-end: var(--space-3); }
 mt-my-trains .confirm:not(:empty) { margin-block-end: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-info-soft); }
 mt-my-trains .add { width: 100%; }
 
-/* Saved train: card in the style of the Trenitalia "Treni seguiti" card. Number row, stations with large times at both ends, chips. */
-mt-train-summary { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-mt-train-summary .number { display: flex; align-items: center; justify-content: space-between; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-1); padding: var(--space-1) var(--space-3); border-block-end: 1px solid var(--color-border); font-weight: 700; }
-mt-train-summary button.remove { display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0; margin-inline-end: calc(-1 * var(--space-1)); border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; }
-mt-train-summary .days { color: var(--color-accent); font-weight: 600; }
-mt-train-summary .trip { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: var(--space-2); }
-mt-train-summary .trip .end { display: grid; }
-mt-train-summary .trip .end:last-of-type { text-align: end; }
-mt-train-summary .trip .stop { font-size: 0.9375rem; }
-mt-train-summary .trip .time { font-size: 1.875rem; font-weight: 700; line-height: 1.1; }
-mt-train-summary .trip .line { position: relative; height: 2px; margin-block-end: 0.8rem; background: var(--color-border); }
-mt-train-summary .trip .line::before, mt-train-summary .trip .line::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-text); }
-mt-train-summary .trip .line::before { left: 0; }
-mt-train-summary .trip .line::after { right: 0; }
-mt-train-summary .details { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-mt-train-summary .details span { padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--color-surface); font-size: 0.875rem; color: var(--color-accent); }
+/* Saved train: the Trenitalia "Treni seguiti" card, measured on the screenshot of 2026-12-17 (3x). */
+mt-train-summary { display: grid; padding: 0 var(--space-3) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+mt-train-summary .number { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-inline: calc(-1 * var(--space-3)); padding-inline: var(--space-3); border-block-end: 1px solid var(--color-border); }
+:is(mt-train-summary, mt-warnings) .brand { color: var(--color-regionale); font-weight: 800; letter-spacing: -0.2px; }
+mt-train-summary button[type] { border: 0; border-radius: var(--radius-sm); background: none; padding: 0; }
+mt-train-summary button.remove { display: grid; place-items: center; min-width: 40px; min-height: 40px; margin-inline: auto -8px; }
+mt-train-summary button.toggle { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: var(--space-2); padding-block: var(--space-3) var(--space-2); font-weight: 400; text-align: start; }
+mt-train-summary .end { display: grid; gap: 4px; }
+mt-train-summary .end:last-of-type { text-align: end; }
+mt-train-summary .time { font-size: 24px; font-weight: 600; line-height: 1.2; }
+mt-train-summary .duration { display: flex; align-items: center; gap: 10px; height: 29px; color: var(--color-muted); }
+mt-train-summary .duration::before, mt-train-summary .duration::after { content: ""; width: 10px; height: 5px; background: radial-gradient(circle at 2.5px 50%, var(--color-text) 2.5px, transparent 3px), linear-gradient(var(--color-border), var(--color-border)) center / 100% 1px no-repeat; }
+mt-train-summary .duration::after { transform: scaleX(-1); }
+mt-train-summary .alert { display: grid; color: var(--color-muted); font-size: var(--font-size-small); }
+mt-train-summary .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-block-start: var(--space-2); }
+mt-train-summary button.edit { display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 40px; color: var(--color-accent); }
+mt-train-summary .today { padding: 3px 8px; border-radius: 4px; background: var(--color-surface); color: var(--color-accent); }
+mt-train-summary .today.under { background: var(--color-warning-soft); color: var(--color-text); } /* late, but under the limit */
+mt-train-summary .today.bad { background: var(--color-error); color: var(--color-on-cta); font-weight: 600; }
+mt-train-summary button.today { display: flex; text-align: start; align-items: center; gap: 8px; min-height: 32px; padding: 3px 12px 3px 8px; }
+mt-train-summary button.today::after { content: ""; flex: none; width: 7px; height: 7px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
 mt-train-summary .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-mt-train-summary .toggle { margin-block-start: var(--space-1); width: 100%; }
 
 /* Set-up: question as title, label above field, day circles. */
 mt-train-setup form { display: grid; gap: var(--space-2); }
@@ -345,6 +343,7 @@ mt-train-setup h3 { font-size: var(--font-size-base); margin-block-start: var(--
 mt-train-setup label, mt-train-setup legend { font-size: 0.875rem; color: var(--color-muted); }
 mt-train-setup .details { display: grid; gap: var(--space-2); }
 mt-train-setup .details[hidden] { display: none; }
+mt-train-setup form.editing :is(.way, .by, .choices, .number-message) { display: none; }
 mt-train-setup .by { display: grid; gap: var(--space-2); }
 mt-train-setup .by[hidden] { display: none; }
 /* Route / Pass / Train no.: pills like the header tabs. */
@@ -427,8 +426,19 @@ mt-train-status .stops .cut::before { background: repeating-linear-gradient(var(
 mt-train-status .stops .cut .times { color: var(--color-error); font-weight: 600; }
 
 /* ---------- Warnings (spec 02) ---------- */
-mt-warnings { display: block; }
-mt-warnings h2 { margin-block-end: var(--space-3); }
+/* The Avvisi page covers the app, under the ticket; petrol header as in the Trenitalia "Notifiche" screen. */
+mt-warnings .page { position: fixed; z-index: 1; inset: 0; overflow-y: auto; background: var(--color-bg); }
+mt-warnings:not([open]) .page { display: none; }
+mt-warnings .page > header { position: sticky; top: 0; z-index: 1; padding: var(--space-3); background: var(--color-accent); color: var(--color-on-accent); }
+mt-warnings h2 { font-size: 1.75rem; }
+mt-warnings button.close { display: grid; place-items: center; min-width: var(--target-min); min-height: var(--target-min); padding: 0; border: 0; background: none; }
+mt-warnings .page > ol, mt-warnings .none { padding: var(--space-4) var(--space-3); }
+mt-warnings .page > ol:empty, mt-warnings .none[hidden] { display: none; }
+mt-warnings .page > ol > li { scroll-margin-top: 100px; }
+mt-warnings .none { color: var(--color-muted); }
+@media (min-width: 500px) {
+  mt-warnings .page { position: absolute; inset: var(--phone-status-height) 0 0; } /* keeps the status bar visible */
+}
 mt-warnings ol { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
 /* Card with a state stripe: red over the limit or cancelled, amber back under the limit. Text always says the state too. */
 mt-warnings ol > li { display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--color-border); border-inline-start: 6px solid var(--color-error); border-radius: var(--radius-md); }
@@ -441,7 +451,6 @@ mt-warnings .earlier summary { cursor: pointer; min-height: var(--target-min); d
 mt-warnings .earlier ol { gap: var(--space-2); }
 mt-warnings .earlier ol > li { padding: var(--space-2) var(--space-3); border-width: 0 0 0 3px; border-radius: 0; }
 mt-warnings .earlier .first { font-size: 1rem; }
-mt-warnings ol > li.notice p:not(.first, .sent) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 mt-warnings .mark { justify-self: start; padding: 2px var(--space-2); border-radius: var(--radius-pill); background: var(--color-info-soft); font-size: 0.8125rem; font-weight: 600; color: var(--color-accent); }
 mt-warnings .sent { font-size: 0.875rem; color: var(--color-muted); }
 mt-warnings ol > li > button { margin-block-start: var(--space-2); width: 100%; }
@@ -449,19 +458,17 @@ mt-warnings ol > li > button { margin-block-start: var(--space-2); width: 100%; 
 mt-warnings .announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Spec 03: other ways under the newest warning */
-:is(mt-warnings, mt-notifications) .ways { margin-block-start: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); }
-:is(mt-warnings, mt-notifications) .ways summary { font-weight: 700; cursor: pointer; min-height: var(--target-min); display: flex; align-items: center; }
-mt-warnings .ways.toggle { padding: 0; background: none; }
-mt-warnings .ways.toggle summary { gap: var(--space-2); color: var(--color-accent); font-weight: 600; list-style: none; }
-mt-warnings .ways.toggle summary::-webkit-details-marker { display: none; }
-mt-warnings .ways.toggle summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
-mt-warnings .ways.toggle[open] summary::after { transform: translateY(2px) rotate(-135deg); }
-@media (prefers-reduced-motion: reduce) { mt-warnings .ways.toggle summary::after { transition: none; } }
-:is(mt-warnings, mt-notifications) .ways ul { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
+mt-warnings .ways { margin-block-start: var(--space-2); }
+mt-warnings .ways summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--target-min); color: var(--color-accent); font-weight: 600; list-style: none; cursor: pointer; }
+mt-warnings .ways summary::-webkit-details-marker { display: none; }
+mt-warnings .ways summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+mt-warnings .ways[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { mt-warnings .ways summary::after { transition: none; } }
+mt-warnings .ways ul { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
 /* Every option, train, bus or taxi, is the same compact card (2026-12-10). */
-:is(mt-warnings, mt-notifications) .ways li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 0.9375rem; }
+mt-warnings .ways li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 0.9375rem; }
 /* "Buy ticket" is a quiet link: the screen is there to inform and show the other ways, not to sell. */
-:is(mt-warnings, mt-notifications) .ways .buy { flex: none; min-height: 32px; padding: 0; border: 0; background: none; color: var(--color-accent); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+mt-warnings .ways .buy { flex: none; min-height: 32px; padding: 0; border: 0; background: none; color: var(--color-accent); font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Push banner ---------- */
 /* Over the top of the phone; on a real phone, over the top of the screen. */
@@ -519,41 +526,6 @@ mt-ticket .note { display: flex; gap: var(--space-2); padding: var(--space-3); b
 mt-ticket .close { width: 100%; }
 @media (min-width: 500px) {
   mt-ticket { position: absolute; inset: var(--phone-status-height) 0 0; } /* keeps the status bar visible */
-}
-
-/* ---------- Notifications (Trenitalia screenshots of 2026-12-09) ---------- */
-/* Petrol header with title, close and two chips; rows with a round icon, date and time, a three-line preview, a chevron.
-   Unread rows are grey with a dot. A row opens a white bottom sheet over a dark scrim. */
-mt-notifications { position: fixed; z-index: 1; inset: 0; overflow-y: auto; background: var(--color-bg); }
-mt-notifications[hidden] { display: none; }
-mt-notifications header { padding: var(--space-3) var(--space-3) var(--space-4); background: var(--color-accent); color: var(--color-on-accent); }
-mt-notifications h2 { font-size: 1.75rem; }
-mt-notifications .close, mt-notifications .sheet-close { display: grid; place-items: center; min-width: var(--target-min); min-height: var(--target-min); padding: 0; border: 0; background: none; cursor: pointer; }
-mt-notifications .chips { display: flex; gap: var(--space-2); margin-block-start: var(--space-3); }
-mt-notifications .chips button { padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-on-accent); font: inherit; font-size: 1.125rem; cursor: pointer; }
-mt-notifications .chips [aria-pressed="true"] { background: var(--color-accent-dark); font-weight: 600; }
-mt-notifications ol { list-style: none; margin: 0; padding: 0; }
-mt-notifications ol > li { border-block-end: 1px solid var(--color-border); }
-mt-notifications ol > li.unread { background: var(--color-surface-soft); }
-mt-notifications ol button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: var(--space-3); padding: var(--space-4) var(--space-3); border: 0; background: none; color: var(--color-text); font: inherit; text-align: start; cursor: pointer; }
-mt-notifications .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-info-soft); }
-mt-notifications .text { display: grid; gap: var(--space-1); }
-mt-notifications .text b { display: flex; align-items: center; gap: var(--space-2); font-size: 1.125rem; }
-mt-notifications .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); }
-mt-notifications .preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-mt-notifications .empty { padding: var(--space-4) var(--space-3); color: var(--color-muted); }
-mt-notifications .scrim { position: absolute; inset: 0; display: flex; align-items: flex-end; background: rgb(0 0 0 / 0.55); }
-mt-notifications .sheet { width: 100%; max-height: 85%; overflow-y: auto; display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-5); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-bg); text-align: center; }
-mt-notifications .sheet .sheet-close { justify-self: end; min-height: var(--target-min); padding: 0; border: 0; background: none; }
-mt-notifications .sheet .icon { width: 72px; height: 72px; }
-mt-notifications .sheet .body { display: grid; gap: var(--space-2); width: 100%; }
-mt-notifications .sheet .first { font-size: 1.75rem; font-weight: 700; }
-mt-notifications .sheet .sent, mt-notifications .sheet .mark { justify-self: center; color: var(--color-muted); font-size: 0.875rem; }
-mt-notifications .sheet .ways { width: 100%; text-align: start; }
-mt-notifications .sheet .see { width: 100%; }
-mt-notifications .sheet .done { width: 100%; }
-@media (min-width: 500px) {
-  mt-notifications { position: absolute; inset: var(--phone-status-height) 0 0; } /* keeps the status bar visible */
 }
 
 /* ---------- Design tokens page (pages/tokens.html, not part of the app) ---------- */

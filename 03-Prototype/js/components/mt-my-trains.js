@@ -10,6 +10,7 @@ class MtMyTrains extends HTMLElement {
     this.addEventListener('train-saved', this.onSaved);
     this.addEventListener('setup-cancelled', this.onCancelled);
     this.addEventListener('train-removed', this.onRemoved);
+    this.addEventListener('train-edit', this.onEdit);
     this.addEventListener('click', this.onClick);
   }
 
@@ -43,6 +44,12 @@ class MtMyTrains extends HTMLElement {
     this.querySelector('mt-train-setup input').focus();
   };
 
+  onEdit = e => {
+    this.adding = true;
+    this.render();
+    this.querySelector('mt-train-setup').edit(store.saved.find(t => t.number === e.detail));
+  };
+
   // From the purchase flow: the set-up opens with the train and the two stops already chosen.
   follow(train) {
     this.adding = true;
@@ -53,7 +60,6 @@ class MtMyTrains extends HTMLElement {
   render() {
     const saved = store.saved;
     const list = saved.length ? `
-      <h2>${store.text('myTrainsTitle')}</h2>
       <p class="note">${store.text('myTrainsNote')}</p>
       <p class="confirm" tabindex="-1"></p>
       <ul>${saved.map(t => `<li><mt-train-summary number="${t.number}"></mt-train-summary></li>`).join('')}</ul>` : '';

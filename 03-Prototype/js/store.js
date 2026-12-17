@@ -22,7 +22,7 @@ class Store extends EventTarget {
   minutes = 0;        // simulated minutes since midnight of the scenario's day (R9)
   saved = [];         // commuter's saved trains (R8)
   elsewhere = false;  // the phone shows another app: only the push reaches the commuter
-  read = new Set();   // warnings opened in the notifications, by key (memory only, cleared with the scenario)
+  read = new Set();   // warnings seen on the Avvisi page, by key (memory only, cleared with the scenario)
 
   init(data) {
     this.data = data;
@@ -80,7 +80,8 @@ class Store extends EventTarget {
   }
 
   saveTrain(train) {
-    this.saved = [...this.saved.filter(t => t.number !== train.number), train];
+    const i = this.saved.findIndex(t => t.number === train.number);
+    this.saved = i < 0 ? [...this.saved, train] : this.saved.with(i, train); // a changed train keeps its place
     this.#save();
     this.#emit('saved');
   }
@@ -91,9 +92,9 @@ class Store extends EventTarget {
     this.#emit('saved');
   }
 
-  // Notifications: a warning is read once opened; the bell counts the others. Sends "read" (not "change").
+  // Every warning is read once the Avvisi page shows it; the bell counts the others. Sends "read" (not "change").
   key(w) { return `${w.number} ${w.kind} ${w.at}`; }
-  markRead(w) { this.read.add(this.key(w)); this.dispatchEvent(new CustomEvent('read')); }
+  readAll() { for (const w of this.warnings()) this.read.add(this.key(w)); this.dispatchEvent(new CustomEvent('read')); }
   unread() { return this.warnings().filter(w => !this.read.has(this.key(w))).length; }
 
   // The scenario day's date: day 0 of app.json buy.calendarStart is a Monday.

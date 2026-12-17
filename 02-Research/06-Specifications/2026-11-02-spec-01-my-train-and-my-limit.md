@@ -2,7 +2,7 @@
 title: "Specification 01 · My train and my limit: the commuter names their usual train, their stops and the delay that would change their plans"
 date: 2026-11-02
 activity: desk-research
-source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 41 and 3), user stories F1 and F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-11-25: R3 default limit of 5 minutes and R4 days picked by the commuter, both author decisions taken while testing the prototype. Edited again on 2026-11-25: R5 removing a saved train, author's decision. Edited on 2026-11-30: R3 limit chosen on a slider from 5 to 30 minutes in steps of 5, author's decision taken while testing the prototype, to be tested with participants. Edited on 2026-12-02: R6 starting the set-up from the ticket purchase, author's decision taken while adding the Trenitalia purchase flow (04-Moodboard/reference-trenitalia 13 to 18) to the prototype. Edited on 2026-12-09: R1 finding the train by route, by the commuter's pass or by number, author's decision taken while testing the prototype, after reading the P2, P3, P5 and P6 interview notes on how they buy tickets and name their train. Edited again on 2026-12-09: R1 trips with one change when no direct train runs, and a sentence above the list saying that a train can be tapped, author's decisions taken while testing the prototype. Edited on 2026-12-10: the quoted interface sentences replaced with the Italian ones the prototype now uses, author's decision to have the whole prototype in Italian. Edited again on 2026-12-10: link to the "I miei treni" card on the home, a third way into the set-up, author's decision. Edited again on 2026-12-10: the home card's "Aggiungi un treno" button, author's decision. Edited on 2026-12-16: step 7 the label for adding another usual train, author's decision after finding 4 of the first usability test report. Edited again on 2026-12-16: step 6 the summary reworded and reordered after finding 1 of the same report, a first version the author will revise."
+source: "Concept document 05-Ideation/2026-10-26-05-concept-ai.md (concepts 41 and 3), user stories F1 and F8 in 04-Synthesis/2026-10-23-03-user-stories-ai.md, with the features, touchpoints, How-Might-We and gaps notes; written on 2026-11-05 following 2026-11-02-specification-instructions.md. Interview notes and transcripts not read. Edited on 2026-11-25: R3 default limit of 5 minutes and R4 days picked by the commuter, both author decisions taken while testing the prototype. Edited again on 2026-11-25: R5 removing a saved train, author's decision. Edited on 2026-11-30: R3 limit chosen on a slider from 5 to 30 minutes in steps of 5, author's decision taken while testing the prototype, to be tested with participants. Edited on 2026-12-02: R6 starting the set-up from the ticket purchase, author's decision taken while adding the Trenitalia purchase flow (04-Moodboard/reference-trenitalia 13 to 18) to the prototype. Edited on 2026-12-09: R1 finding the train by route, by the commuter's pass or by number, author's decision taken while testing the prototype, after reading the P2, P3, P5 and P6 interview notes on how they buy tickets and name their train. Edited again on 2026-12-09: R1 trips with one change when no direct train runs, and a sentence above the list saying that a train can be tapped, author's decisions taken while testing the prototype. Edited on 2026-12-10: the quoted interface sentences replaced with the Italian ones the prototype now uses, author's decision to have the whole prototype in Italian. Edited again on 2026-12-10: link to the "I miei treni" card on the home, a third way into the set-up, author's decision. Edited again on 2026-12-10: the home card's "Aggiungi un treno" button, author's decision. Edited on 2026-12-16: step 7 the label for adding another usual train, author's decision after finding 4 of the first usability test report. Edited again on 2026-12-16: step 6 the summary reworded and reordered after finding 1 of the same report, a first version the author will revise. Edited on 2026-12-17: step 6 the saved train drawn as the "Treni seguiti" card of the Trenitalia app, from a screenshot shared by the author, with its state today (spec 02, R10); R7 changing a saved train; Infomobilità replaced by the page "Treni salvati"; the departures board out of scope; author's decisions."
 author: "Eugenia Valentina Muffolini"
 channel: web
 method: functional specification from the concept's reduced set, every rule traced to a story
@@ -34,6 +34,7 @@ On a calm day, the commuter tells the app which train they take every day, where
 | R4 | The commuter | Chooses on which days they take the train. | The app saves the days. | The app offers only the days the train runs, none ticked; the commuter ticks the days they take it (author's decision, 2026-11-25). At least one day is required to save the set-up. | The days are saved. |
 | R5 | The commuter | Removes a saved train. | The app asks for confirmation, then removes the train with its stops, limit and days, and says: "Treno N rimosso. Non riceverai più avvisi su di esso." | A usual train can matter only for a period (a job, a term), so it must be possible to stop following it. Nothing is removed without the confirmation. When the last train is removed, the app goes back to step 1. | The train is no longer saved; no warning is sent for it. |
 | R6 | The commuter | While buying a ticket for one train, on the screen where they choose the class and the offer, asks to get warnings about that train. | The app opens the set-up with the train already found (R1) and the get-on and get-off stops of the ticket already chosen (R2), showing their scheduled times. The commuter then sets the limit (R3) and the days (R4) and saves as usual. | The stops come from the ticket and the commuter can still change them. The limit starts at 5 minutes and no day is ticked, as in R3 and R4. A train already saved is not saved twice: the app says it is already saved (R1). Leaving the set-up without saving saves nothing. | The train is saved with its stops, limit and days, as after R2 to R4. |
+| R7 | The commuter | Taps "Modifica" on a saved train. | The app opens the set-up titled "Modifica gli avvisi del treno N", without the search, with the stops, the limit and the days as saved. The commuter changes what they want and saves; the app confirms with the sentence in R3. | The checks of R2 to R4 apply. The train keeps its place in the list. Leaving without saving changes nothing. | The train is saved with the new stops, limit and days. |
 
 ## States and data
 
@@ -49,12 +50,12 @@ On a calm day, the commuter tells the app which train they take every day, where
 3. **Stops chosen.** The app shows "Sali a A alle 06:xx e scendi a B alle 07:xx." with the scheduled times (R2).
 4. **Limit set.** The slider shows 5 minutes; the commuter keeps it or moves it, in steps of 5, up to 30. The app confirms with the sentence in R3.
 5. **Days chosen.** The commuter ticks the days they take the train, among the days it runs (R4).
-6. **Set-up done.** The app shows a summary: train, days ("Ogni Lun, Mar"), two stops with their times, limit ("Avviso da 30 min di ritardo"). Above the saved trains it says what the list is for: "I treni che prendi di solito. Ti avvisiamo se sono in ritardo o cancellati." (first version of 2026-12-16, to be revised by the author). From now on it stays silent until the limit is passed or the train is cancelled (see "Warned about my own train").
+6. **Set-up done.** The page "Treni salvati" shows the train as a card: "Regionale" and the number, with the remove button; the two stops with their scheduled times and the duration between them; the limit ("Avviso da 30 min di ritardo") and the days ("Ogni Lun, Mar"); "Modifica" (R7) and the train's state today ("Warned about my own train", R10). Tapping the stops and times opens the train ("Following my train stop by stop"). Above the cards the page says what the list is for: "I treni che prendi di solito. Ti avvisiamo se sono in ritardo o cancellati." (author's decisions, 2026-12-17). From now on it stays silent until the limit is passed or the train is cancelled (see "Warned about my own train").
 7. **Another train.** Under the saved trains the commuter taps "Ricevi avvisi su un altro treno" to add another usual train. The label names the warnings, so that it is not read as buying a ticket or as another way to make today's trip ("Another way to make the trip"). The set-up opens with the title "Ricevi avvisi su un altro treno abituale"; steps 1 to 6 run again for it. The saved trains are listed one after the other.
 8. **From a ticket.** On the offer screen of the ticket purchase the commuter taps "Ricevi avvisi su questo treno". The set-up opens at step 3, with the train and the ticket's two stops already chosen; steps 4 to 6 follow (R6).
 9. **Train removed.** From a train's summary the commuter removes it; after the confirmation the app says it is removed and lists the remaining trains, or goes back to step 1 (R5).
 
-Appearance constraint: each train's summary fits in four lines, one per item, the limit written in minutes.
+Appearance constraint: the card follows the "Treni seguiti" card of the Trenitalia app (screenshot of 2026-12-17); the limit, written in minutes, and the days are the only lines added to it.
 
 ## Example scenarios
 
@@ -90,6 +91,7 @@ Appearance constraint: each train's summary fits in four lines, one per item, th
 - Given a saved train, when the commuter starts removing it and does not confirm, then nothing changes. (R5, edge)
 - Given a ticket being bought for a train, when the commuter asks for warnings about that train, then the set-up opens with that train found and the ticket's get-on and get-off stops chosen, the limit at 5 minutes and no day ticked. (R6)
 - Given a ticket being bought for a train already saved, when the commuter asks for warnings about it, then the app says it is already saved and saves nothing twice. (R6, edge)
+- Given a saved train with a limit of 30 minutes, when the commuter taps "Modifica", sets 10 minutes and saves, then the train is saved once, with a limit of 10 minutes, the same days and the same place in the list. (R7)
 - Given a limit of N minutes, when the commuter saves it, then the app shows "Riceverai un avviso quando questo treno avrà N minuti di ritardo o più, o sarà cancellato." (R3)
 
 ## Out of scope
@@ -98,6 +100,7 @@ Appearance constraint: each train's summary fits in four lines, one per item, th
 - Suggesting a train, a limit or a time to leave home.
 - Trips with more than one change. A trip with one change is set up one train at a time, not as one journey.
 - Buying the ticket itself (prices, payment) and passes: the purchase is the operator's existing flow; this part only takes the train and the two stops from it (R6).
+- The departures board of a station ("Partenze" in Infomobilità): it is not part of the study (author's decision, 2026-12-17). Searching by route and by train number, the other two sections of Infomobilità, are ways to find a train to save (R1).
 - Any warning: this part only saves. Warning is "Warned about my own train".
 
 ## Links to other parts of the app
@@ -107,7 +110,7 @@ Appearance constraint: each train's summary fits in four lines, one per item, th
 - **Following my train stop by stop** reads the saved train and the get-on stop.
 - **Ticket purchase** (the operator's existing flow, Trenitalia references 13 to 18) is a second way into the set-up: it hands over the train and the two stops (R6).
 - **The commuter's pass** (the operator's existing account) hands over its two stations (R1).
-- **The home** shows the "I miei treni" card ("Warned about my own train", R9). With no train saved, the card says "Aggiungi il treno che prendi ogni giorno" and its button "Aggiungi un treno" opens step 1; the saved trains are listed in Infomobilità under the "I miei treni" chip, the first chip.
+- **The home** shows the "Treni salvati" card ("Warned about my own train", R9). With no train saved, the card says "Aggiungi il treno che prendi ogni giorno" and its button "Aggiungi un treno" opens step 1; the saved trains are listed on the page "Treni salvati", which takes the place of Infomobilità in the bottom bar (author's decision, 2026-12-17).
 
 # Part B · Traceability
 
@@ -140,6 +143,7 @@ Why they share this behaviour: both need the app to know which train is "my own 
 | R4 | F1 | TP 10 | F1 "office-day commuter": the train is not taken every day; author's decision 2026-11-25 | `[weak]` |
 | R5 | none | none | Author's decision 2026-11-25: a usual train matters only for a period of the commuter's life | no story asks for it |
 | R6 | F8, F1 | TP 12 | Author's decision 2026-12-02, taken while adding the Trenitalia purchase flow to the prototype: the commuter names the train and the stops once, when buying, instead of typing the number again | `[weak]` no participant was asked |
+| R7 | none | none | Author's decision 2026-12-17: "Modifica" is on the "Treni seguiti" card of the Trenitalia app, and a limit or the days can change | no story asks for it |
 
 ## Verifiability pass
 
@@ -153,6 +157,7 @@ Why they share this behaviour: both need the app to know which train is "my own 
 | R4 | A commuter who forgets a day is not warned on that day. | Nothing: the summary lists the saved days. | Nothing. | `[note]` |
 | R5 | A commuter who removes a train by mistake loses its limit and days. | An undo; the confirmation is the only guard. | Nothing. | `[note]` |
 | R6 | A commuter who buys a ticket for a one-off trip turns on warnings for a train they do not take every day. | Whether to offer it on every purchase or only on trains bought more than once. | Nothing. | `[note]` |
+| R7 | A commuter lowers the limit while the train is late today: a warning may be due at once. | Whether a changed limit applies to today's trip or from the next one. | In the prototype it applies at once. | `[note]` |
 
 ## Assumptions and open questions
 

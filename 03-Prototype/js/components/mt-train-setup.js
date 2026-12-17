@@ -24,6 +24,7 @@ const changes = (from, to) => store.data.trains.flatMap(t => {
 
 class MtTrainSetup extends HTMLElement {
   train = null; // the train found, not yet saved
+  editing = false; // true while changing a saved train
 
   connectedCallback() {
     const t = key => store.text(key);
@@ -96,6 +97,17 @@ class MtTrainSetup extends HTMLElement {
   // still sets the limit and the days. Focus goes to the limit, or to the message when already saved.
   set preset({ number, from, to }) {
     this.choose(store.data.trains.find(t => t.number === number), from, to);
+  }
+
+  // A saved train to change: the same form without the search, with its stops, limit and days filled in.
+  edit(saved) {
+    this.editing = true;
+    this.form.classList.add('editing');
+    this.querySelector('h2').textContent = store.text('editTrainLabel', saved);
+    this.preset = saved;
+    this.form.limit.value = saved.limit;
+    this.showLimit();
+    for (const box of this.form.querySelectorAll('[name=days]')) box.checked = saved.days.includes(box.value);
   }
 
   // A train picked with its two stops (purchase, route or pass): the commuter still sets the limit and the days.
@@ -183,7 +195,7 @@ class MtTrainSetup extends HTMLElement {
     const message = this.querySelector('.number-message');
     const number = found.number;
     this.reset();
-    if (store.saved.some(t => t.number === number)) {
+    if (!this.editing && store.saved.some(t => t.number === number)) {
       message.textContent = store.text('alreadySaved', { number });
       return false;
     }

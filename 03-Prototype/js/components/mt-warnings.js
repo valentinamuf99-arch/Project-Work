@@ -1,15 +1,15 @@
 import { store } from '../store.js';
 
 // The lines of one warning: the "Updated" mark, the first line, the rest, and when it was sent.
-export function card(w) {
+function card(w) {
   const { mark, first, rest } = store.warningLines(w);
   return `${mark ? `<p class="mark">${mark}</p>` : ''}<p class="first">${first}</p>
     ${rest.map(l => `<p>${l}</p>`).join('')}<p class="sent">${store.text('warnSentAt', { time: w.at })}</p>`;
 }
 
 // Spec 03: trains first, then other means of transport; "Buy ticket" only where a ticket is sold.
-// toggle: in the warning card the ways stay folded under "Vedi alternative", so the card keeps only the main facts (2026-12-10).
-export function ways({ trains, others }, toggle = false, open = !toggle) {
+// The ways stay folded under "Vedi alternative", so the card keeps only the main facts (2026-12-10).
+function ways({ trains, others }, open) {
   const t = (key, values) => store.text(key, values);
   // Train rows are cards; no vehicle picture, since a bus or a taxi has none.
   const row = (text, ticket, train) => `<li class="${train ? 'train' : ''}"><span>${text}</span>${ticket ? `<button type="button" class="buy"
@@ -21,20 +21,29 @@ export function ways({ trains, others }, toggle = false, open = !toggle) {
   if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
   items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), o.ticket && { ...o, means: o.name })));
   if (!items.length) items.push(row(t('wayNothing')));
-  return `<details class="ways${toggle ? ' toggle' : ''}"${open ? ' open' : ''}><summary>${t(toggle ? 'waysShow' : 'waysTitle')}</summary><ul>${items.join('')}</ul></details>`;
+  return `<details class="ways"${open ? ' open' : ''}><summary>${t('waysShow')}</summary><ul>${items.join('')}</ul></details>`;
 }
 
-// Spec 02: warnings sent unasked, newest first. Only warnings that arrive while the clock moves are announced (spec 00, R12).
+// Spec 02: warnings sent unasked, newest first: the Avvisi page, over the app, opened from the bell,
+// a push or a train's chip (author's decision, 2026-12-17). Attribute: open; closed, only the announcements stay.
+// Sends "warnings-closed", "open-train" and "buy-ticket". Only warnings that arrive while the clock moves are announced (spec 00, R12).
 class MtWarnings extends HTMLElement {
   shown = 0;
 
   connectedCallback() {
     this.innerHTML = `
       <div class="announce" role="alert"></div>
-      <section aria-labelledby="mt-warnings-title" hidden>
-        <h2 id="mt-warnings-title" tabindex="-1">${store.text('warningsTitle')}</h2>
+      <section class="page" role="dialog" aria-modal="true" aria-labelledby="mt-warnings-title">
+        <header class="top">
+          <h2 id="mt-warnings-title" tabindex="-1">${store.text('warningsTitle')}</h2>
+          <button type="button" class="close" aria-label="${store.text('warningsClose')}"><img src="assets/icons/close-white.svg" alt="" width="32" height="32"></button>
+        </header>
         <ol></ol>
+        <p class="none">${store.text('warningsNone')}</p>
       </section>`;
+    const close = () => this.dispatchEvent(new CustomEvent('warnings-closed', { bubbles: true }));
+    this.querySelector('.close').addEventListener('click', close);
+    this.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     this.addEventListener('click', e => {
       const number = e.target.closest('[data-train]')?.dataset.train;
       if (number) this.dispatchEvent(new CustomEvent('open-train', { bubbles: true, detail: number }));
@@ -54,18 +63,19 @@ class MtWarnings extends HTMLElement {
     const announce = this.querySelector('.announce');
     announce.textContent = moved ? warnings.slice(this.shown).map(w => { const { mark, first, rest } = store.warningLines(w); return [mark, first, ...rest].filter(Boolean).join(' '); }).join(' ') : '';
     this.shown = warnings.length;
-    this.querySelector('section').hidden = !warnings.length;
+    this.querySelector('.none').hidden = !!warnings.length;
     // One card per train (option C, 2026-12-09): its newest warning, a notice only when there is nothing else,
-    // with the other ways under it; the older ones fold under "N earlier updates". The full history is in the notifications.
+    // with the other ways under it; the older ones fold under "N earlier updates".
     const opened = new Set([...this.querySelectorAll('[data-number] > .ways[open]')].map(d => d.parentElement.dataset.number));
     const byTrain = new Map();
     for (const w of warnings.slice().reverse()) byTrain.set(w.number, [...(byTrain.get(w.number) ?? []), w]);
     this.querySelector('ol').innerHTML = [...byTrain.values()].map(list => {
       const main = list.find(w => w.kind !== 'notice') ?? list[0];
       const earlier = list.filter(w => w !== main);
-      return `<li class="${main.kind}" data-number="${main.number}">
+      return `<li class="${main.kind}" data-number="${main.number}" tabindex="-1">
+        <p class="number"><span class="brand">${store.text('buyRegionale')}</span> ${main.number}</p>
         ${card(main)}
-        ${main.ways ? ways(main.ways, true, opened.has(main.number)) : ''}
+        ${main.ways ? ways(main.ways, opened.has(main.number)) : ''}
         ${earlier.length ? `<details class="earlier"><summary>${store.text(earlier.length === 1 ? 'earlierOne' : 'earlierMany', { count: earlier.length })}</summary>
           <ol>${earlier.map(w => `<li class="${w.kind}">${card(w)}</li>`).join('')}</ol></details>` : ''}
         <button type="button" data-train="${main.number}">${store.text('seeTrain')}</button>

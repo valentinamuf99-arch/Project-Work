@@ -22,13 +22,6 @@
     25,
     30
   ],
-  "headerTabs": [
-    "I miei treni",
-    "N. treno",
-    "Partenze",
-    "Da/A"
-  ],
-  "currentHeaderTab": "I miei treni",
   "tabBar": [
     {
       "label": "Home",
@@ -45,7 +38,7 @@
       "view": "buy"
     },
     {
-      "label": "Infomobilità",
+      "label": "Treni salvati",
       "icon": "assets/icons/tab-infomobility.svg",
       "view": "info"
     },

@@ -27,10 +27,10 @@ class MtApp extends HTMLElement {
         <div class="screen">
           <mt-buy></mt-buy>
           <mt-header hidden></mt-header>
-          <main hidden><mt-warnings></mt-warnings><mt-my-trains></mt-my-trains></main>
+          <main hidden><mt-my-trains></mt-my-trains></main>
         </div>
         <mt-tab-bar></mt-tab-bar>
-        <mt-notifications hidden></mt-notifications>
+        <mt-warnings></mt-warnings>
         <mt-ticket hidden></mt-ticket>
         <div class="other-app" role="img" aria-label="${store.text('otherApp')}" hidden>
           <ul class="home">${app.homeApps.map(homeIcon).join('')}</ul>
@@ -41,11 +41,11 @@ class MtApp extends HTMLElement {
     this.toggleFacilitator();
     addEventListener('hashchange', this.toggleFacilitator);
     this.addEventListener('open-train', this.openTrain);
-    this.addEventListener('push-opened', this.openWarning);
+    this.addEventListener('push-opened', this.openWarnings);
     this.addEventListener('buy-ticket', this.openTicket);
     this.addEventListener('ticket-closed', this.closeTicket);
-    this.addEventListener('open-notifications', () => this.openNotifications());
-    this.addEventListener('notifications-closed', this.closeNotifications);
+    this.addEventListener('open-warnings', this.openWarnings);
+    this.addEventListener('warnings-closed', () => this.closeWarnings());
     this.addEventListener('tab-selected', e => this.show(e.detail));
     this.addEventListener('buy-step-changed', this.syncView);
     this.addEventListener('follow-train', this.followTrain);
@@ -61,11 +61,26 @@ class MtApp extends HTMLElement {
     const on = store.elsewhere;
     this.querySelector('.phone').classList.toggle('elsewhere', on);
     this.querySelector('.other-app').hidden = !on;
-    for (const part of this.querySelectorAll('mt-tab-bar, mt-ticket, mt-notifications')) part.inert = on;
-    this.querySelector('.screen').inert = on || this.querySelector('mt-ticket').hasAttribute('open');
+    this.querySelector('mt-ticket').inert = on;
+    this.cover();
+    this.readShown();
   };
 
-  // Bottom bar: Home and Buy open the purchase flow, Infomobility the followed trains.
+  // What lies under the Avvisi page, the ticket or another app cannot be reached.
+  cover() {
+    const on = store.elsewhere, ticket = this.querySelector('mt-ticket').hasAttribute('open');
+    const page = this.querySelector('mt-warnings');
+    const panel = page.querySelector('.page'); // missing at start, before mt-warnings is registered
+    if (panel) panel.inert = on || ticket; // not the whole element: its announcements must be heard
+    for (const part of this.querySelectorAll('.screen, mt-tab-bar')) part.inert = on || ticket || page.hasAttribute('open');
+  }
+
+  // Warnings on screen are read, also one that arrives while the Avvisi page is open.
+  readShown() {
+    if (this.querySelector('mt-warnings').hasAttribute('open') && !store.elsewhere && store.unread()) store.readAll();
+  }
+
+  // Bottom bar: Home and Buy open the purchase flow, Treni salvati the saved trains.
   show(view) {
     this.view = view;
     if (view !== 'info') this.querySelector('mt-buy').setAttribute('step', view === 'home' ? 'home' : 'search');
@@ -92,8 +107,8 @@ class MtApp extends HTMLElement {
 
   // From a warning to the same train (spec 02, R3).
   openTrain = e => {
-    if (this.querySelector('mt-notifications').hasAttribute('open')) this.closeNotifications(false);
-    if (this.view !== 'info') this.show('info');
+    this.closeWarnings(false);
+    this.show('info');
     const summary = this.querySelector(`mt-train-summary[number="${e.detail}"]`);
     summary?.setAttribute('open', '');
     summary?.querySelector('mt-train-status')?.focus();
@@ -104,44 +119,35 @@ class MtApp extends HTMLElement {
     this.opener = document.activeElement;
     const ticket = this.querySelector('mt-ticket');
     for (const [name, value] of Object.entries(e.detail)) ticket.setAttribute(name, value);
-    this.querySelector('.screen').inert = true;
     ticket.setAttribute('open', '');
+    this.cover();
   };
 
   closeTicket = () => {
     this.querySelector('mt-ticket').removeAttribute('open');
-    this.querySelector('.screen').inert = this.querySelector('mt-notifications').hasAttribute('open');
+    this.cover();
     this.opener?.focus();
   };
 
-  // From the push banner (in the app or from another app) to Infomobilità, where the warning cards sit at the top:
-  // the card has more than the notification sheet (author's decision, 2026-12-11, replacing the notifications).
-  openWarning = () => {
+  // From the push banner (in the app or from another app), the bell or a train's chip: the Avvisi page covers the app
+  // until closed (author's decision, 2026-12-17). With a train, to its card.
+  openWarnings = e => {
+    const page = this.querySelector('mt-warnings');
+    if (!page.hasAttribute('open')) this.warningsOpener = document.activeElement;
+    page.setAttribute('open', '');
     if (store.elsewhere) store.setElsewhere(false);
-    this.closeNotifications(false);
-    if (this.view !== 'info') this.show('info');
-    this.querySelector('.screen').scrollTop = 0;
-    this.querySelector('mt-warnings h2')?.focus({ preventScroll: true });
-    const newest = store.warnings().at(-1); // warnings() is oldest first
-    if (newest) store.markRead(newest);
+    this.cover();
+    this.readShown();
+    page.querySelector('.page').scrollTop = 0;
+    const card = e.detail && page.querySelector(`li[data-number="${e.detail}"]`);
+    (card || page.querySelector('h2')).focus();
   };
 
-  // The notifications cover the app until closed; focus goes back to what opened them.
-  openNotifications() {
-    const panel = this.querySelector('mt-notifications');
-    if (!panel.hasAttribute('open')) {
-      this.notifOpener = document.activeElement;
-      panel.setAttribute('open', '');
-      this.querySelector('.screen').inert = true;
-    }
-    return panel;
+  closeWarnings(refocus = true) {
+    this.querySelector('mt-warnings').removeAttribute('open');
+    this.cover();
+    if (refocus) this.warningsOpener?.focus(); // false: something else takes the focus
   }
-
-  closeNotifications = (refocus = true) => {
-    this.querySelector('mt-notifications').removeAttribute('open');
-    this.querySelector('.screen').inert = false;
-    if (refocus !== false) this.notifOpener?.focus(); // false: something else takes the focus
-  };
 
   disconnectedCallback() {
     removeEventListener('hashchange', this.toggleFacilitator);

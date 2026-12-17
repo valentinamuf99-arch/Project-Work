@@ -1,7 +1,7 @@
 import { store } from '../store.js';
 
 // The Trenitalia bottom bar. Items with a "view" in app.json are buttons (Home and Buy open the
-// purchase flow, Infomobility the followed trains); the others are not links.
+// purchase flow, Treni salvati the saved trains); the others are not links.
 // Attribute: current (the view shown). Sends "tab-selected" (detail: the item's view).
 class MtTabBar extends HTMLElement {
   static observedAttributes = ['current'];

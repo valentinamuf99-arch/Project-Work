@@ -71,6 +71,7 @@ class MtTrainSetup extends HTMLElement {
             <div class="ticks" aria-hidden="true">${opts.map(m => `<span>${m}</span>`).join('')}</div>
           </div>
           <fieldset><legend>${t('daysLabel')}</legend><div class="days"></div></fieldset>
+          <p class="note">${t('whenWarned')}</p>
           <p class="save-message" role="alert"></p>
           <button type="submit" name="save">${t('save')}</button>
         </div>

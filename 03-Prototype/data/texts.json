@@ -67,6 +67,7 @@
   "limitMissing": "Indica il ritardo che cambierebbe i tuoi piani, in minuti interi (1 o più).",
   "daysLabel": "Giorni in cui prendi questo treno",
   "daysMissing": "Scegli almeno un giorno.",
+  "whenWarned": "Ti avvisiamo appena Trenitalia segnala il ritardo: può succedere anche pochi minuti prima della partenza.",
   "save": "Salva il treno",
   "cancel": "Annulla",
   "limitMeaning": "Riceverai un avviso quando questo treno avrà {minutes} minuti di ritardo o più, o sarà cancellato.",

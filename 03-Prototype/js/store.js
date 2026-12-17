@@ -2,7 +2,7 @@
 // Components read from it and change it only through its methods.
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 export const toMinutes = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
-const toTime = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+export const toTime = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 // A cancellation touches the trip a..b (stop indexes) when it is whole, or its part overlaps it (spec 04, R4).
 const cancels = (e, stops, a, b) => {
@@ -194,15 +194,14 @@ class Store extends EventTarget {
     return out.sort((a, b) => toMinutes(a.at) - toMinutes(b.at));
   }
 
-  // Spec 03, R1: the next ways from the get-on to the get-off stop at a given minute.
-  // Trains: the first to leave and the first to arrive (one entry when they are the same), ranked on
-  // scheduled time plus known delay. Then the next of each other means of transport (times made up).
-  ways(saved, at) {
+  // The trains of the day from the get-on to the get-off stop that leave from a given minute on, cancelled ones left out,
+  // with the running state known at another minute (the same one, if not given).
+  trainsFrom(saved, at, known = at) {
     const trains = [];
     for (const t of this.data.trains) {
       const a = t.stops.findIndex(s => s.stop === saved.from), b = t.stops.findIndex(s => s.stop === saved.to);
       if (!t.days.includes(this.now.day) || a < 0 || b <= a) continue;
-      const state = this.stateOf(t.number, at);
+      const state = this.stateOf(t.number, known);
       if (cancels(state, t.stops, a, b)) continue;
       const leaves = toMinutes(t.stops[a].depart) + (state?.delay ?? 0);
       if (leaves < at) continue; // already left
@@ -212,6 +211,14 @@ class Store extends EventTarget {
         leaves, arrives: toMinutes(t.stops[b].arrive) + (state?.delay ?? 0),
       });
     }
+    return trains;
+  }
+
+  // Spec 03, R1: the next ways from the get-on to the get-off stop at a given minute.
+  // Trains: the first to leave and the first to arrive (one entry when they are the same), ranked on
+  // scheduled time plus known delay. Then the next of each other means of transport (times made up).
+  ways(saved, at) {
+    const trains = this.trainsFrom(saved, at);
     const first = key => trains.reduce((best, t) => (!best || t[key] < best[key] ? t : best), null);
     const leaves = first('leaves'), arrives = first('arrives');
     const shown = !trains.length ? []

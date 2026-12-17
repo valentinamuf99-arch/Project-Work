@@ -1,4 +1,4 @@
-import { store, toMinutes } from '../store.js';
+import { store, toMinutes, toTime } from '../store.js';
 
 // The lines of one warning: the "Updated" mark, the first line, the rest, and when it was sent.
 function card(w) {
@@ -11,34 +11,44 @@ function card(w) {
 const departure = number => store.data.trains.find(t => t.number === number).stops
   .find(s => s.stop === store.saved.find(x => x.number === number).from).depart;
 const ticketChangeable = number => store.minutes < toMinutes(departure(number));
+// The app sells a train's ticket until five minutes before its scheduled departure, however late the train is (R7).
+const saleEnds = w => toMinutes(w.depart) - 5;
+const onSale = w => store.minutes <= saleEnds(w);
 
 // Spec 03: trains first, then other means of transport, each with whether the commuter's pass or ticket is valid on it (R6)
 // and one action at most: nothing where it is valid, "Cambia orario" for a ticket on another train, "Acquista il
 // biglietto" where one must be bought; a taxi, which has no departure time, has "Chiama un taxi" (R5).
 // The ways stay folded under "Vedi alternative", so the card keeps only the main facts (2026-12-10).
 // A single ticket (Trenitalia rules read on 2026-12-17): its time can be changed until the scheduled departure of its
-// train; after that it is valid as it is on the first train that leaves.
+// train; after that it is valid as it is on the first train that leaves, and stays invalid on the later ones once that has gone.
+// The ways are the ones that can still be taken now, not those found when the warning was sent (R1, 2026-12-17).
 // number: the saved train the ways replace.
-function ways({ trains, others }, open, number) {
+function ways(open, number) {
   const t = (key, values) => store.text(key, values);
   const saved = store.saved.find(s => s.number === number);
+  const { trains, others } = store.ways(saved, store.minutes);
   const ticket = store.holds === 'ticket';
   const pass = !ticket && store.passCovers(saved.from, saved.to); // a pass for another route is never mentioned
   const depart = departure(number);
   const changeable = ticketChangeable(number);
-  const first = Math.min(...trains.filter(w => !w.own && w.leaves >= store.minutes).map(w => w.leaves));
+  const first = Math.min(...store.trainsFrom(saved, toMinutes(depart), store.minutes).filter(w => !w.own).map(w => w.leaves));
   // kind: "yes" (tick), "no" (triangle: something must be bought) or none.
   const note = (key, kind = '', values) => `<span class="valid ${kind}">${kind === 'no' ? '<img src="assets/icons/warning.svg" alt="" width="16" height="16">' : ''}${t(key, values)}</span>`;
   const action = (key, o, current = '') => `<button type="button" class="buy" data-from="${o.from}" data-to="${o.to}"
     data-depart="${o.depart ?? ''}" data-means="${o.means}" data-current="${current}" aria-label="${t(`${key}Label`, o)}">${t(key)}</button>`;
   // No vehicle picture, since a bus or a taxi has none.
   const row = (text, rest = '', train) => `<li class="${train ? 'train' : ''}"><span>${text}</span>${rest}</li>`;
+  // why: the note that says why a ticket must be bought, if any. Once the app stops selling it, the card readers in the
+  // station still do (R7).
+  const buy = (w, o, why = '') => onSale(w)
+    ? `${why}${action('buyTicket', o)}<span class="until">${t('buyUntil', { time: toTime(saleEnds(w)) })}</span>`
+    : `${note('saleClosed', 'no')}<span class="pay">${t('payAtStation')}</span>`;
   const onTrain = w => {
     const o = { ...w, means: t('ticketMeansTrain', w) };
     if (pass) return note('validPass', 'yes');
     if (ticket && changeable && !w.own) return note('changeBy', '', { depart }) + action('changeTicket', o, t('ticketCurrentValue', { number, depart }));
-    if (ticket) return w.own || w.leaves === first ? note('validTicket', 'yes') : note('firstTrainOnly', 'no') + action('buyTicket', o);
-    return w.own ? '' : action('buyTicket', o);
+    if (ticket) return w.own || w.leaves === first ? note('validTicket', 'yes') : buy(w, o, note('firstTrainOnly', 'no'));
+    return w.own ? '' : buy(w, o);
   };
   const onOther = o => !o.depart ? action('callTaxi', { ...o, means: o.name })
     : (ticket ? note('invalidTicket', 'no') : pass ? note('invalidPass', 'no') : '') + (o.ticket ? action('buyTicket', { ...o, means: o.name }) : '');
@@ -84,9 +94,13 @@ class MtWarnings extends HTMLElement {
     const warnings = store.warnings();
     const moved = e?.detail === 'clock' || e?.detail === 'running';
     const fresh = !moved || warnings.length !== this.shown;
-    const tickets = store.saved.map(s => ticketChangeable(s.number)).join();
-    if (!fresh && tickets === this.tickets) return; // nothing new
-    this.tickets = tickets;
+    // The ways and what they say about tickets also change with the time alone.
+    const now = JSON.stringify(store.saved.map(s => {
+      const w = store.ways(s, store.minutes);
+      return [ticketChangeable(s.number), w, w.trains.map(onSale)];
+    }));
+    if (!fresh && now === this.now) return; // nothing new
+    this.now = now;
     if (fresh) this.querySelector('.announce').textContent = moved ? warnings.slice(this.shown).map(w => { const { mark, first, rest } = store.warningLines(w); return [mark, first, ...rest].filter(Boolean).join(' '); }).join(' ') : '';
     this.shown = warnings.length;
     this.querySelector('.none').hidden = !!warnings.length;
@@ -104,7 +118,7 @@ class MtWarnings extends HTMLElement {
       return `<li class="${main.kind}" data-number="${main.number}" tabindex="-1">
         <p class="number"><span class="brand">${store.text('buyRegionale')}</span> ${main.number}</p>
         ${card(main)}
-        ${main.ways ? ways(main.ways, opened(main.number, 'ways'), main.number) : ''}
+        ${main.ways ? ways(opened(main.number, 'ways'), main.number) : ''}
         ${gone(main.number) ? '' : `<details class="where"${opened(main.number, 'where') ? ' open' : ''}><summary>${store.text('seeTrain')}</summary>
           <mt-train-status number="${main.number}"></mt-train-status></details>`}
         ${earlier.length ? `<details class="earlier"><summary>${store.text(earlier.length === 1 ? 'earlierOne' : 'earlierMany', { count: earlier.length })}</summary>

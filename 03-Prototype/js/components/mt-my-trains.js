@@ -22,19 +22,31 @@ class MtMyTrains extends HTMLElement {
   onSaved = e => {
     store.saveTrain(e.detail);
     const confirm = this.querySelector('.confirm');
-    confirm.textContent = store.text('limitMeaning', { number: e.detail.number, minutes: e.detail.limit });
+    this.snack(store.text('limitMeaning', { number: e.detail.number, minutes: e.detail.limit }), store.text('trainSaved', e.detail));
     if (this.fromBuy) confirm.insertAdjacentHTML('afterend', `<button type="button" class="back-to-buy">${store.text('backToBuy')}</button>`);
     this.fromBuy = false;
-    confirm.focus();
   };
+
+  // Snackbar (author's decision, 2026-12-18): shown over the page for a few seconds, then gone.
+  // shortcut: focus goes to it and is lost when it hides; the work on accessibility will place it.
+  // With a title it is a success (a train saved): green, with a tick.
+  snack(text, title) {
+    const confirm = this.querySelector('.confirm');
+    confirm.classList.toggle('success', Boolean(title));
+    confirm.innerHTML = title ? '<b></b><span></span>' : '<span></span>';
+    if (title) confirm.querySelector('b').textContent = title;
+    confirm.querySelector('span').textContent = text;
+    confirm.focus({ preventScroll: true });
+    clearTimeout(this.snackTimer);
+    this.snackTimer = setTimeout(() => { confirm.replaceChildren(); confirm.classList.remove('success'); }, store.data.app.snackSeconds * 1000);
+  }
 
   // Focus goes to the message, or to the set-up when no train is left, so it is not lost with the removed card.
   onRemoved = e => {
     store.removeTrain(e.detail);
     const confirm = this.querySelector('.confirm');
     if (!confirm) return this.querySelector('mt-train-setup input').focus();
-    confirm.textContent = store.text('trainRemoved', { number: e.detail });
-    confirm.focus();
+    this.snack(store.text('trainRemoved', { number: e.detail }));
   };
 
   onCancelled = () => { this.fromBuy = false; this.adding = false; this.render(); this.querySelector('.add').focus(); };
@@ -67,8 +79,8 @@ class MtMyTrains extends HTMLElement {
   render() {
     const saved = store.saved;
     const list = saved.length ? `
-      <p class="note">${store.text('myTrainsNote')}</p>
-      <p class="confirm" tabindex="-1"></p>
+      <p class="subtitle">${store.text('myTrainsNote')}</p>
+      <p class="confirm" role="status" tabindex="-1"></p>
       <ul>${saved.map(t => `<li><mt-train-summary number="${t.number}"></mt-train-summary></li>`).join('')}</ul>` : '';
     const action = this.adding || !saved.length
       ? '<mt-train-setup></mt-train-setup>'

@@ -47,6 +47,7 @@ body, h1, h2, h3, p, ul, ol { margin: 0; }
   --color-border-strong: #8a9099;   /* inputs and secondary buttons: 3:1 on white */
   --color-error: #a4161a;           /* over the limit, cancelled */
   --color-error-soft: #fff5f6;
+  --color-success: #1b6b2e;
   --color-warning: #f5a623;         /* under the limit */
   --color-warning-soft: #fdefd3;
   --color-info-soft: #eaf0fb;

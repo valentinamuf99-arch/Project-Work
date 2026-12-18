@@ -55,6 +55,7 @@ class MtTrainSetup extends HTMLElement {
           </div>
         </div>
         <div class="choices" role="status"></div>
+        <button type="button" class="back-to-list" hidden><img src="assets/icons/chevron-right.svg" alt="" width="20" height="20">${t('changeTrain')}</button>
         <div class="number-message" role="status"></div>
         <div class="details" hidden>
           <h3>${t('routeTitle')}</h3>
@@ -90,6 +91,7 @@ class MtTrainSetup extends HTMLElement {
       if (e.target.name === 'way') return this.switchWay();
       if (e.target.name === 'from' || e.target.name === 'to') this.checkStops();
     });
+    this.querySelector('.back-to-list').addEventListener('click', this.backToList);
     this.querySelector('.cancel')?.addEventListener('click', () =>
       this.dispatchEvent(new CustomEvent('setup-cancelled', { bubbles: true })));
   }
@@ -124,8 +126,22 @@ class MtTrainSetup extends HTMLElement {
     this.form.from.value = index(from);
     this.form.to.value = index(to);
     this.checkStops();
-    this.form.limit.focus();
+    // The chosen train on a page of its own (author's decision, 2026-12-18): the search and a long list would hide it.
+    this.form.classList.add('picked');
+    this.querySelector('.back-to-list').hidden = this.editing;
+    this.closest('.screen')?.scrollTo(0, 0);
+    scrollTo(0, 0); // on a narrow screen the page scrolls, not the phone's box
+    this.form.limit.focus({ preventScroll: true });
   }
+
+  // Back from the chosen train to the list it came from (route or pass), with that train in focus.
+  backToList = () => {
+    const number = this.train.number, f = this.form;
+    if (f.way.value === 'pass') this.list(store.data.app.pass.from, store.data.app.pass.to);
+    else if (f.way.value === 'route') this.list(f.routeFrom.value, f.routeTo.value);
+    else this.reset();
+    (this.querySelector(`.choices [data-number="${number}"]`) ?? f.querySelector('h2')).focus();
+  };
 
   // Route, pass or number: show only the chosen way and start again from no train.
   switchWay() {
@@ -138,6 +154,8 @@ class MtTrainSetup extends HTMLElement {
 
   reset() {
     this.train = null;
+    this.form.classList.remove('picked');
+    this.querySelector('.back-to-list').hidden = true;
     this.querySelector('.details').hidden = true;
     const message = this.querySelector('.number-message');
     message.classList.remove('found');

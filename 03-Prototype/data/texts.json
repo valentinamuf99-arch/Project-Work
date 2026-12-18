@@ -33,6 +33,8 @@
   "routeFromLabel": "Da",
   "routeToLabel": "A",
   "showTrains": "Mostra i treni",
+  "changeTrain": "Cambia treno",
+  "trainSaved": "Treno {number} salvato",
   "passValue": "Il tuo {name}: {from} → {to}",
   "trainsOnRoute": "Treni da {from} a {to}",
   "noTrainsOnRoute": "Nessun treno va da {from} a {to}, nemmeno con un cambio.",

@@ -313,11 +313,24 @@ mt-facilitator section + section { margin-block-start: var(--space-3); padding-b
 mt-facilitator .trains { width: 100%; padding-inline-start: var(--space-3); font-size: 0.875rem; display: grid; gap: var(--space-1); }
 
 /* ---------- My trains (spec 01) ---------- */
-mt-my-trains { display: block; }
-mt-my-trains .note { margin-block-end: var(--space-3); color: var(--color-muted); font-size: var(--font-size-small); }
-mt-my-trains ul { list-style: none; padding: 0; display: grid; gap: var(--space-3); margin-block-end: var(--space-3); }
-mt-my-trains .confirm:not(:empty) { margin-block-end: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-info-soft); }
+mt-my-trains { display: flex; flex-direction: column; }
+/* Treni salvati fills the screen, so "Ricevi avvisi su un altro treno" sits at the bottom, just above the tab bar. */
+mt-app .phone[data-view="info"] .screen { display: flex; flex-direction: column; }
+mt-app .phone[data-view="info"] .screen > main { flex: 1; }
+mt-my-trains .add { margin-block-start: auto; }
+mt-my-trains .subtitle { margin-block-end: var(--space-4); font-size: 1.0625rem; line-height: 1.4; color: var(--color-text); }
+mt-my-trains ul { list-style: none; padding: 0; display: grid; gap: var(--space-3); margin-block-end: var(--space-5); }
+/* Snackbar: over the page, above the tab bar, like the push it sits in the phone's frame on a wide screen. */
+mt-my-trains .confirm { position: fixed; z-index: 2; bottom: calc(var(--space-3) + 64px); inset-inline: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-accent-dark); color: var(--color-on-accent); box-shadow: var(--push-shadow); animation: mt-snack-in 0.3s ease-out; }
+@keyframes mt-snack-in { from { transform: translateY(40%); opacity: 0; } }
+mt-my-trains .confirm:empty { display: none; }
+mt-my-trains .confirm.success:not(:empty) { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); background: var(--color-success); }
+mt-my-trains .confirm.success::before { content: "✓"; grid-row: span 2; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+@media (min-width: 500px) { mt-my-trains .confirm { position: absolute; } }
+@media (prefers-reduced-motion: reduce) { mt-my-trains .confirm { animation: none; } }
 mt-my-trains :is(.add, .back-to-buy) { width: 100%; }
+/* Same look as "Aggiungi un treno" on the home card. */
+mt-my-trains .add { border: 0; background: linear-gradient(90deg, var(--color-cta-start), var(--color-cta-end)); color: var(--color-on-cta); }
 mt-my-trains .back-to-buy { margin-block-end: var(--space-3); }
 
 /* Saved train: the Trenitalia "Treni seguiti" card, measured on the screenshot of 2026-12-17 (3x). */
@@ -351,6 +364,10 @@ mt-train-setup label, mt-train-setup legend { font-size: 0.875rem; color: var(--
 mt-train-setup .details { display: grid; gap: var(--space-2); }
 mt-train-setup .details[hidden] { display: none; }
 mt-train-setup form.editing :is(.way, .by, .choices, .number-message) { display: none; }
+mt-train-setup form.picked :is(.way, .by, .choices, .number-message) { display: none; }
+mt-train-setup .back-to-list { justify-self: start; display: flex; align-items: center; gap: var(--space-1); padding-inline: 0; border: 0; background: none; color: var(--color-accent); }
+mt-train-setup .back-to-list[hidden] { display: none; }
+mt-train-setup .back-to-list img { transform: scaleX(-1); }
 mt-train-setup .by { display: grid; gap: var(--space-2); }
 mt-train-setup .by[hidden] { display: none; }
 /* Route / Pass / Train no.: pills like the header tabs. */

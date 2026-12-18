@@ -3,7 +3,7 @@ import { store } from '../store.js';
 // One app on the fake home screen shown when the phone is in another app (decorative mock, data/app.json).
 const homeIcon = a => {
   const { app } = store.data, w = app.homeWeather;
-  if (a.widget) return `<li class="widget"><span class="tile"><b>${w.place}</b><span class="temp">${w.temp}</span>${w.note}</span>${a.label}</li>`;
+  if (a.widget) return `<li class="widget"><span class="tile"><b>${w.place} <svg class="loc" viewBox="0 0 10 10"><path d="M9.5.5 .5 4.3l4 1.2 1.2 4z" fill="currentColor"/></svg></b><span class="temp">${w.temp}</span><span class="cloud">☁️</span>${w.note}</span>${a.label}</li>`;
   const tile = a.trenitalia ? `<img class="tile" src="${app.icon}" alt="">` : `<span class="tile" style="background:${a.color}">${a.glyph}</span>`;
   return `<li>${tile}${a.label}</li>`;
 };
@@ -22,7 +22,8 @@ class MtApp extends HTMLElement {
     document.title = app.title;
     this.innerHTML = `
       <div class="phone">
-        <div class="status-bar" aria-hidden="true"><span class="time"></span></div>
+        <div class="status-bar" aria-hidden="true"><span class="time"></span>
+          <span class="sys"><svg viewBox="0 0 18 12" width="18"><g fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></g></svg>4G<svg viewBox="0 0 27 13" width="27"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" opacity=".4"/></svg></span></div>
         <mt-push></mt-push>
         <div class="screen">
           <mt-buy></mt-buy>

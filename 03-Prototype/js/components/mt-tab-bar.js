@@ -10,7 +10,7 @@ class MtTabBar extends HTMLElement {
     this.innerHTML = `
       <nav aria-label="${store.text('tabBarLabel')}"><ul>${store.data.app.tabBar.map(item => {
         const inner = `<img src="${item.icon}" alt="" width="24" height="24">${item.label}`;
-        return `<li>${item.view ? `<button type="button" data-view="${item.view}">${inner}</button>` : `<span>${inner}</span>`}</li>`;
+        return `<li>${item.view ? `<button type="button" data-view="${item.view}" data-icon="${item.icon}" data-icon-active="${item.iconActive ?? item.icon}">${inner}</button>` : `<span>${inner}</span>`}</li>`;
       }).join('')}
       </ul></nav>`;
     this.addEventListener('click', e => {
@@ -22,8 +22,9 @@ class MtTabBar extends HTMLElement {
 
   attributeChangedCallback() {
     for (const b of this.querySelectorAll('button')) {
-      if (b.dataset.view === this.getAttribute('current')) b.setAttribute('aria-current', 'page');
-      else b.removeAttribute('aria-current');
+      const on = b.dataset.view === this.getAttribute('current');
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      b.querySelector('img').src = on ? b.dataset.iconActive : b.dataset.icon; // Trenitalia: the active icon is filled
     }
   }
 }

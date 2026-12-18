@@ -69,13 +69,14 @@ body, h1, h2, h3, p, ul, ol { margin: 0; }
   --color-on-push-muted: rgb(255 255 255 / 0.7);
   --push-radius: 22px;
   /* Fake phone home screen (facilitator: phone in another app); not part of the Trenitalia style. */
-  --home-wallpaper: linear-gradient(180deg, #7da7e0 0%, #a9c6ee 45%, #6f8f6a 75%, #4a5e44 100%);
+  --home-wallpaper: radial-gradient(120% 60% at 30% 10%, #bfe0ff 0%, transparent 60%), linear-gradient(180deg, #3f8ee8 0%, #6fb1f2 40%, #a8d3f7 70%, #5b9ad9 100%);  /* iOS sky */
   --color-on-home: #fff;
-  --color-home-widget: #2c3144;
+  --color-home-widget: linear-gradient(180deg, #4a90e2 0%, #2f6cc0 100%);  /* iOS Weather widget */
   --color-home-glass: rgb(255 255 255 / 0.25);  /* search pill */
   --color-home-dock: rgb(255 255 255 / 0.3);
   --home-text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
-  --home-tile-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  --home-tile-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  --home-tile-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(0 0 0 / 0.08));  /* iOS icon gloss */
   --day-size: 38px;  /* seven day circles fit one row on a 393px phone; above the 24px WCAG 2.2 target */
   --push-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
   --space-1: 4px;

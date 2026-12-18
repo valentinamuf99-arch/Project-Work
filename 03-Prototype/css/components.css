@@ -55,7 +55,8 @@ mt-app :is(.screen > [hidden], mt-tab-bar[hidden]) { display: none; }
   mt-app .status-bar { display: flex; flex: none; align-items: center; height: var(--phone-status-height); padding-inline: 36px; font-weight: 600; background: var(--color-accent); color: var(--color-on-accent); }
   mt-app .screen { flex: 1; overflow-y: auto; }
   /* White status bar over the white search and date screens of the purchase flow. */
-  mt-app .status-bar { font-family: system-ui, -apple-system, sans-serif; font-size: 17px; }
+  mt-app .status-bar { justify-content: space-between; font-family: system-ui, -apple-system, sans-serif; font-size: 17px; }
+  mt-app .status-bar .sys { display: flex; align-items: center; gap: 6px; font-size: 15px; }
   mt-app .phone[data-view="search"] .status-bar { background: var(--color-bg); color: var(--color-text); }
   mt-app .phone[data-view="date"] .status-bar { background: var(--color-dim); }
   /* Home: the colour of the top of the photo, which starts just below. */
@@ -528,14 +529,19 @@ mt-app .other-app {
   color: var(--color-on-home); font-size: 0.75rem; text-shadow: var(--home-text-shadow);
 }
 mt-app .other-app[hidden] { display: none; }
-mt-app .other-app ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4) var(--space-2); }
-mt-app .other-app li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-mt-app .other-app .tile { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 14px; font-size: 2rem; text-shadow: none; box-shadow: var(--home-tile-shadow); }
+mt-app .other-app { font-family: system-ui, -apple-system, sans-serif; font-weight: 500; font-size: 12px; }
+mt-app .other-app ul { list-style: none; margin: 0; padding: 0 var(--space-2); display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px var(--space-2); }
+mt-app .other-app li { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+mt-app .other-app .tile { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; font-size: 2.1rem; text-shadow: none; box-shadow: var(--home-tile-shadow); background-image: var(--home-tile-sheen); }
 mt-app .other-app .widget { grid-column: span 2; grid-row: span 2; }
-mt-app .other-app .widget .tile { width: 100%; height: auto; flex: 1; place-items: start; align-content: start; padding: var(--space-3); border-radius: 22px; background: var(--color-home-widget); color: var(--color-on-home); font-size: 0.875rem; }
-mt-app .other-app .temp { font-size: 2.5rem; font-weight: 300; line-height: 1.1; }
-mt-app .other-app .search { align-self: center; margin-block-start: auto; padding: 4px var(--space-3); border-radius: 999px; background: var(--color-home-glass); backdrop-filter: blur(10px); }
-mt-app .other-app .dock { padding: var(--space-3) var(--space-2); border-radius: 30px; background: var(--color-home-dock); backdrop-filter: blur(20px); font-size: 0; } /* dock icons have no labels */
+mt-app .other-app .widget .tile { width: 100%; height: auto; flex: 1; place-items: start; align-content: start; padding: 14px; border-radius: 24px; background: var(--color-home-widget); color: var(--color-on-home); font-size: 13px; line-height: 1.25; }
+mt-app .other-app .widget b { display: flex; align-items: center; gap: 4px; font-weight: 600; }
+mt-app .other-app .loc { width: 9px; height: 9px; }
+mt-app .other-app .temp { font-size: 44px; font-weight: 300; line-height: 1.05; }
+mt-app .other-app .cloud { font-size: 16px; margin-block-start: 8px; }
+mt-app .other-app .search { align-self: center; margin-block-start: auto; padding: 6px 16px; border-radius: 999px; background: var(--color-home-glass); backdrop-filter: blur(10px); font-weight: 600; }
+mt-app .other-app .search::before { content: "⌕ "; }
+mt-app .other-app .dock { display: flex; justify-content: space-around; padding: 14px var(--space-3); border-radius: 34px; background: var(--color-home-dock); backdrop-filter: blur(20px); font-size: 0; } /* dock icons have no labels */
 /* The status bar sits on the wallpaper, as on a real home screen. */
 mt-app .phone.elsewhere .status-bar { position: relative; z-index: 2; background: transparent; color: var(--color-on-home); }
 @media (min-width: 500px) {

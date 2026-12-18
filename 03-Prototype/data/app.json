@@ -27,6 +27,7 @@
     {
       "label": "Home",
       "icon": "assets/icons/tab-home.svg",
+      "iconActive": "assets/icons/tab-home-active.svg",
       "view": "home"
     },
     {
@@ -41,6 +42,7 @@
     {
       "label": "Treni salvati",
       "icon": "assets/icons/tab-infomobility.svg",
+      "iconActive": "assets/icons/tab-infomobility-active.svg",
       "view": "info"
     },
     {
@@ -143,11 +145,6 @@
       "label": "Messaggi",
       "glyph": "💬",
       "color": "#34c759"
-    },
-    {
-      "label": "Musica",
-      "glyph": "🎵",
-      "color": "#ff375f"
     }
   ],
   "homeWeather": {

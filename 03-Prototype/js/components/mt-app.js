@@ -49,6 +49,7 @@ class MtApp extends HTMLElement {
     this.addEventListener('tab-selected', e => this.show(e.detail));
     this.addEventListener('buy-step-changed', this.syncView);
     this.addEventListener('follow-train', this.followTrain);
+    this.addEventListener('back-to-buy', this.backToBuy);
     store.addEventListener('change', this.sync);
     this.sync();
     this.view = 'home'; // the app opens on the Trenitalia home (author's decision, 2026-12-02)
@@ -103,6 +104,13 @@ class MtApp extends HTMLElement {
   followTrain = e => {
     this.show('info');
     this.querySelector('mt-my-trains').follow(e.detail);
+  };
+
+  // After saving a train followed from the offer: back to that same offer, search kept.
+  backToBuy = () => {
+    this.view = 'home';
+    this.querySelector('mt-buy').setAttribute('step', 'offer');
+    this.syncView();
   };
 
   // From the home card to the same train (spec 02, R9).

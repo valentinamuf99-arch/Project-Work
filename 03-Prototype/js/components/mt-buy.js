@@ -68,11 +68,10 @@ class MtBuy extends HTMLElement {
   get step() { return this.getAttribute('step'); }
   go(step) { this.setAttribute('step', step); }
 
-  // Day 0 of the calendar is the Monday in app.json; today is the scenario's weekday in that week.
-  get today() { return DAYS.indexOf(store.now.day); }
-  dateOf(offset) { return new Date(Date.parse(store.data.app.buy.calendarStart) + (this.today + offset) * DAY_MS); }
-  dayOf(offset) { return DAYS[((this.today + offset) % 7 + 7) % 7]; }
-  get chosenTime() { return this.time ?? store.now.time; }
+  // Day 0 of the calendar is the real today (author's decision 2026-12-18), so the date shown is the day the page is opened.
+  dateOf(offset) { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate() + offset)); }
+  dayOf(offset) { return DAYS[(this.dateOf(offset).getUTCDay() + 6) % 7]; }
+  get chosenTime() { return this.time ?? store.data.app.buy.defaultTime; }
   shortDate(offset) { return this.dateOf(offset).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', timeZone: 'UTC' }); }
 
   get stations() {

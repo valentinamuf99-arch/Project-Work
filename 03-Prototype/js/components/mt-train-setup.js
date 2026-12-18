@@ -97,6 +97,8 @@ class MtTrainSetup extends HTMLElement {
   // From the purchase flow (number, from, to): the train found and both stops chosen; the commuter
   // still sets the limit and the days. Focus goes to the limit, or to the message when already saved.
   set preset({ number, from, to }) {
+    this.form.routeFrom.value = from;
+    this.form.routeTo.value = to;
     this.choose(store.data.trains.find(t => t.number === number), from, to);
   }
 

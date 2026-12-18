@@ -23,6 +23,8 @@ class MtMyTrains extends HTMLElement {
     store.saveTrain(e.detail);
     const confirm = this.querySelector('.confirm');
     confirm.textContent = store.text('limitMeaning', { number: e.detail.number, minutes: e.detail.limit });
+    if (this.fromBuy) confirm.insertAdjacentHTML('afterend', `<button type="button" class="back-to-buy">${store.text('backToBuy')}</button>`);
+    this.fromBuy = false;
     confirm.focus();
   };
 
@@ -35,9 +37,13 @@ class MtMyTrains extends HTMLElement {
     confirm.focus();
   };
 
-  onCancelled = () => { this.adding = false; this.render(); this.querySelector('.add').focus(); };
+  onCancelled = () => { this.fromBuy = false; this.adding = false; this.render(); this.querySelector('.add').focus(); };
 
   onClick = e => {
+    if (e.target.closest('.back-to-buy')) {
+      e.target.closest('.back-to-buy').remove();
+      return this.dispatchEvent(new CustomEvent('back-to-buy', { bubbles: true }));
+    }
     if (!e.target.closest('.add')) return;
     this.adding = true;
     this.render();
@@ -52,6 +58,7 @@ class MtMyTrains extends HTMLElement {
 
   // From the purchase flow: the set-up opens with the train and the two stops already chosen.
   follow(train) {
+    this.fromBuy = true;
     this.adding = true;
     this.render();
     this.querySelector('mt-train-setup').preset = train;

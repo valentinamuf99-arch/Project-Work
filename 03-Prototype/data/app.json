@@ -156,6 +156,7 @@
   },
   "buy": {
     "calendarStart": "2026-11-30",
+    "defaultTime": "06:00",
     "hero": "assets/images/home-hero.jpg",
     "heroHeaderIcons": "assets/images/home-header-icons.png",
     "banners": "assets/images/home-banners.png",

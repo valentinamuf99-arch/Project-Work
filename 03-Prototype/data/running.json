@@ -36,15 +36,8 @@
     "train": "20701",
     "at": "05:50",
     "stop": "Bassano",
-    "cancelled": true
-  },
-  {
-    "scenario": "s3",
-    "train": "20701",
-    "at": "06:00",
-    "stop": "Bassano",
     "cancelled": true,
-    "reason": "il treno è fuori servizio per un guasto tecnico"
+    "reason": "un guasto tecnico al treno"
   },
   {
     "scenario": "s3",

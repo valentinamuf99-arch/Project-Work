@@ -96,7 +96,7 @@ These are the mock scenarios the prototype needs so that the scenarios of specif
 
 1. **Calm morning, nothing saved.** Weekday, 05:30. No train saved. No running events. Runs the set-up of "My train and my limit".
 2. **Late beyond the limit.** Weekday, 05:40. One train saved from Bassano, get off at Mestre, limit 30 minutes. Events: 05:50 delay 10 at Bassano; 05:55 delay 35 at Bassano with a reason; 06:10 delay 40. Runs "Warned about my own train", "Why it is late" and "Following my train stop by stop".
-3. **Cancelled, with another way.** Weekday, 05:40. Same saved train. Event at 05:50: cancelled, no reason given yet; at 06:00 a reason arrives. `alternatives.json` holds a later train and one other means of transport between the two stops. Runs "Another way to make the trip" and the "no reason yet" path of "Why it is late".
+3. **Cancelled, with another way.** Weekday, 05:40. Same saved train. Event at 05:50: cancelled, with the reason "un guasto tecnico al treno" (author's decision, 2026-12-18: a cancellation with its reason is more credible in the test; until then the reason came at 06:00). `alternatives.json` holds a later train and one other means of transport between the two stops. Runs "Another way to make the trip" and "Why it is late" (R1). No scenario now sends a warning without a reason, so the "no reason yet" path of "Why it is late" (R2, R3) is not shown in the prototype.
 4. **No news.** Weekday, 05:40. One train saved, no running events for it. Runs the "no news, never on time" edge of "Warned about my own train" and of "Following my train stop by stop".
 
 ## Acceptance criteria

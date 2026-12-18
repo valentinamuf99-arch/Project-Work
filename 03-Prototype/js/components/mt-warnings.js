@@ -15,7 +15,7 @@ const ticketChangeable = number => store.minutes < toMinutes(departure(number));
 const saleEnds = w => toMinutes(w.depart) - 5;
 const onSale = w => store.minutes <= saleEnds(w);
 
-// Spec 03: trains first, then other means of transport, each with whether the commuter's pass or ticket is valid on it (R6)
+// Spec 03: trains first, then other means of transport, each with whether the commuter's ticket is valid on it (R6)
 // and one action at most: nothing where it is valid, "Cambia orario" for a ticket on another train, "Acquista il
 // biglietto" where one must be bought; a taxi, which has no departure time, has "Chiama un taxi" (R5).
 // The ways stay folded under "Vedi alternative", so the card keeps only the main facts (2026-12-10).
@@ -27,8 +27,6 @@ function ways(open, number) {
   const t = (key, values) => store.text(key, values);
   const saved = store.saved.find(s => s.number === number);
   const { trains, others } = store.ways(saved, store.minutes);
-  const ticket = store.holds === 'ticket';
-  const pass = !ticket && store.passCovers(saved.from, saved.to); // a pass for another route is never mentioned
   const depart = departure(number);
   const changeable = ticketChangeable(number);
   const first = Math.min(...store.trainsFrom(saved, toMinutes(depart), store.minutes).filter(w => !w.own).map(w => w.leaves));
@@ -45,28 +43,19 @@ function ways(open, number) {
     : `${note('saleClosed', 'no')}<span class="pay">${t('payAtStation')}</span>`;
   const onTrain = w => {
     const o = { ...w, means: t('ticketMeansTrain', w) };
-    if (pass) return note('validPass', 'yes');
-    if (ticket && changeable && !w.own) return note('changeBy', '', { depart }) + action('changeTicket', o, t('ticketCurrentValue', { number, depart }));
-    if (ticket) return w.own || w.leaves === first ? note('validTicket', 'yes') : buy(w, o, note('firstTrainOnly', 'no'));
-    return w.own ? '' : buy(w, o);
+    if (changeable && !w.own) return note('changeBy', '', { depart }) + action('changeTicket', o, t('ticketCurrentValue', { number, depart }));
+    return w.own || w.leaves === first ? note('validTicket', 'yes') : buy(w, o, note('firstTrainOnly', 'no'));
   };
   const onOther = o => !o.depart ? action('callTaxi', { ...o, means: o.name })
-    : (ticket ? note('invalidTicket', 'no') : pass ? note('invalidPass', 'no') : '') + (o.ticket ? action('buyTicket', { ...o, means: o.name }) : '');
-  // A fault on a stretch of the line ("between", spec 03, R8): which of these trains run on it too. Facts only, no forecast.
-  const [a, b] = store.runningOf(number).findLast(e => e.reason)?.between ?? [];
-  const same = trains.filter(w => {
-    const stops = store.data.trains.find(x => x.number === w.number).stops.map(s => s.stop);
-    return a && !w.own && stops.includes(a) && stops.indexOf(a) < stops.indexOf(b);
-  });
-  const key = same.length > 1 ? 'sameLineMany' : 'sameLineOne';
-  const line = !same.length ? '' : `<p class="same-line">${t(key, { a, b, depart: same[0].depart })}${
-    same.some(w => w.delay) ? '' : ` ${t(`${key}Ok`)}`}</p>`;
+    : note('invalidTicket', 'no') + (o.ticket ? action('buyTicket', { ...o, means: o.name }) : '');
+  // Spec 03, R8 (trains on the same stretch of the line as the fault) is set aside, not part of the study (author's
+  // decision, 2026-12-18): its texts (sameLine*) and running.json "between" stay; the code is in commit e1a636f.
   const items = trains.map(w => row(
     `${t(w.own ? 'wayOwn' : 'wayTrain', w)}${w.delay ? ' ' + t('wayDelay', { minutes: w.delay }) : ''}`, onTrain(w), true));
   if (!trains.length && others.length) items.push(row(t('wayNoTrain')));
   items.push(...others.map(o => row(t(o.depart ? 'wayOther' : 'wayTaxi', o), onOther(o))));
   if (!items.length) items.push(row(t('wayNothing')));
-  return `<details class="ways"${open ? ' open' : ''}><summary>${t('waysShow')}</summary>${line}<ul>${items.join('')}</ul></details>`;
+  return `<details class="ways"${open ? ' open' : ''}><summary>${t('waysShow')}</summary><ul>${items.join('')}</ul></details>`;
 }
 
 // Spec 02: warnings sent unasked, newest first: the Avvisi page, over the app, opened from the bell,
